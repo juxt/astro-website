@@ -31,7 +31,18 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .wrap{ max-width:640px; margin:0 auto; padding:28px 22px 0; position:relative; overflow:hidden; }
-.snow{ position:absolute; top:70px; right:-10px; width:240px; height:240px; background:var(--snow) center/contain no-repeat; opacity:.2; pointer-events:none; }
+.snow{ position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; overflow:hidden; z-index:0; }
+.snow .flake{ position:absolute; background:var(--snow) center/contain no-repeat; opacity:.15; pointer-events:none; }
+.snow .f1{ width:240px; height:240px; top:-40px; right:5%; opacity:.18; }
+.snow .f2{ width:120px; height:120px; top:8%; left:3%; opacity:.12; transform:rotate(25deg); }
+.snow .f3{ width:80px; height:80px; top:15%; left:65%; opacity:.1; transform:rotate(-15deg); }
+.snow .f4{ width:180px; height:180px; top:30%; right:2%; opacity:.13; transform:rotate(40deg); }
+.snow .f5{ width:60px; height:60px; top:25%; left:15%; opacity:.09; transform:rotate(60deg); }
+.snow .f6{ width:140px; height:140px; top:50%; left:1%; opacity:.11; transform:rotate(-30deg); }
+.snow .f7{ width:100px; height:100px; top:45%; right:20%; opacity:.08; transform:rotate(50deg); }
+.snow .f8{ width:200px; height:200px; top:65%; right:0%; opacity:.14; transform:rotate(10deg); }
+.snow .f9{ width:70px; height:70px; top:70%; left:30%; opacity:.07; transform:rotate(-45deg); }
+.snow .f10{ width:160px; height:160px; top:85%; left:2%; opacity:.1; transform:rotate(20deg); }
 
 header.brand{ display:flex; align-items:center; justify-content:space-between; gap:14px; position:relative; }
 .logos{ display:flex; align-items:center; gap:14px; min-width:0; }
@@ -69,6 +80,21 @@ ol.timeline{ list-style:none; margin:0; padding:0; }
 
 .tableplan{ display:block; margin:6px 0 34px; color:var(--soft); font-size:14px; line-height:1.5; }
 
+.tp-section{ margin:0; padding:40px 22px 30px; }
+.tp-section h2{ font-family:var(--mono); font-weight:400; color:var(--orange); font-size:15px; margin:0 0 18px; max-width:1100px; margin-left:auto; margin-right:auto; margin-bottom:18px; }
+.tp-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; max-width:1100px; margin:0 auto; }
+@media(min-width:420px){ .tp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:800px){ .tp-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.tp-card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 12px; min-width:0; box-sizing:border-box; }
+.tp-card h3{ font-family:var(--mono); font-weight:500; color:var(--gold); font-size:14px; margin:0 0 10px; }
+.tp-card ol{ list-style:none; margin:0; padding:0; }
+.tp-card li{ color:var(--text); font-size:14px; line-height:1.6; display:grid; grid-template-columns:auto auto 1fr; gap:0 5px; }
+.tp-card li .seat{ color:var(--muted); font-family:var(--mono); font-size:12px; align-self:baseline; }
+.tp-card li .fname{ white-space:nowrap; }
+.tp-card li .lname{ overflow-wrap:break-word; word-break:break-word; min-width:0; }
+@media(min-width:800px){ .tp-card:nth-child(9){ grid-column:2; } }
+@media(max-width:799px) and (min-width:420px){ .tp-card:last-child:nth-child(2n+1){ grid-column:1 / -1; max-width:50%; margin:0 auto; } }
+
 footer.venue{ position:relative; margin:0 -22px; min-height:220px; background:linear-gradient(180deg, var(--bg) 0%, rgba(27,27,27,.35) 45%, rgba(27,27,27,.55) 100%), var(--vault) center 60%/cover no-repeat; display:flex; flex-direction:column; justify-content:flex-end; padding:0 22px 26px; }
 .venue .name{ font-weight:600; font-size:30px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
 .venue .name::before{ content:""; width:10px; height:24px; background:var(--orange); transform:skewX(-20deg); }
@@ -97,8 +123,8 @@ button:disabled{ opacity:.5; cursor:default; }
 </style>
 </head>
 <body>
-<!--BODY-START--><div class="wrap">
-  <div class="snow" aria-hidden="true"></div>
+<!--BODY-START--><div class="snow" aria-hidden="true"><div class="flake f1"></div><div class="flake f2"></div><div class="flake f3"></div><div class="flake f4"></div><div class="flake f5"></div><div class="flake f6"></div><div class="flake f7"></div><div class="flake f8"></div><div class="flake f9"></div><div class="flake f10"></div></div>
+<div class="wrap">
   <header class="brand">
     <div class="logos">
       <div class="logo-juxt" role="img" aria-label="JUXT, a Grid Dynamics company"></div>
@@ -120,7 +146,9 @@ button:disabled{ opacity:.5; cursor:default; }
     <div class="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=RSA+House+8+John+Adam+St+London+WC2N+6EZ" target="_blank" rel="noopener">8 John Adam St, London WC2N 6EZ</a></div>
   </footer>
 </div>
-<!--BODY-END--><script type="application/json" id="agenda-data">{"date":"2026-12-04","sections":[{"name":"technical conference","items":[{"time":"13:00","title":"Arrive for lunch","detail":"Benjamin Franklin Room"},{"time":"13:45","title":"Welcome intro to the Technical Conference","detail":"The Great Room, Henry Garner, Jon Pither & Joe Littlejohn"},{"time":"14:00","title":"Now You Have Two Problems: Validation and Verification for <s>AI</s> Humans","detail":"Henry Garner"},{"time":"14:30","title":"The Final Step","detail":"Ioan Biticu"},{"time":"14:50","title":"Stop the slop: The dying art of discernment and summarisation in the age of AI and how to maintain the skill of communication","detail":"Rhi Hanger"},{"time":"15:10","title":"Break","detail":"Tea & coffee in the Benjamin Franklin Room"},{"time":"15:30","title":"The Legs of Agent Security","detail":"Abdullah Tariq"},{"time":"15:50","title":"Getting Back in the Loop, Promptly","detail":"Frances Jackson-Barry"},{"time":"16:20","title":"The Dissolution of the Monoliths","detail":"Jeremy Taylor"},{"time":"16:40","title":"Annual Awards Ceremony","detail":""},{"time":"17:00","title":"Close of the Technical Conference","detail":""}]},{"name":"then, the party","items":[{"time":"18:00","title":"Drinks reception","detail":"Benjamin Franklin Room"},{"time":"18:45","title":"Make your way to the Great Room","detail":"Christmas dinner is about to start"},{"time":"19:00","title":"Christmas dinner","detail":"The Great Room. Find your seat on the table plan"},{"time":"20:45","title":"After dinner speeches","detail":""},{"time":"21:00","title":"Party in The Vaults","detail":"Until late"}]}]}</script>
+<div id="tableplan-root"></div>
+<!--BODY-END--><script type="application/json" id="tableplan-data">[{"name":"Table 1","guests":["Adam Corren","Noor Chowdhury","Mark Lister","Dan Pipe","Fuzz Pezeshkpour","Adrienn Csontak","Dan Mason","Vlad Vacarov","Daniel Isepciuc"]},{"name":"Table 2","guests":["Calum Rusyniak","Daniel Savage","James Bullock","Andreij Michajlowski","Mike Sutherland","Oliver Marshall","Neale Swinnerton","Yury Gryzlov"]},{"name":"Table 3","guests":["Sasha Maiyah","Joe Littlejohn","Jon Hoare","Felix Amenu","Lydia Adejumo","Josh Harrison","Julien Liouville","Gabor Osztroluczki"]},{"name":"Table 4","guests":["Kasia Streich","Prashant Gandhi","Chris Williams","Benedek Fazekas","Irinia Smyhur","Kiyo Takemoto","Frances Jackson-Barry","James Henderson","Ashwin Prasanna"]},{"name":"Table 5","guests":["Olga Belousova","Marcello Miorelli","Michal Suchwalko","Lukasz Gryzbon","Tuan Ngo","Kieran Othen","Natasha Hill","Emiliano Errecalde"]},{"name":"Table 6","guests":["Lukasz Musial","Vlad Pertu","Dan Cao","Henry Garner","Rhi Hanger","Zyxmn Jes","Mariusz Cyplinski","Timur Jalilov"]},{"name":"Table 7","guests":["Ben Halton","Tim Wyse","Sorin Goian","Abdullah Tariq","Jon Pither","Dan Walker","Hugo Young","Nigel Atkinson","Edward Simpson"]},{"name":"Table 8","guests":["Dmitry Korsun","Joanna Tucholskalasota","Andrea Caldera","Jeremy Taylor","Andrew Clark","Kangbo Lee","Christopher Browne","Veron Sundaram"]},{"name":"Table 9","guests":["Antonina Sherbakova","Chris Lyall","Ernesto Garcia","Richard Ladley","Mikko Koppanen","Alan Woolway","Natalia Loban","Violeta Costea"]},{"name":"Table 10","guests":["Ioan Biticu","Jason Field","Alex Bennet Forshaw","Henry Woo","Farzad Mohammadi","Georgiy Podsveytov","Danny Smith","Mykyta Ponomarenko"]}]</script>
+<script type="application/json" id="agenda-data">{"date":"2026-12-04","sections":[{"name":"technical conference","items":[{"time":"13:00","title":"Arrive for lunch","detail":"Benjamin Franklin Room"},{"time":"13:45","title":"Welcome intro to the Technical Conference","detail":"The Great Room, Henry Garner, Jon Pither & Joe Littlejohn"},{"time":"14:00","title":"Now You Have Two Problems: Validation and Verification for <s>AI</s> Humans","detail":"Henry Garner"},{"time":"14:30","title":"The Final Step","detail":"Ioan Biticu"},{"time":"14:50","title":"Stop the slop: The dying art of discernment and summarisation in the age of AI and how to maintain the skill of communication","detail":"Rhi Hanger"},{"time":"15:10","title":"Break","detail":"Tea & coffee in the Benjamin Franklin Room"},{"time":"15:30","title":"The Legs of Agent Security","detail":"Abdullah Tariq"},{"time":"15:50","title":"Getting Back in the Loop, Promptly","detail":"Frances Jackson-Barry"},{"time":"16:20","title":"The Dissolution of the Monoliths","detail":"Jeremy Taylor"},{"time":"16:40","title":"Annual Awards Ceremony","detail":""},{"time":"17:00","title":"Close of the Technical Conference","detail":""}]},{"name":"then, the party","items":[{"time":"18:00","title":"Drinks reception","detail":"Benjamin Franklin Room"},{"time":"18:45","title":"Make your way to the Great Room","detail":"Christmas dinner is about to start"},{"time":"19:00","title":"Christmas dinner","detail":"The Great Room. Find your seat on the table plan below"},{"time":"20:45","title":"After dinner speeches","detail":""},{"time":"21:00","title":"Party in The Vaults","detail":"Until late"}]}]}</script>
 <script id="page-script">
 var HEAD_TPL="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Running order \u00b7 Tech conference &amp; Christmas party<\/title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600&display=swap\">\n";
 var BODY_TPL="<div class=\"wrap\">\n  <div class=\"snow\" aria-hidden=\"true\"><\/div>\n  <header class=\"brand\">\n    <div class=\"logos\">\n      <div class=\"logo-juxt\" role=\"img\" aria-label=\"JUXT, a Grid Dynamics company\"><\/div>\n      <div class=\"logo-sep\" aria-hidden=\"true\"><\/div>\n      <div class=\"logo-gd\" role=\"img\" aria-label=\"Grid Dynamics\"><\/div>\n    <\/div>\n    <div class=\"date\">fri 04.12<\/div>\n  <\/header>\n  <div class=\"hero\">\n    <p class=\"kicker\">// running order<\/p>\n    <h1>Agenda<\/h1>\n    <p class=\"sub\">Tech conference &amp; Christmas party<\/p>\n  <\/div>\n  <div class=\"now-banner\" id=\"now\" aria-live=\"polite\"><div class=\"lbl\">// happening now<\/div><div class=\"what\"><\/div><div class=\"where\"><\/div><\/div>\n  <main id=\"agenda\"><\/main>\n  <div class=\"editbar\" id=\"editbar\"><\/div>\n  <footer class=\"venue\">\n    <div class=\"name\">RSA House<\/div>\n    <div class=\"addr\"><a href=\"https://www.google.com/maps/search/?api=1&amp;query=RSA+House+8+John+Adam+St+London+WC2N+6EZ\" target=\"_blank\" rel=\"noopener\">8 John Adam St, London WC2N 6EZ<\/a><\/div>\n  <\/footer>\n<\/div>\n";
@@ -159,8 +187,21 @@ var BODY_TPL="<div class=\"wrap\">\n  <div class=\"snow\" aria-hidden=\"true\"><
       });
       sec.appendChild(ol); root.appendChild(sec);
     });
-    var tp=el('p','tableplan','Looking for your seat at dinner? Check the table plan, or ask a member of the team.');
-    root.appendChild(tp);
+    var TABLES=JSON.parse(document.getElementById('tableplan-data').textContent);
+    var tpSec=el('section','tp-section'); tpSec.appendChild(el('h2',null,'// table plan'));
+    var grid=el('div','tp-grid');
+    TABLES.forEach(function(t){
+      var card=el('div','tp-card'); card.appendChild(el('h3',null,t.name));
+      var ol=el('ol');
+      t.guests.forEach(function(g,i){
+        var li=el('li'); var sp=el('span','seat',(i+1)+'.'); li.appendChild(sp);
+        var parts=g.trim().split(/\s+/); var first=parts.slice(0,-1).join(' ')||''; var last=parts[parts.length-1]||'';
+        li.appendChild(el('span','fname',first)); li.appendChild(el('span','lname',last)); ol.appendChild(li);
+      });
+      card.appendChild(ol); grid.appendChild(card);
+    });
+    tpSec.appendChild(grid);
+    var tpRoot=document.getElementById('tableplan-root'); tpRoot.textContent=''; tpRoot.appendChild(tpSec);
     var nb=document.getElementById('now');
     if(onDay && current){ nb.classList.add('on'); nb.querySelector('.what').textContent=current.time+'  '+current.title; nb.querySelector('.where').textContent=current.detail||''; }
     else nb.classList.remove('on');
