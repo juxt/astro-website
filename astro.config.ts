@@ -3,6 +3,7 @@ import path from 'node:path'
 import mdx from '@astrojs/mdx'
 import preact from '@astrojs/preact'
 import sitemap from '@astrojs/sitemap'
+import { unified } from '@astrojs/markdown-remark'
 import { defineConfig } from 'astro/config'
 import { h } from 'hastscript'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
@@ -48,7 +49,11 @@ if (fs.existsSync(careersDir)) {
 function rehypeExternalLinks() {
   return (tree) => {
     function visit(node) {
-      if (node.type === 'element' && node.tagName === 'a' && node.properties?.href) {
+      if (
+        node.type === 'element' &&
+        node.tagName === 'a' &&
+        node.properties?.href
+      ) {
         const href = node.properties.href
         if (typeof href === 'string' && !href.startsWith('#')) {
           try {
@@ -84,55 +89,58 @@ export default defineConfig({
     })
   ],
   site: getSiteUrl(),
+  // Astro 7 defaults to 'jsx', which drops line breaks between text and
+  // inline elements (e.g. "principles:\n<span>simplicity</span>" loses its
+  // space). `true` keeps Astro 5's lossless whitespace compression.
+  compressHTML: true,
   redirects: {
     '/careers/senior-kotlin-engineer': '/careers/kotlin-engineer/',
-    '/careers/senior-kotlin-engineer/': '/careers/kotlin-engineer/',
     '/team/mal': '/team/hga',
-    '/team/mal/': '/team/hga',
-    '/knowb4ugoxt26': '/documents/xt26-delegate-guide.pdf',
-    '/knowb4ugoxt26/': '/documents/xt26-delegate-guide.pdf'
+    '/knowb4ugoxt26': '/documents/xt26-delegate-guide.pdf'
   },
   markdown: {
     shikiConfig: {
       theme: 'css-variables'
     },
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [
-      rehypeSlug,
-      rehypeKatex,
-      rehypeAutolinkHeadings,
-      [
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [
+        rehypeSlug,
+        rehypeKatex,
         rehypeAutolinkHeadings,
-        {
-          behavior: 'prepend',
-          properties: {
-            ariaHidden: true,
-            tabIndex: -1,
-            class: 'slug-a'
-          },
-          // Add svg for heading links
-          content: () => [
-            h(
-              'svg',
-              {
-                class: 'slug-svg',
-                viewBox: '0 0 16 16',
-                version: '1.1',
-                width: '1.5rem',
-                height: '1.5rem'
-              },
-              [
-                h('path', {
-                  fillRule: 'evenodd',
-                  d: 'M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z'
-                })
-              ]
-            )
-          ]
-        }
-      ],
-      rehypeExternalLinks
-    ]
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: 'prepend',
+            properties: {
+              ariaHidden: true,
+              tabIndex: -1,
+              class: 'slug-a'
+            },
+            // Add svg for heading links
+            content: () => [
+              h(
+                'svg',
+                {
+                  class: 'slug-svg',
+                  viewBox: '0 0 16 16',
+                  version: '1.1',
+                  width: '1.5rem',
+                  height: '1.5rem'
+                },
+                [
+                  h('path', {
+                    fillRule: 'evenodd',
+                    d: 'M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z'
+                  })
+                ]
+              )
+            ]
+          }
+        ],
+        rehypeExternalLinks
+      ]
+    })
   },
   vite: {
     build: {
