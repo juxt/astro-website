@@ -1,0 +1,19 @@
+---
+const spacing = [
+  { name: 'Page width', value: '1280px', token: 'max-w-page' },
+  { name: 'Side margins', value: '48px (24px at 1000px and below)', token: 'px-6 brand:px-12' },
+  { name: 'Section padding', value: '112px top and bottom (88px at 1000px and below)', token: 'py-[88px] brand:py-[112px]' }
+]
+---
+
+<div class='divide-y divide-surface-mid border-y border-surface-mid text-[15px]'>
+  {
+    spacing.map((s) => (
+      <div class='grid gap-2 py-5 brand:grid-cols-[260px_1fr_1fr]'>
+        <div class='font-semibold'>{s.name}</div>
+        <div class='text-muted'>{s.value}</div>
+        <code class='text-[13px] text-muted'>{s.token}</code>
+      </div>
+    ))
+  }
+</div>

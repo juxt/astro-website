@@ -1,0 +1,14 @@
+---
+/** Story wrapper: Astrobook passes props only, so the label goes in as `label`. */
+import Button from './Button.astro'
+
+type Props = {
+  variant?: 'primary' | 'outline'
+  label: string
+  showHover?: boolean
+}
+
+const { label, ...props } = Astro.props
+---
+
+<Button {...props}>{label}</Button>

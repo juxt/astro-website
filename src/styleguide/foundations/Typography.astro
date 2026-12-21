@@ -1,0 +1,48 @@
+---
+import SectionHeading from '@components/brand/SectionHeading.astro'
+
+const typeScale = [
+  { name: 'Main headline', classes: 'text-headline brand:text-headline-lg', small: '32px', large: '64px', weight: '800', sample: 'AI engineered for your enterprise' },
+  { name: 'Section heading', component: true, small: '30px', large: '42px', weight: '300, key words 700' },
+  { name: 'Sub-heading', classes: 'text-subheading brand:text-subheading-lg', small: '26px', large: '32px', weight: '800', sample: 'Financial services' },
+  { name: 'Lead', classes: 'text-lead brand:text-lead-lg', small: '17px', large: '24px', weight: '400', sample: 'The opening paragraph under a main headline.' },
+  { name: 'Body', classes: 'text-body brand:text-body-lg', small: '16px', large: '19px', weight: '400 (300 for long light passages)', sample: 'Body text for paragraphs. We build systems that last, with teams that care about the details.' },
+  { name: 'Nav link', classes: 'text-nav', small: '15px', large: '15px', weight: '400', sample: 'Case studies' }
+]
+---
+
+<p class='max-w-3xl text-body text-muted brand:text-body-lg'>
+  Fira Sans. Sizes switch once: the large size above 1000px wide, the small
+  size at 1000px and below. Widen or narrow the window to see both. Weights
+  300, 400, 500, 600, 700 and 800, plus italic at
+  <em class='font-light'>300</em>, <em>400</em> and <em class='font-bold'>700</em>.
+</p>
+<div class='mt-10 divide-y divide-surface-mid border-y border-surface-mid'>
+  {
+    typeScale.map((t) => (
+      <div class='grid gap-4 py-8 brand:grid-cols-[260px_1fr]'>
+        <div class='text-[14px] text-muted'>
+          <div class='text-[15px] font-semibold text-white'>{t.name}</div>
+          <div class='mt-1'>{t.large} above 1000px · {t.small} below</div>
+          <div>Weight {t.weight}</div>
+          {t.classes && <code class='mt-2 block text-[12px]'>{t.classes}</code>}
+          {t.component && <code class='mt-2 block text-[12px]'>&lt;SectionHeading&gt;</code>}
+        </div>
+        <div>
+          {t.component ? (
+            <SectionHeading as='h3'>
+              Solve your <strong>toughest business challenges</strong>
+            </SectionHeading>
+          ) : (
+            <p class:list={['block', t.classes]}>{t.sample}</p>
+          )}
+        </div>
+      </div>
+    ))
+  }
+</div>
+<div class='mt-10 text-[15px] text-muted'>
+  <div class='mb-3 font-semibold text-white'>Fixed sizes</div>
+  <p>Buttons: 14px, 800, uppercase, letter spacing 0.8px.</p>
+  <p>Footer headings: 13px, 700, uppercase.</p>
+</div>

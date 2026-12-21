@@ -1,0 +1,22 @@
+---
+/**
+ * Small uppercase label over a group of footer links, with a 2px accent
+ * underline, as on Grid Dynamics' footer. See /styleguide.
+ */
+type Props = {
+  as?: 'h2' | 'h3' | 'h4' | 'p'
+  class?: string
+}
+
+const { as: Tag = 'h3', class: className } = Astro.props
+---
+
+<Tag
+  class:list={[
+    // `block` overrides the site-wide `display: flex` on headings.
+    'block w-fit pb-2 border-b-2 border-accent font-brand text-footer-heading uppercase',
+    className
+  ]}
+>
+  <slot />
+</Tag>

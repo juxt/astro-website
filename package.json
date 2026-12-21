@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "concurrently \"astro dev\" \"yarn run tailwind\"",
+    "styleguide": "STYLEGUIDE=true concurrently \"astro dev\" \"yarn run tailwind\"",
     "tailwind": "tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./public/styles/global.css --watch",
     "build:css": "NODE_ENV=production tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./dist/styles/global.css -m",
     "check-blog-filenames": "node scripts/check-blog-filenames.mjs",
@@ -16,6 +17,8 @@
   "devDependencies": {
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/preact": "^4.0.0",
+    "@fontsource/fira-sans": "^5.3.1",
+    "astrobook": "^0.13.3",
     "@tailwindcss/typography": "^0.5.4",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",

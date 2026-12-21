@@ -7,6 +7,35 @@
   resolved "https://registry.yarnpkg.com/@alloc/quick-lru/-/quick-lru-5.3.0.tgz#9073d52ad3cebbedd0d8c9f3e65aa5527fabd1e0"
   integrity sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==
 
+"@astrobook/core@0.13.3":
+  version "0.13.3"
+  resolved "https://registry.yarnpkg.com/@astrobook/core/-/core-0.13.3.tgz#1c8e9648977272a197a3ca3cefc8a06234a5f024"
+  integrity sha512-tQtDvyhK23lq8JpaRLP+9JVhsFCmg3gH+HY80aBdrjK+wo4lyWyJ3UzimvRg5pDJCxLnM5bh3BehXKgDaZBotA==
+  dependencies:
+    "@astrobook/types" "0.13.3"
+    "@sveltejs/acorn-typescript" "^1.0.12"
+    acorn "^8.18.0"
+    fdir "^6.5.0"
+    picomatch "^4.0.5"
+    slash "^5.1.0"
+    valibot "^1.4.2"
+    yoctocolors "^2.2.0"
+
+"@astrobook/types@0.13.3":
+  version "0.13.3"
+  resolved "https://registry.yarnpkg.com/@astrobook/types/-/types-0.13.3.tgz#93181ecc10cfd809c1a8d82b2ae2b4050cd436d8"
+  integrity sha512-CEcHX5JLjnROlgXgB89CdtXijgBxbwQvPUxYf2BUbiioRn0qFasx5n8EJ0wuZZigBO04pZZVSjWOeMrWwsv5/w==
+
+"@astrobook/ui@0.13.3":
+  version "0.13.3"
+  resolved "https://registry.yarnpkg.com/@astrobook/ui/-/ui-0.13.3.tgz#fb3696548860aa78c0b8450224537e6bf6678e5f"
+  integrity sha512-T292ibc1UPqqQoYaCpMsB7B5s7+lRN8ri5PQ2ySp3DrVOslL03z3zFsuRX9pLICieY4Gt34eTToMskKeuk83xw==
+  dependencies:
+    "@astrobook/core" "0.13.3"
+    "@astrobook/types" "0.13.3"
+    astro-theme-toggle "^0.8.1"
+    just-group-by "^2.2.0"
+
 "@astrojs/check@^0.9.0":
   version "0.9.10"
   resolved "https://registry.yarnpkg.com/@astrojs/check/-/check-0.9.10.tgz#76595cdb9ea990e155bf5be695a65ecb3ece334d"
@@ -723,6 +752,11 @@
     "@eslint/core" "^0.17.0"
     levn "^0.4.1"
 
+"@fontsource/fira-sans@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/fira-sans/-/fira-sans-5.3.1.tgz#0c097a167034aaf37fa87d368396eaada124bbcb"
+  integrity sha512-sBUso9lfQLENKKZXRPOesCtp7t/JmiivYGGI0lmK2s4eVneQxD1gkDcu8MoU39ovpJilcfU0VYraKLBMa2MHZA==
+
 "@humanfs/core@^0.19.2":
   version "0.19.2"
   resolved "https://registry.yarnpkg.com/@humanfs/core/-/core-0.19.2.tgz#a8272ca03b2acf492670222b2320b6c421bfde60"
@@ -1311,6 +1345,11 @@
   resolved "https://registry.yarnpkg.com/@shikijs/vscode-textmate/-/vscode-textmate-10.0.2.tgz#a90ab31d0cc1dfb54c66a69e515bf624fa7b2224"
   integrity sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==
 
+"@sveltejs/acorn-typescript@^1.0.12":
+  version "1.0.13"
+  resolved "https://registry.yarnpkg.com/@sveltejs/acorn-typescript/-/acorn-typescript-1.0.13.tgz#8c7c3cc7014e212f2e8fccee0159dbecfe602405"
+  integrity sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==
+
 "@tailwindcss/typography@^0.5.4":
   version "0.5.20"
   resolved "https://registry.yarnpkg.com/@tailwindcss/typography/-/typography-0.5.20.tgz#9feb7fb1d5f2f7b5360c22e24651210db74c34df"
@@ -1813,6 +1852,11 @@ acorn@^8.0.0, acorn@^8.15.0:
   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.18.0.tgz#4faf01b2d6d326bfeed97aea1f52220b5f4c1940"
   integrity sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ==
 
+acorn@^8.18.0:
+  version "8.19.2"
+  resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.19.2.tgz#1430fc0ea61aee5d6efad95312ea49670515cd9c"
+  integrity sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==
+
 ajv-draft-04@^1.0.0:
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/ajv-draft-04/-/ajv-draft-04-1.0.0.tgz#3b64761b268ba0b9e668f0b41ba53fce0ad77fc8"
@@ -2000,6 +2044,11 @@ astro-eslint-parser@^1.3.0:
     is-glob "^4.0.3"
     semver "^7.3.8"
 
+astro-theme-toggle@^0.8.1:
+  version "0.8.2"
+  resolved "https://registry.yarnpkg.com/astro-theme-toggle/-/astro-theme-toggle-0.8.2.tgz#0a217d9d343ae88119da51e9db7e53f12fec3a2b"
+  integrity sha512-x6DKMc4V5q47s5Wc3tvC11Yhd9VFVA8XQflD23GX+BpdEIv2wLN0592wIllrCtrMgiv6TgdiVSruhx18qg2Qtw==
+
 astro@^5.0.0:
   version "5.18.2"
   resolved "https://registry.yarnpkg.com/astro/-/astro-5.18.2.tgz#8c0ae11d1325fa8052bd25c431866bf921e4c9ad"
@@ -2070,6 +2119,15 @@ astro@^5.0.0:
     zod-to-ts "^1.2.0"
   optionalDependencies:
     sharp "^0.34.0"
+
+astrobook@^0.13.3:
+  version "0.13.3"
+  resolved "https://registry.yarnpkg.com/astrobook/-/astrobook-0.13.3.tgz#94087f18f9d139014e0fcfec42d465004e0ee03d"
+  integrity sha512-tXccfrMNwcFIFDHXJ2qe07F3JRP1ZTIKYwFDdwfgE4zV09UfR19105zCxh8Jp/ZARpONtuxoAmOp9xmV+M8Tfg==
+  dependencies:
+    "@astrobook/core" "0.13.3"
+    "@astrobook/types" "0.13.3"
+    "@astrobook/ui" "0.13.3"
 
 astrojs-compiler-sync@^1.0.0:
   version "1.1.1"
@@ -4497,6 +4555,11 @@ jsx-ast-utils@^3.3.5:
     object.assign "^4.1.4"
     object.values "^1.1.6"
 
+just-group-by@^2.2.0:
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/just-group-by/-/just-group-by-2.2.0.tgz#814be9b4ab55b1bed07c3df6587b7fbbfe0f9c9c"
+  integrity sha512-brZocDSmkvDYc+FOr07GiTar4cp7K6OB9huVOrj5LX+iXfCe3hTvn2KGM811LE/SBQkCzuYDDEcG8HA/dKDrnw==
+
 katex@0.16.21, katex@^0.16.0:
   version "0.16.21"
   resolved "https://registry.yarnpkg.com/katex/-/katex-0.16.21.tgz#8f63c659e931b210139691f2cc7bb35166b792a3"
@@ -5710,7 +5773,7 @@ picomatch@^2.0.4, picomatch@^2.2.1, picomatch@^2.2.2, picomatch@^2.3.1:
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-2.3.2.tgz#5a942915e26b372dc0f0e6753149a16e6b1c5601"
   integrity sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==
 
-picomatch@^4.0.2, picomatch@^4.0.3, picomatch@^4.0.4:
+picomatch@^4.0.2, picomatch@^4.0.3, picomatch@^4.0.4, picomatch@^4.0.5:
   version "4.0.7"
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.7.tgz#6313360034ccb36b3dc61ecbdff78121f90fe21f"
   integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
@@ -6523,6 +6586,11 @@ sitemap@^9.0.0:
     arg "^5.0.0"
     sax "^1.4.1"
 
+slash@^5.1.0:
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/slash/-/slash-5.1.0.tgz#be3adddcdf09ac38eebe8dcdc7b1a57a75b095ce"
+  integrity sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==
+
 slice-ansi@^5.0.0:
   version "5.0.0"
   resolved "https://registry.yarnpkg.com/slice-ansi/-/slice-ansi-5.0.0.tgz#b73063c57aa96f9cd881654b15294d95d285c42a"
@@ -7198,6 +7266,11 @@ util-deprecate@^1.0.1, util-deprecate@^1.0.2:
   resolved "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz#450d4dc9fa70de732762fbd2d4a28981419a0ccf"
   integrity sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==
 
+valibot@^1.4.2:
+  version "1.6.0"
+  resolved "https://registry.yarnpkg.com/valibot/-/valibot-1.6.0.tgz#3164f76c9945c3fea34342de43fc4ac6fb1e019a"
+  integrity sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==
+
 vfile-location@^5.0.0:
   version "5.0.3"
   resolved "https://registry.yarnpkg.com/vfile-location/-/vfile-location-5.0.3.tgz#cb9eacd20f2b6426d19451e0eafa3d0a846225c3"
@@ -7618,7 +7691,7 @@ yocto-spinner@^0.2.3:
   dependencies:
     yoctocolors "^2.1.1"
 
-yoctocolors@^2.1.1:
+yoctocolors@^2.1.1, yoctocolors@^2.2.0:
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/yoctocolors/-/yoctocolors-2.2.0.tgz#c4b68ee477f3982c33e4de24a5aa4a354be506d3"
   integrity sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==

@@ -3,6 +3,8 @@ import path from 'node:path'
 import mdx from '@astrojs/mdx'
 import preact from '@astrojs/preact'
 import sitemap from '@astrojs/sitemap'
+import type { AstroIntegration } from 'astro'
+import astrobook from 'astrobook'
 import { defineConfig } from 'astro/config'
 import { h } from 'hastscript'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
@@ -66,11 +68,51 @@ function rehypeExternalLinks() {
   }
 }
 
+// Internal brand style guide (Astrobook) at /styleguide, local only.
+// Added only by `yarn styleguide` (STYLEGUIDE=true) on the dev server, so it
+// is never part of a build or a deploy. It runs on its own port so it can sit
+// beside `yarn start`, and opens the browser at the style guide.
+// Component stories sit next to their components (*.stories.ts);
+// foundations and the style guide's own setup live in src/styleguide/.
+// See docs/brand.md.
+const STYLEGUIDE_PORT = 4400
+const isStyleguide =
+  process.env.STYLEGUIDE === 'true' && process.argv.includes('dev')
+
+const FIRA_SANS = ['300', '300-italic', '400', '400-italic', '500', '600', '700', '700-italic', '800'].map(
+  (weight) => `@fontsource/fira-sans/${weight}.css`
+)
+
+function styleguide(): AstroIntegration[] {
+  if (!isStyleguide) return []
+  return [
+    astrobook({
+      directory: 'src',
+      subpath: '/styleguide',
+      title: 'JUXT style guide',
+      head: './src/styleguide/Head.astro',
+      home: './src/styleguide/Home.astro',
+      css: FIRA_SANS
+    }),
+    {
+      name: 'juxt-styleguide-server',
+      hooks: {
+        'astro:config:setup': ({ updateConfig }) => {
+          updateConfig({
+            server: { port: STYLEGUIDE_PORT, open: '/styleguide/' }
+          })
+        }
+      }
+    }
+  ]
+}
+
 // https://astro.build/config
 export default defineConfig({
   integrations: [
     mdx(),
     preact(),
+    ...styleguide(),
     sitemap({
       filter: (page) => {
         if (page.includes('?')) return false
