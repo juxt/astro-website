@@ -6,7 +6,7 @@ import {
   RADAR_COLORS
 } from './radar-colors'
 import { applyCollisionDetection } from './radar-collision'
-export interface RadarEntry {
+interface RadarEntry {
   label: string
   quadrant: number
   ring: number
@@ -20,24 +20,24 @@ export interface RadarEntry {
   segment?: any
 }
 
-export interface RadarQuadrant {
+interface RadarQuadrant {
   name: string
   color: string
   link?: string
 }
 
-export interface RadarRing {
+interface RadarRing {
   name: string
   radius?: number
   description?: string
 }
 
-export interface RadarColors {
+interface RadarColors {
   background: string
   grid: string
 }
 
-export interface RadarConfig {
+interface RadarConfig {
   svg_id?: string
   width?: number
   height?: number

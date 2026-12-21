@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
 import Section from '../components/Section.astro'
-import { Blog, Person } from '../components/types'
+import { Blog, Person } from '../components/utils/types'
 import Layout from '../layouts/Layout.astro'
 
 const blogs = Object.values(import.meta.glob<MarkdownInstance<Blog>>(
