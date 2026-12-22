@@ -4,6 +4,7 @@ import Navbar from '@components/Navbar.astro'
 import { capitalizeFirstLetter, currentPage } from '@utils/common'
 
 import { getImage } from 'astro:assets'
+import '../styles/fira-sans.css'
 
 const siteOrigin = Astro.site.origin
 
@@ -136,7 +137,6 @@ const metaTitle = ogTitle ?? title ?? currentPageName
     <meta name='viewport' content='width=device-width' />
     <link href='/images/favicon.png' rel='shortcut icon' type='image/x-icon' />
     <link href='/images/favicon-apple.svg' rel='apple-touch-icon' />
-    <link rel='stylesheet' href='/styles/inter.css' />
     <link rel='stylesheet' href='/styles/global.css' />
     <link rel='stylesheet' href='/styles/katex.min.css' />
 
