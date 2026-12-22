@@ -38,7 +38,7 @@ function NavLink({ label, href, target, active, style }: NavLinkProp) {
 export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp[], navbarNoBg: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const ref = useOutsideClick(() => setIsMenuOpen(false))
-  const linkClasses = 'items-center gap-8 xl:gap-6 2xl:gap-8 uppercase tracking-widest text-xs'
+  const linkClasses = 'items-center gap-8 uppercase tracking-widest text-xs'
 
   useEffect(() => {
     function updateNavBg() {
@@ -64,7 +64,7 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
     >
       <div className='container mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl flex flex-wrap items-center justify-between h-full'>
         {/* The lockup sizes itself from this box, so it needs a real width. */}
-        <div className='z-10 flex-1 min-w-0 xl:flex-none xl:w-[298px]'>
+        <div className='z-10 flex-1 min-w-0 xl:flex-none xl:w-[220px]'>
           <LogoLockup />
         </div>
         <button

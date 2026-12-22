@@ -11,14 +11,13 @@ export const FullSize = {
   decorators: canvas
 }
 
-/** The footer on a 320px phone. */
+/** Narrower than full size: the logos shrink, "part of" stays 11px. */
 export const Narrow = {
-  args: { width: 288 },
+  args: { width: 190 },
   decorators: canvas
 }
 
-/** Beside the menu button on a 320px phone. "part of" is held at 11px. */
 export const Narrowest = {
-  args: { width: 236 },
+  args: { width: 160 },
   decorators: canvas
 }
