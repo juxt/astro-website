@@ -21,8 +21,9 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 
 | Token | Use for |
 |---|---|
-| `accent` | Buttons, links, highlights, the footer heading underline. The only highlight colour. |
-| `accent-hover` | A slightly darker `accent`, for button hover and keyboard focus only. |
+| `accent` | Links, highlights, the footer heading underline. The only highlight colour. |
+| `accent-light` | A lighter `accent`, for buttons at rest. |
+| `accent-dark` | A darker `accent`, for button hover and keyboard focus. |
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
@@ -59,12 +60,12 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 `<Button>` renders a link when given `href`, otherwise a `<button>`. A link stays a link and a form control stays a button.
 
-- `variant='primary'` (default): the main action in a section. One per section. Accent fill, dark text.
-- `variant='outline'`: secondary actions, and lists of links such as "Read more". Accent border; the text takes the surrounding colour, so it reads on light and dark.
+- `variant='primary'` (default): the main action in a section. One per section. `accent-light` fill, dark text.
+- `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent-light` border; the text takes the surrounding colour, so it reads on light and dark.
 
 Button styling is defined once, in `buttonClasses(variant)` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
-Hover fills either variant with `accent-hover` and keeps the text dark (about 6:1; white text on the orange would be about 2.3:1, below WCAG AA). Keyboard focus adds an `accent-hover` outline, offset from the button, visible on light and dark.
+Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
