@@ -25,8 +25,8 @@ function NavLink({ label, href, target, active, style }: NavLinkProp) {
             ? style?.active
             : style?.normal
           : active
-          ? 'text-juxt'
-          : 'text-white hover:text-juxt'
+          ? 'text-accent'
+          : 'text-white hover:text-accent'
       )}
       href={href}
     >
