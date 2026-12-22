@@ -72,10 +72,6 @@ function rehypeExternalLinks() {
   }
 }
 
-const FIRA_SANS = ['300', '300-italic', '400', '400-italic', '500', '600', '700', '700-italic', '800'].map(
-  (weight) => `@fontsource/fira-sans/${weight}.css`
-)
-
 // https://astro.build/config
 export default defineConfig({
   integrations: [
@@ -90,7 +86,7 @@ export default defineConfig({
       title: 'JUXT style guide',
       head: './src/style-guide/Head.astro',
       home: './src/style-guide/Home.astro',
-      css: FIRA_SANS
+      css: ['./src/styles/fira-sans.css']
     }),
     sitemap({
       filter: (page) => {

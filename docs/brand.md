@@ -15,7 +15,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - The page is dark. Wrap content in `bg-surface-dark text-white font-brand`. The brand has no light theme, so leave out `dark:` variants.
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 
-Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `Clickable` (replaced by `Button variant='outline'`), Inter (replaced by Fira Sans). New code uses the brand names.
+Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
 
 ## Colour roles
 
@@ -32,7 +32,7 @@ Body text is `text-white`.
 
 ## Type
 
-Font: Fira Sans via `font-brand`.
+Font: Fira Sans, loaded on every page and the default; brand components name it with `font-brand`.
 
 Sizes come in pairs: the small size by default, the large size above 1000px wide through the `brand:` variant. Always write both. The sizes and the single jump at 1000px are copied from Grid Dynamics' live site; if theirs change, follow them rather than tuning ours.
 

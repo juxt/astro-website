@@ -28,8 +28,8 @@ module.exports = {
         'footer-heading': ['13px', { lineHeight: '1.4', fontWeight: '700' }]
       },
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        // Brand font. Used only by /style-guide until the site switches over.
+        sans: ['"Fira Sans"', ...defaultTheme.fontFamily.sans],
+        // Brand font. Same as `sans`; brand components name it explicitly.
         brand: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
       },
       colors: {

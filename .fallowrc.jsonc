@@ -12,9 +12,7 @@
   ],
   "ignoreDependencies": [
     // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules
-    "eslint-plugin-jsx-a11y",
-    // Style guide font, its CSS paths are built in astro.config.ts
-    "@fontsource/fira-sans"
+    "eslint-plugin-jsx-a11y"
   ],
   // Vendored, minified and compiled assets that we don't maintain by hand
   "ignorePatterns": ["public/scripts/**", "public/styles/**"]
