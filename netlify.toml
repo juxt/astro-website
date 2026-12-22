@@ -1,8 +1,8 @@
 [build]
-  command = "yarn build"
+  command = "pnpm build"
 
 [context.production]
-  command = "yarn build"
+  command = "pnpm build"
 
 [functions]
   directory = "netlify/functions"

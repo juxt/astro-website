@@ -3,12 +3,12 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "concurrently \"astro dev\" \"yarn run tailwind\"",
+    "start": "concurrently \"astro dev\" \"pnpm run tailwind\"",
     "tailwind": "tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./public/styles/global.css --watch",
     "build:css": "NODE_ENV=production tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./dist/styles/global.css -m",
     "check-blog-filenames": "node scripts/check-blog-filenames.mjs",
     "code-quality": "fallow --skip health",
-    "build": "yarn run check-blog-filenames && astro build && yarn run build:css && yarn run pagefind",
+    "build": "pnpm run check-blog-filenames && astro build && pnpm run build:css && pnpm run pagefind",
     "preview": "astro preview",
     "prepare": "husky install",
     "pagefind": "pagefind --site dist",
@@ -62,10 +62,8 @@
     "sharp": "^0.35.6",
     "typescript": "^5.2.2"
   },
-  "resolutions": {
-    "lint-staged/micromatch": "4.0.8",
-    "lint-staged/yaml": "2.8.3",
-    "@tailwindcss/typography/postcss-selector-parser": "6.1.6"
-  },
-  "packageManager": "yarn@1.22.19"
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "pnpm": ">=12.30.1"
+  }
 }
