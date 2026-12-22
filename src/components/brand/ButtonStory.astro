@@ -1,14 +1,39 @@
 ---
-/** Story wrapper: Astrobook passes props only, so the label goes in as `label`. */
+/**
+ * Story wrapper: every variant in every state, so one story per surface shows
+ * them side by side. Astrobook passes props only, so it can't fill the slot.
+ */
 import Button from './Button.astro'
 
-type Props = {
-  variant?: 'primary' | 'outline'
-  label: string
-  showHover?: boolean
-}
+const variants = [
+  { variant: 'primary', label: 'Get in touch' },
+  { variant: 'outline', label: 'Read more' }
+] as const
 
-const { label, ...props } = Astro.props
+const states = [
+  { name: 'Rest', props: {} },
+  { name: 'Hover', props: { showHover: true } },
+  { name: 'Keyboard focus', props: { showFocus: true } },
+  { name: 'Disabled', props: { disabled: true } }
+]
 ---
 
-<Button {...props}>{label}</Button>
+<div class='grid gap-8'>
+  {
+    variants.map(({ variant, label }) => (
+      <div>
+        <p class='mb-4 text-body font-semibold'>{variant}</p>
+        <div class='flex flex-wrap gap-6'>
+          {states.map(({ name, props }) => (
+            <div class='grid justify-items-start gap-2'>
+              <Button variant={variant} {...props}>
+                {label}
+              </Button>
+              <span class='text-[14px]'>{name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

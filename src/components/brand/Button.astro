@@ -3,14 +3,18 @@
  * Brand button. See /style-guide.
  *
  * Renders an <a> when given `href`, otherwise a <button>.
- * `showHover` renders the hovered look at rest; it exists so /style-guide can
- * show both states side by side. Don't use it on real pages.
+ * Its classes come from button-classes.ts, shared with the Preact forms.
+ * `showHover` and `showFocus` render those states at rest; they exist so
+ * /style-guide can show them side by side. Don't use them on real pages.
  */
+import { buttonClasses, type ButtonVariant } from './button-classes'
+
 type Props = {
-  variant?: 'primary' | 'outline'
+  variant?: ButtonVariant
   href?: string
   type?: 'button' | 'submit' | 'reset'
   showHover?: boolean
+  showFocus?: boolean
   class?: string
   [attr: string]: unknown
 }
@@ -20,34 +24,24 @@ const {
   href,
   type = 'button',
   showHover = false,
+  showFocus = false,
   class: className,
   ...attrs
 } = Astro.props
 
-const base =
-  'inline-flex items-center justify-center w-fit rounded-pill font-brand text-button uppercase whitespace-nowrap transition-colors cursor-pointer'
-
-const variants = {
-  // 12px x 26px padding, no border.
-  primary:
-    'px-[26px] py-3 bg-accent text-black/90 hover:text-white data-[hover]:text-white',
-  // 1.5px border counted inside the same 12px x 26px box as primary,
-  // so both variants are the same size.
-  outline:
-    'px-[24.5px] py-[10.5px] border-[1.5px] border-accent text-white hover:bg-accent data-[hover]:bg-accent'
-}
-
-const classes = [base, variants[variant], className]
-const hoverAttr = showHover ? { 'data-hover': '' } : {}
+const classes = [
+  buttonClasses(variant, { hover: showHover, focus: showFocus }),
+  className
+]
 ---
 
 {
   href ? (
-    <a href={href} class:list={classes} {...hoverAttr} {...attrs}>
+    <a href={href} class:list={classes} {...attrs}>
       <slot />
     </a>
   ) : (
-    <button type={type} class:list={classes} {...hoverAttr} {...attrs}>
+    <button type={type} class:list={classes} {...attrs}>
       <slot />
     </button>
   )

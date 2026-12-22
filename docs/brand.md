@@ -22,6 +22,7 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 | Token | Use for |
 |---|---|
 | `accent` | Buttons, links, highlights, the footer heading underline. The only highlight colour. |
+| `accent-hover` | A slightly darker `accent`, for button hover and keyboard focus only. |
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
@@ -56,12 +57,16 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 ## Buttons
 
-`<Button>` renders a link when given `href`, otherwise a `<button>`.
+`<Button>` renders a link when given `href`, otherwise a `<button>`. A link stays a link and a form control stays a button.
 
-- `variant='primary'` (default): the main action in a section. One per section.
-- `variant='outline'`: secondary actions, and lists of links such as "Read more".
+- `variant='primary'` (default): the main action in a section. One per section. Accent fill, dark text.
+- `variant='outline'`: secondary actions, and lists of links such as "Read more". Accent border; the text takes the surrounding colour, so it reads on light and dark.
 
-`showHover` exists only so the style guide can show the hover state; leave it off on real pages. Known gap: white-on-orange hover text is about 2.3:1, below WCAG AA contrast. It's kept to match JUXT's existing hover; revisit if the brand changes further.
+Button styling is defined once, in `buttonClasses(variant)` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
+
+Hover fills either variant with `accent-hover` and keeps the text dark (about 6:1; white text on the orange would be about 2.3:1, below WCAG AA). Keyboard focus adds an `accent-hover` outline, offset from the button, visible on light and dark.
+
+`showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
 ## Logo lockup
 
