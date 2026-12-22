@@ -5,7 +5,8 @@ import '../blog.css'
 import { BlogCard } from '@components/BlogCard'
 import DraftBanner from '@components/DraftBanner'
 import { TagIcon } from '@components/Icons'
-import { Blog, Person } from '@utils/types'
+import { Blog, BlogSummary, Person } from '@utils/types'
+import { blogSummaries } from '@utils/blogFrontmatter'
 import { parseBlogs, formatDate } from '@utils/common'
 import Layout from './Layout.astro'
 import { getImage } from 'astro:assets'
@@ -31,17 +32,15 @@ const people = Object.values(import.meta.glob<MarkdownInstance<Person>>(
   '../data/people/{*.mdx,*.md}', { eager: true }
 ))
 
-const blogs = (
-  Object.values(import.meta.glob<MarkdownInstance<Blog>>('../pages/blog/{*.mdx,*.md}', { eager: true }))
-).filter((blog) => !blog.frontmatter.draft)
+const blogs = blogSummaries.filter((blog) => !blog.frontmatter.draft)
 
 const blogsWithoutCurrent = blogs.filter(
   (blog) => blog.frontmatter.title !== title
 )
 
 type GroupedBlogs = {
-  authorCategory: MarkdownInstance<Blog>[]
-  category: MarkdownInstance<Blog>[]
+  authorCategory: BlogSummary[]
+  category: BlogSummary[]
   author: MarkdownInstance<Person>[]
 }
 
@@ -65,7 +64,7 @@ const groupedBlogs: GroupedBlogs = blogs.reduce(
   { authorCategory: [], category: [], author: [] }
 )
 
-function sortBlogsFn(coll): MarkdownInstance<Blog>[] {
+function sortBlogsFn(coll): BlogSummary[] {
   return coll.sort((a, b) => {
     return (
       new Date(b.frontmatter.publishedDate).getTime() -
@@ -85,7 +84,7 @@ const slicedBlogs = sortedBlogs.slice(0, 3)
 
 const allSortedBlogs = sortBlogsFn(blogsWithoutCurrent).slice(0, 3)
 
-const uniqueBlogs: MarkdownInstance<Blog>[] = allSortedBlogs.reduce(
+const uniqueBlogs: BlogSummary[] = allSortedBlogs.reduce(
   (coll, blog) => {
     const currentTitle = blog.frontmatter.title
     const isDuplicate = slicedBlogs.find(

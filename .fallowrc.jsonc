@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "entry": [
+    // Deployed by Netlify, so nothing in the repo imports them
+    "netlify/functions/**/*.ts",
+    // Read from disk by the AI radar PDF generator
+    "ai-radar-generator/templates/*.css"
+  ],
+  // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules
+  "ignoreDependencies": ["eslint-plugin-jsx-a11y"],
+  // Vendored, minified and compiled assets that we don't maintain by hand
+  "ignorePatterns": ["public/scripts/**", "public/styles/**"]
+}

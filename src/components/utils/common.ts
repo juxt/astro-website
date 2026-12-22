@@ -1,4 +1,4 @@
-import { Blog, Person } from '@utils/types'
+import { Blog, BlogSummary, Person } from '@utils/types'
 import type { ImageMetadata, MarkdownInstance } from 'astro'
 
 // to return the last part of the path without the extension
@@ -9,7 +9,7 @@ export function slugifyPath(path: string): string {
 }
 
 type AllBlogs = {
-  rawBlogs: MarkdownInstance<Blog>[]
+  rawBlogs: BlogSummary[]
   isDev: boolean
 
   rawPeople: MarkdownInstance<Person>[]
@@ -85,12 +85,12 @@ export async function parseBlogs({
 }
 
 /** Remove \ and / from beginning of string */
-export function removeLeadingSlash(path: string) {
+function removeLeadingSlash(path: string) {
   return path.replace(/^[/\\]+/, '')
 }
 
 /** Remove \ and / from end of string */
-export function removeTrailingSlash(path: string) {
+function removeTrailingSlash(path: string) {
   return path.replace(/[/\\]+$/, '')
 }
 
