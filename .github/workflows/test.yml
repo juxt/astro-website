@@ -5,10 +5,12 @@ on:
   pull_request:
     branches:
       - "main"
+      - "feat/plan-2"
 
   push:
     branches:
       - "main"
+      - "feat/plan-2"
 
 jobs:
   clojure:
