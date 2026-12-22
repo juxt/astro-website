@@ -72,7 +72,7 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 - On black or `surface-darker` only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.
 - Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
-- The XT24 event pages keep the old logo, footer included, as a record of a past event: pass `oldLogo` to `Layout`. The consultation and technology roundtable pages also keep it for now.
+- The XT24, XT25 and XT26 event pages keep the old logo, footer included, as a record of past events: pass `oldLogo` to `Layout`. The consultation and technology roundtable pages also keep it for now.
 - The Grid Dynamics artwork is its own file, `public/images/grid-dynamics/logo-on-dark.svg`. Crop any empty margin from a replacement, or it renders smaller.
 
 ## Footer headings
