@@ -46,6 +46,9 @@ function renderIcon(item: NavigationItem) {
   return Icon
 }
 
+// The XT24 pages are a record of a past event, so they keep the old logo.
+const { oldLogo } = Astro.props as { oldLogo?: boolean }
+
 const followUs = [
   { icon: GithubIcon, link: 'https://github.com/juxt', name: 'Github' },
   {
@@ -76,7 +79,19 @@ const followUs = [
   <div class='mx-auto max-w-7xl px-4 sm:px-12 2xl:px-0 gap-16'>
     <div class='flex gap-8 sm:gap-20 flex-col sm:flex-row'>
       <div class='flex flex-col gap-6 text-sm shrink-0'>
-        <LogoLockup />
+        {
+          oldLogo ? (
+            <div class='w-40'>
+              <img
+                class='w-full'
+                src='/images/logo.svg'
+                alt='JUXT Company Logo'
+              />
+            </div>
+          ) : (
+            <LogoLockup />
+          )
+        }
 
         <div class='flex flex-col gap-3'>
           <div class='flex flex-col gap-2'>
