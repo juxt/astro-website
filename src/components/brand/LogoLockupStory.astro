@@ -1,0 +1,12 @@
+---
+/** Story wrapper: the lockup in a container of the given width. */
+import LogoLockup from './LogoLockup'
+
+type Props = { width: number }
+
+const { width } = Astro.props
+---
+
+<div style={{ width: `${width}px` }}>
+  <LogoLockup />
+</div>

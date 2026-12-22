@@ -1,4 +1,5 @@
 import { useOutsideClick } from '@utils/preactUtils'
+import LogoLockup from './brand/LogoLockup'
 import classNames from 'classnames'
 import { useEffect, useState } from 'preact/hooks'
 import 'preact/jsx-runtime'
@@ -62,9 +63,10 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
       ref={ref}
     >
       <div className='container mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl flex flex-wrap items-center justify-between h-full'>
-        <a href='/' class='flex items-center w-40 z-10'>
-          <img src='/images/logo.svg' alt='Juxt Logo' />
-        </a>
+        {/* The lockup sizes itself from this box, so it needs a real width. */}
+        <div className='z-10 flex-1 min-w-0 xl:flex-none xl:w-[175px]'>
+          <LogoLockup />
+        </div>
         <button
           data-collapse-toggle='navbar-default'
           type='button'
