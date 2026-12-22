@@ -36,8 +36,8 @@ export default function LogoLockup() {
         {/* The divider is for the eye; screen readers hear "part of". */}
         <span
           aria-hidden='true'
-          className='shrink-0'
-          style={{ width: '1px', height: '1em', background: '#F2F2F2' }}
+          className='shrink-0 bg-white'
+          style={{ width: '1px', height: '1em' }}
         />
         <span className='sr-only'>part of</span>
         <a
