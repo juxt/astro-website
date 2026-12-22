@@ -4,7 +4,8 @@ import { MarkdownInstance } from 'astro'
 import '../blog.css'
 import DraftBanner from '@components/DraftBanner'
 import SocialShare from '../components/SocialShare.astro'
-import { Blog, Person } from '@utils/types'
+import { Blog, BlogSummary, Person } from '@utils/types'
+import { blogSummaries } from '@utils/blogFrontmatter'
 import Layout from './Layout.astro'
 import Section from '@components/Section.astro'
 import { parseBlogs, formatDate } from '@utils/common'
@@ -20,9 +21,7 @@ const {
   clojureIn: { quote }
 } = (Astro.props.frontmatter || Astro.props.content) as Blog
 
-const blogs = Object.values(import.meta.glob<MarkdownInstance<Blog>>(
-  '../pages/blog/{*.mdx,*.md}', { eager: true }
-))
+const blogs = blogSummaries
 
 const people = Object.values(import.meta.glob<MarkdownInstance<Person>>(
   '../data/people/{*.mdx,*.md}', { eager: true }
@@ -44,9 +43,9 @@ const blogsWithoutCurrent = blogs.filter(
 )
 
 type GroupedBlogs = {
-  authorCategory: MarkdownInstance<Blog>[]
-  category: MarkdownInstance<Blog>[]
-  author: MarkdownInstance<Blog>[]
+  authorCategory: BlogSummary[]
+  category: BlogSummary[]
+  author: BlogSummary[]
 }
 
 // To index the blogs that share author && catagory or just one with the current blog
@@ -69,7 +68,7 @@ const groupedBlogs: GroupedBlogs = blogsWithoutCurrent.reduce(
   { authorCategory: [], category: [], author: [] }
 )
 
-function sortBlogsFn(coll): MarkdownInstance<Blog>[] {
+function sortBlogsFn(coll): BlogSummary[] {
   return coll.sort((a, b) => {
     return (
       new Date(b.frontmatter.publishedDate).getTime() -
@@ -89,7 +88,7 @@ const slicedBlogs = sortedBlogs.slice(0, 3)
 
 const allSortedBlogs = sortBlogsFn(blogsWithoutCurrent).slice(0, 3)
 
-const uniqueBlogs: MarkdownInstance<Blog>[] = allSortedBlogs.reduce(
+const uniqueBlogs: BlogSummary[] = allSortedBlogs.reduce(
   (coll, blog) => {
     const currentTitle = blog.frontmatter.title
     const isDuplicate = slicedBlogs.find(
