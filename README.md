@@ -2,17 +2,17 @@
 
 ## Quick Commands
 
-Get [yarn](https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable).
+Get [pnpm](https://pnpm.io/installation). The version to use is pinned in `package.json`.
 
 All commands are run from the root of the project, from a terminal:
 
 | Command            | Action                                       |
 | :----------------- | :------------------------------------------- |
-| `yarn install`     | Installs dependencies                        |
-| `yarn start`       | Starts local dev server at `localhost:4321`  |
-| `yarn run build`   | Build your production site to `./dist/`      |
-| `yarn run preview` | Preview your build locally, before deploying |
-| `yarn astro check` | Run a linter to check for errors and warnings|
+| `pnpm install`     | Installs dependencies                        |
+| `pnpm start`       | Starts local dev server at `localhost:4321`  |
+| `pnpm run build`   | Build your production site to `./dist/`      |
+| `pnpm run preview` | Preview your build locally, before deploying |
+| `pnpm astro check` | Run a linter to check for errors and warnings|
 
 After reading the following section, you should be able to perform the most common updates to the site.
 
@@ -249,7 +249,7 @@ To see a single job you can visit the `/careers/*jobName*` url.
 
 The Algolia indexing code is written in nbb. The script runs in netlify to make sure the index is always up to date with the latest changes. The script is located in `algolia/index.cljs`.
 
-To manually rebuild the index, run `yarn run algolia`.
+To manually rebuild the index, run `pnpm run algolia`.
 
 ## AI Radar PDF Generator
 
