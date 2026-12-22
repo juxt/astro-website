@@ -42,7 +42,7 @@ The small uppercase label over a group of footer links, underlined in the **Acce
 ## Relationships
 
 - The **Alignment step** is defined by the **Style guide**; pages follow the **Style guide**.
-- The **Logo lockup** is used wherever the JUXT logo appears on the site, except pages for past events and, for now, the consultation and technology roundtable pages. Those keep the older logo with its **Endorsement line**, and so do job listings on Google.
+- The **Logo lockup** is used wherever the JUXT logo appears on the site, except the content of past event pages and, for now, the consultation and technology roundtable pages. Those keep the older logo with its **Endorsement line**, and so do job listings on Google.
 - Buttons and **Footer headings** are uppercase; every other heading, nav link and title is sentence case.
 
 ## Flagged ambiguities

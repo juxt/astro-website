@@ -17,7 +17,6 @@ type LayoutProps = {
   ogPublishedDate?: string
   ogAuthor?: string
   noFooter?: boolean
-  oldLogo?: boolean
   robots?: string
 }
 
@@ -46,7 +45,6 @@ const {
   ogPublishedDate,
   ogAuthor,
   noFooter,
-  oldLogo,
   robots
 } = Astro.props as LayoutProps
 const [{ seo }] = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]
@@ -216,7 +214,7 @@ const metaTitle = ogTitle ?? title ?? currentPageName
     {navbar && <Navbar navbarNoBg={navbarNoBg} />}
     <div class:list={[{ 'pt-14': !navbarNoBg && navbar }]}>
       <slot />
-      {!noFooter && <Footer oldLogo={oldLogo} />}
+      {!noFooter && <Footer />}
     </div>
   </body>
 </html>
