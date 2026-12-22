@@ -9,7 +9,6 @@ node_modules/
 # logs
 npm-debug.log*
 pnpm-debug.log*
-pnpm-debug.log*
 .cache/
 
 # macOS-specific files
