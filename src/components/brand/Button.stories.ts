@@ -1,5 +1,5 @@
 import ButtonStory from './ButtonStory.astro'
-import { canvas } from '../../styleguide/canvas'
+import { canvas } from '../../style-guide/canvas'
 
 export default {
   component: ButtonStory

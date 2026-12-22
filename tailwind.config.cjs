@@ -29,7 +29,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        // Brand font. Used only by /styleguide until the site switches over.
+        // Brand font. Used only by /style-guide until the site switches over.
         brand: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
       },
       colors: {

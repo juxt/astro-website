@@ -1,5 +1,5 @@
 import FooterHeadingStory from './FooterHeadingStory.astro'
-import { canvas } from '../../styleguide/canvas'
+import { canvas } from '../../style-guide/canvas'
 
 export default {
   component: FooterHeadingStory

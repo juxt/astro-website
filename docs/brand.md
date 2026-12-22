@@ -2,9 +2,9 @@
 
 The rules for how the JUXT site looks. JUXT is part of Grid Dynamics: the site keeps JUXT's dark look and orange, and uses Grid Dynamics' font, casing and buttons. Words: [`CONTEXT.md`](../CONTEXT.md).
 
-The style guide renders these rules from the real tokens and components, using [Astrobook](https://www.npmjs.com/package/astrobook). It is part of the site at `/styleguide`, both with `yarn start` and in production. It is unlisted: anyone with the URL can open it, but no page links to it, and it is kept out of the sitemap and search engines.
+The style guide renders these rules from the real tokens and components, using [Astrobook](https://www.npmjs.com/package/astrobook). It is part of the site at `/style-guide`, both with `yarn start` and in production. It is unlisted: anyone with the URL can open it, but no page links to it, and it is kept out of the sitemap and search engines.
 
-Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/styleguide/canvas.ts`. The colour, type, casing and spacing pages live in `src/styleguide/foundations/`.
+Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/style-guide/canvas.ts`. The colour, type, casing and spacing pages live in `src/style-guide/foundations/`.
 
 ## Building a page
 
@@ -78,4 +78,4 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 ## Changing the brand
 
-Change the token or component, then check the style guide (`/styleguide`) and update this file if a rule changed.
+Change the token or component, then check the style guide (`/style-guide`) and update this file if a rule changed.

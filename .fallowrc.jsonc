@@ -7,8 +7,8 @@
     "ai-radar-generator/templates/*.css",
     // Loaded by Astrobook for the style guide (see astro.config.ts)
     "src/**/*.stories.ts",
-    "src/styleguide/Head.astro",
-    "src/styleguide/Home.astro"
+    "src/style-guide/Head.astro",
+    "src/style-guide/Home.astro"
   ],
   "ignoreDependencies": [
     // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules

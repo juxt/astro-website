@@ -81,15 +81,15 @@ export default defineConfig({
   integrations: [
     mdx(),
     preact(),
-    // Brand style guide at /styleguide. Public but unlisted: nothing links to
+    // Brand style guide at /style-guide. Public but unlisted: nothing links to
     // it, and it is kept out of the sitemap and search engines.
     // See docs/brand.md.
     astrobook({
       directory: 'src',
-      subpath: '/styleguide',
+      subpath: '/style-guide',
       title: 'JUXT style guide',
-      head: './src/styleguide/Head.astro',
-      home: './src/styleguide/Home.astro',
+      head: './src/style-guide/Head.astro',
+      home: './src/style-guide/Home.astro',
       css: FIRA_SANS
     }),
     sitemap({
@@ -99,7 +99,7 @@ export default defineConfig({
         if (page.includes('/blog/drafts/')) return false
         const url = new URL(page)
         // Exclude the unlisted style guide
-        if (url.pathname.startsWith('/styleguide')) return false
+        if (url.pathname.startsWith('/style-guide')) return false
         // Exclude draft career pages
         if (draftCareerSlugs.has(url.pathname)) return false
         return true
