@@ -1,0 +1,10 @@
+shamefullyHoist: true
+
+overrides:
+  'lint-staged>micromatch': 4.0.8
+  'lint-staged>yaml': 2.8.3
+  '@tailwindcss/typography>postcss-selector-parser': 6.1.6
+
+permissions:
+  fallow:
+    skills: true
