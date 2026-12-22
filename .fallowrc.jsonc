@@ -5,7 +5,7 @@
     "netlify/functions/**/*.ts",
     // Read from disk by the AI radar PDF generator
     "ai-radar-generator/templates/*.css",
-    // Loaded by Astrobook for the local style guide (see astro.config.ts)
+    // Loaded by Astrobook for the style guide (see astro.config.ts)
     "src/**/*.stories.ts",
     "src/styleguide/Head.astro",
     "src/styleguide/Home.astro"

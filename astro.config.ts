@@ -4,7 +4,6 @@ import mdx from '@astrojs/mdx'
 import preact from '@astrojs/preact'
 import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
-import type { AstroIntegration } from 'astro'
 import astrobook from 'astrobook'
 import { defineConfig } from 'astro/config'
 import { h } from 'hastscript'
@@ -73,24 +72,18 @@ function rehypeExternalLinks() {
   }
 }
 
-// Internal brand style guide (Astrobook) at /styleguide, local only.
-// Added only by `yarn styleguide` (STYLEGUIDE=true) on the dev server, so it
-// is never part of a build or a deploy. It runs on its own port so it can sit
-// beside `yarn start`, and opens the browser at the style guide.
-// Component stories sit next to their components (*.stories.ts);
-// foundations and the style guide's own setup live in src/styleguide/.
-// See docs/brand.md.
-const STYLEGUIDE_PORT = 4400
-const isStyleguide =
-  process.env.STYLEGUIDE === 'true' && process.argv.includes('dev')
-
 const FIRA_SANS = ['300', '300-italic', '400', '400-italic', '500', '600', '700', '700-italic', '800'].map(
   (weight) => `@fontsource/fira-sans/${weight}.css`
 )
 
-function styleguide(): AstroIntegration[] {
-  if (!isStyleguide) return []
-  return [
+// https://astro.build/config
+export default defineConfig({
+  integrations: [
+    mdx(),
+    preact(),
+    // Brand style guide at /styleguide. Public but unlisted: nothing links to
+    // it, and it is kept out of the sitemap and search engines.
+    // See docs/brand.md.
     astrobook({
       directory: 'src',
       subpath: '/styleguide',
@@ -99,32 +92,15 @@ function styleguide(): AstroIntegration[] {
       home: './src/styleguide/Home.astro',
       css: FIRA_SANS
     }),
-    {
-      name: 'juxt-styleguide-server',
-      hooks: {
-        'astro:config:setup': ({ updateConfig }) => {
-          updateConfig({
-            server: { port: STYLEGUIDE_PORT, open: '/styleguide/' }
-          })
-        }
-      }
-    }
-  ]
-}
-
-// https://astro.build/config
-export default defineConfig({
-  integrations: [
-    mdx(),
-    preact(),
-    ...styleguide(),
     sitemap({
       filter: (page) => {
         if (page.includes('?')) return false
         // Exclude draft blog posts
         if (page.includes('/blog/drafts/')) return false
-        // Exclude draft career pages
         const url = new URL(page)
+        // Exclude the unlisted style guide
+        if (url.pathname.startsWith('/styleguide')) return false
+        // Exclude draft career pages
         if (draftCareerSlugs.has(url.pathname)) return false
         return true
       }
