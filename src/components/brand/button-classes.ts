@@ -13,13 +13,13 @@ const base =
 
 const variants: Record<ButtonVariant, { rest: string; hovered: string }> = {
   primary: {
-    rest: 'border-accent-light bg-accent-light text-black/90 hover:border-accent-dark hover:bg-accent-dark hover:text-white',
+    rest: 'border-accent bg-accent text-black/90 hover:border-accent-dark hover:bg-accent-dark hover:text-white',
     hovered: 'border-accent-dark bg-accent-dark text-white'
   },
   // At rest the text takes the surrounding colour, so it reads on light and
   // dark surfaces.
   outline: {
-    rest: 'border-accent-light text-inherit hover:border-accent-dark hover:bg-accent-dark hover:text-white',
+    rest: 'border-accent text-inherit hover:border-accent-dark hover:bg-accent-dark hover:text-white',
     hovered: 'border-accent-dark bg-accent-dark text-white'
   }
 }

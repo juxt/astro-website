@@ -37,7 +37,6 @@ module.exports = {
         moonlight: '#0b0e14',
         // Brand colour roles. Named by use, not by value.
         accent: '#F4901D',
-        'accent-light': '#FFA238',
         'accent-dark': '#AD6310',
         ink: '#1A1A1A',
         'surface-dark': '#000000',

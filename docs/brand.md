@@ -21,8 +21,7 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 
 | Token | Use for |
 |---|---|
-| `accent` | Links, highlights, the footer heading underline. The only highlight colour. |
-| `accent-light` | A lighter `accent`, for buttons at rest. |
+| `accent` | Buttons, links, highlights, the footer heading underline. The only highlight colour. |
 | `accent-dark` | A darker `accent`, for button hover and keyboard focus. |
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
@@ -60,8 +59,8 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 `<Button>` renders a link when given `href`, otherwise a `<button>`. A link stays a link and a form control stays a button.
 
-- `variant='primary'` (default): the main action in a section. One per section. `accent-light` fill, dark text.
-- `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent-light` border; the text takes the surrounding colour, so it reads on light and dark.
+- `variant='primary'` (default): the main action in a section. One per section. `accent` fill, dark text.
+- `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent` border; the text takes the surrounding colour, so it reads on light and dark.
 
 Button styling is defined once, in `buttonClasses(variant)` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
