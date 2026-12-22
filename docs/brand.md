@@ -10,7 +10,7 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`.
+- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The page is dark. Wrap content in `bg-surface-dark text-white font-brand`. The brand has no light theme, so leave out `dark:` variants.
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
@@ -65,12 +65,15 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 ## Logo lockup
 
-"JUXT · part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Not built yet: it arrives with the navbar and footer changes. When it is built:
+"JUXT · part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The footer uses it; the navbar still shows the old logo until it is changed.
 
-- JUXT logo 28px high, "· part of" 13px in `muted`, Grid Dynamics logo 24px high.
+- Full size: JUXT logo 28px high, "· part of" 13px in `muted`, Grid Dynamics logo 24px high; about 305px wide. In a narrower space the whole lockup shrinks in proportion, but "· part of" never goes below 11px.
+- Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. "· part of" is plain text.
 - On black or `surface-darker` only. The Grid Dynamics logo is never larger than the JUXT logo, and neither is recoloured.
-- Keep its proportions; give it clear space at least the height of the JUXT logo.
-- The official white-on-dark Grid Dynamics logo file is still to come.
+- Keep its proportions; give it clear space of at least half the height of the JUXT logo.
+- Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
+- The XT24 event pages keep the old logo in their own content, as a record of a past event; their shared footer shows the lockup. The consultation and technology roundtable pages also keep it for now.
+- The Grid Dynamics artwork is its own file, `public/images/grid-dynamics/logo-on-dark.svg`. Crop any empty margin from a replacement, or it renders smaller.
 
 ## Footer headings
 
