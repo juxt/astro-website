@@ -1,6 +1,6 @@
 # Brand
 
-The rules for how the JUXT site looks. JUXT is part of Grid Dynamics: the site keeps JUXT's dark look and orange, and uses Grid Dynamics' font, casing and buttons. Words: [`CONTEXT.md`](../CONTEXT.md).
+The rules for how the JUXT site looks. JUXT is part of Grid Dynamics: the site keeps JUXT's look and orange, and uses Grid Dynamics' font, casing and buttons. Words: [`CONTEXT.md`](../CONTEXT.md).
 
 The style guide renders these rules from the real tokens and components, using [Astrobook](https://www.npmjs.com/package/astrobook). It is part of the site at `/style-guide`, both with `pnpm start` and in production. It is unlisted: anyone with the URL can open it, but no page links to it, and it is kept out of the sitemap and search engines.
 
@@ -12,7 +12,8 @@ Build from the brand components and tokens, never from copies or raw values:
 
 - Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
-- The page is dark. Wrap content in `bg-surface-dark text-white font-brand`. The brand has no light theme, so leave out `dark:` variants.
+- The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
+- Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 
 Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
@@ -28,7 +29,13 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 | `ink` | Raised panels and cards on black. |
 | `muted` | Secondary text: captions, labels. |
 
-Body text is `text-white`.
+Body text on dark surfaces is `text-white`.
+
+## Light and dark
+
+Restyling a page or section doesn't change it from light to dark, or from dark to light.
+
+The blog and the AI Radar pages have two themes, with a switch that remembers the reader's choice (without a saved choice, the system preference applies). Keep their `dark:` variants. Elsewhere, don't add them.
 
 ## Type
 
@@ -45,7 +52,7 @@ Sizes come in pairs: the small size by default, the large size above 1000px wide
 | Body | `text-body brand:text-body-lg` |
 | Nav link | `text-nav` |
 
-Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand: `public/styles/tailwind.css` makes every heading `display: flex`, which splits inline bold or links apart. The brand components already do this.
+Each size sets its own weight. Inside rendered Markdown (`prose`), headings are laid out as a flex row for their anchor icon; see `public/styles/tailwind.css`.
 
 ## Casing
 

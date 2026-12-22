@@ -7,7 +7,7 @@ The public website for JUXT, a Grid Dynamics company. This glossary covers the l
 ### Brand
 
 **Alignment step**:
-The current, small piece of design work that brings the JUXT site visually closer to Grid Dynamics without redesigning it. JUXT keeps its dark look and its orange, and takes on Grid Dynamics' font, casing and button style. It is the first move towards the **Full rebrand**.
+The current, small piece of design work that brings the JUXT site visually closer to Grid Dynamics without redesigning it. JUXT keeps its look and its orange, and takes on Grid Dynamics' font, casing and button style. It is the first move towards the **Full rebrand**.
 _Avoid_: redesign, redo
 
 **Full rebrand**:
@@ -47,4 +47,4 @@ The small uppercase label over a group of footer links, underlined in the **Acce
 
 ## Flagged ambiguities
 
-- "Light theme" can mean the site-wide light/dark switch or a light page design. Neither is part of the brand now: the brand is dark only. Light sections on existing pages are deviations to correct, not a second theme.
+- "Light theme" can mean the light/dark switch on the blog and AI Radar or a light page design. The site is mostly dark; existing light pages and sections stay light, and only the blog and AI Radar have two themes.
