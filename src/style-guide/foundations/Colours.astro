@@ -1,0 +1,28 @@
+---
+const colours = [
+  { token: 'accent', hex: '#F4901D', swatch: 'bg-accent', use: 'The Accent: buttons, links, highlights, the footer heading underline.' },
+  { token: 'surface-dark', hex: '#000000', swatch: 'bg-surface-dark', use: 'Page background.' },
+  { token: 'surface-darker', hex: '#111827', swatch: 'bg-surface-darker', use: 'Alternate sections and panels on black.' },
+  { token: 'surface-mid', hex: '#4B5563', swatch: 'bg-surface-mid', use: 'Borders, dividers and secondary surfaces.' },
+  { token: 'ink', hex: '#1A1A1A', swatch: 'bg-ink', use: 'Raised panels and cards on black.' },
+  { token: 'muted', hex: '#A1A1AA', swatch: 'bg-muted', use: 'Secondary text: captions and labels.' }
+]
+---
+
+<div class='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+  {
+    colours.map((c) => (
+      <div class='overflow-hidden rounded-lg border border-surface-mid'>
+        <div class:list={['h-24', c.swatch, c.token === 'surface-dark' && 'border-b border-surface-mid']} />
+        <div class='p-4'>
+          <code class='text-body font-semibold'>{c.token}</code>
+          <span class='ml-2 font-mono text-[14px] text-muted'>{c.hex}</span>
+          <p class='mt-2 text-[15px] text-muted'>{c.use}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
+<p class='mt-6 text-[15px] text-muted'>
+  Body text is white. The old <code>juxt</code> token is the same orange as <code>accent</code>; unmigrated pages still use it.
+</p>

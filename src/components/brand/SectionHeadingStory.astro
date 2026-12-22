@@ -1,0 +1,13 @@
+---
+/**
+ * Story wrapper: Astrobook passes props only, so the heading goes in as
+ * HTML, with key words in <strong>.
+ */
+import SectionHeading from './SectionHeading.astro'
+
+type Props = { html: string }
+
+const { html } = Astro.props
+---
+
+<SectionHeading><Fragment set:html={html} /></SectionHeading>

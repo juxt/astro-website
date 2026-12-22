@@ -1,0 +1,15 @@
+---
+/** Story wrapper: a footer heading over a group of links, as on a real footer. */
+import FooterHeading from './FooterHeading.astro'
+
+type Props = { label: string; links: string[] }
+
+const { label, links } = Astro.props
+---
+
+<div>
+  <FooterHeading>{label}</FooterHeading>
+  <ul class='mt-4 space-y-2 text-[15px] text-muted'>
+    {links.map((link) => <li>{link}</li>)}
+  </ul>
+</div>

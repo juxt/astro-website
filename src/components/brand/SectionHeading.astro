@@ -1,0 +1,27 @@
+---
+/**
+ * Landing-page section heading: thin text, key words in bold.
+ * Mark key words with <strong>:
+ *
+ *   <SectionHeading>Solve your <strong>toughest problems</strong></SectionHeading>
+ *
+ * Key words are bolded only here, never in titles. See /style-guide.
+ */
+type Props = {
+  as?: 'h1' | 'h2' | 'h3'
+  class?: string
+}
+
+const { as: Tag = 'h2', class: className } = Astro.props
+---
+
+<Tag
+  class:list={[
+    // `block` overrides the site-wide `display: flex` on headings in
+    // public/styles/tailwind.css, which would split the bold words apart.
+    'block font-brand text-section brand:text-section-lg [&_strong]:font-bold [&_b]:font-bold',
+    className
+  ]}
+>
+  <slot />
+</Tag>

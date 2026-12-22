@@ -1,0 +1,37 @@
+---
+const casing = [
+  { what: 'Headings and sub-headings', rule: 'Sentence case', yes: 'Engineering for regulated industries', no: 'Engineering For Regulated Industries' },
+  { what: 'Nav links', rule: 'Sentence case, no letter spacing', yes: 'Case studies', no: 'CASE STUDIES' },
+  { what: 'Buttons and footer headings', rule: 'UPPERCASE', yes: 'GET IN TOUCH', no: 'Get in touch' },
+  { what: 'Blog titles', rule: 'Sentence case, no bold key words', yes: 'Why we still choose Clojure', no: 'Why We Still Choose Clojure' },
+  { what: 'Job titles', rule: 'Exactly as written', yes: 'Senior Kotlin Engineer', no: 'Senior kotlin engineer' }
+]
+---
+
+<div class='overflow-x-auto'>
+  <table class='w-full text-left text-[15px]'>
+    <thead class='text-muted'>
+      <tr class='border-b border-surface-mid'>
+        <th class='py-3 pr-6 font-normal'>Where</th>
+        <th class='py-3 pr-6 font-normal'>Rule</th>
+        <th class='py-3 pr-6 font-normal'>Do</th>
+        <th class='py-3 font-normal'>Don't</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        casing.map((c) => (
+          <tr class='border-b border-surface-mid align-top'>
+            <td class='py-4 pr-6 font-semibold'>{c.what}</td>
+            <td class='py-4 pr-6 text-muted'>{c.rule}</td>
+            <td class='py-4 pr-6'>✓ {c.yes}</td>
+            <td class='py-4 text-muted line-through decoration-accent'>{c.no}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p class='mt-6 max-w-3xl text-[15px] text-muted'>
+  Key words are bolded only in landing-page section headings, never in titles.
+</p>

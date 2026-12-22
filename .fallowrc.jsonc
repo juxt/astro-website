@@ -4,10 +4,18 @@
     // Deployed by Netlify, so nothing in the repo imports them
     "netlify/functions/**/*.ts",
     // Read from disk by the AI radar PDF generator
-    "ai-radar-generator/templates/*.css"
+    "ai-radar-generator/templates/*.css",
+    // Loaded by Astrobook for the style guide (see astro.config.ts)
+    "src/**/*.stories.ts",
+    "src/style-guide/Head.astro",
+    "src/style-guide/Home.astro"
   ],
-  // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules
-  "ignoreDependencies": ["eslint-plugin-jsx-a11y"],
+  "ignoreDependencies": [
+    // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules
+    "eslint-plugin-jsx-a11y",
+    // Style guide font, its CSS paths are built in astro.config.ts
+    "@fontsource/fira-sans"
+  ],
   // Vendored, minified and compiled assets that we don't maintain by hand
   "ignorePatterns": ["public/scripts/**", "public/styles/**"]
 }
