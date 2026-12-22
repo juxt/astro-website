@@ -1,8 +1,8 @@
 import Canvas from './Canvas.astro'
-import LightCanvas from './LightCanvas.astro'
+import ThemedCanvas from './ThemedCanvas.astro'
 
 /** Decorators that put a story on the dark brand surface. */
 export const canvas = [{ component: Canvas }]
 
-/** For pieces that also sit on light pages and sections. */
-export const lightCanvas = [{ component: LightCanvas }]
+/** For pieces also used on light: follows the style guide's theme switch. */
+export const themedCanvas = [{ component: ThemedCanvas }]

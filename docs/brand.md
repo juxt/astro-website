@@ -4,7 +4,7 @@ The rules for how the JUXT site looks. JUXT is part of Grid Dynamics: the site k
 
 The style guide renders these rules from the real tokens and components, using [Astrobook](https://www.npmjs.com/package/astrobook). It is part of the site at `/style-guide`, both with `pnpm start` and in production. It is unlisted: anyone with the URL can open it, but no page links to it, and it is kept out of the sitemap and search engines.
 
-Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/style-guide/canvas.ts` (`lightCanvas` too, for pieces also used on light). The colour, type, casing and spacing pages live in `src/style-guide/foundations/`.
+Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/style-guide/canvas.ts` (`themedCanvas` for pieces also used on light, so the style guide's theme switch shows both). The colour, type, casing and spacing pages live in `src/style-guide/foundations/`.
 
 ## Building a page
 
