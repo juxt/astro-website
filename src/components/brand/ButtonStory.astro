@@ -22,14 +22,14 @@ const states = [
   {
     variants.map(({ variant, label }) => (
       <div>
-        <p class='mb-4 text-body font-semibold'>{variant}</p>
+        <p class='mb-4 text-body font-semibold brand:text-body-lg'>{variant}</p>
         <div class='flex flex-wrap gap-6'>
           {states.map(({ name, props }) => (
             <div class='grid justify-items-start gap-2'>
               <Button variant={variant} {...props}>
                 {label}
               </Button>
-              <span class='text-[14px]'>{name}</span>
+              <span class='text-body brand:text-body-lg'>{name}</span>
             </div>
           ))}
         </div>

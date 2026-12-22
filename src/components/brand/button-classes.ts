@@ -1,12 +1,13 @@
 /**
- * The only place brand button styling is defined. Used by Button.astro and by
- * the Preact forms, which can't render an Astro component.
+ * The only place brand button styling is defined. Used by Button.astro; Preact
+ * components, which can't render an Astro component, can call it too.
  * `hover` and `focus` render that state at rest, for /style-guide only.
  */
 export type ButtonVariant = 'primary' | 'outline'
 
+// `not-prose` keeps a page's prose link styles off link buttons.
 const base =
-  'inline-flex items-center justify-center w-fit rounded-pill font-brand text-button uppercase no-underline whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+  'not-prose inline-flex items-center justify-center w-fit rounded-pill font-brand text-button uppercase no-underline whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none'
 
 const variants: Record<
   ButtonVariant,
