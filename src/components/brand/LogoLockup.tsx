@@ -7,9 +7,9 @@ import 'preact/jsx-runtime'
  * where it can have a definite width. Use it on black or `surface-darker` only.
  */
 
-// Full size is the JUXT logo 20px high. The logos and gaps are in `em`, 9.12em in
+// Full size is the JUXT logo 16px high. The logos and gaps are in `em`, 9.12em in
 // all, so they shrink together. "part of" stays 11px; 37px allows for its width.
-const FONT_SIZE = 'min(20px, calc((100cqw - 37px) / 9.12))'
+const FONT_SIZE = 'min(16px, calc((100cqw - 37px) / 9.12))'
 
 // A 44px tap area that takes no more room than the text around it.
 const TAP_AREA = { height: '44px', marginBlock: 'calc((1em - 44px) / 2)' }
@@ -20,7 +20,7 @@ const link =
 export default function LogoLockup() {
   return (
     <div
-      style={{ containerType: 'inline-size', width: '220px', maxWidth: '100%' }}
+      style={{ containerType: 'inline-size', width: '182px', maxWidth: '100%' }}
     >
       <div
         className='flex items-center'

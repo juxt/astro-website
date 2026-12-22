@@ -67,7 +67,7 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 "JUXT part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The navbar and footer use it.
 
-- Full size: JUXT logo 20px high, "part of" 11px in `muted`, Grid Dynamics logo 17px high; about 220px wide. In a narrower space the logos and gaps shrink in proportion, and "part of" stays 11px.
+- Full size: JUXT logo 16px high, "part of" 11px in `muted`, Grid Dynamics logo 14px high; about 180px wide. In a narrower space the logos and gaps shrink in proportion, and "part of" stays 11px.
 - Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. "part of" is plain text, with no dot or other separator before it.
 - On black or `surface-darker` only. The Grid Dynamics logo is never larger than the JUXT logo, and neither is recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.

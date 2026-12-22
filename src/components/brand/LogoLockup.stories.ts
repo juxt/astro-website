@@ -13,11 +13,11 @@ export const FullSize = {
 
 /** Narrower than full size: the logos shrink, "part of" stays 11px. */
 export const Narrow = {
-  args: { width: 190 },
+  args: { width: 150 },
   decorators: canvas
 }
 
 export const Narrowest = {
-  args: { width: 160 },
+  args: { width: 130 },
   decorators: canvas
 }
