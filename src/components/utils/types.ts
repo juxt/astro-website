@@ -1,3 +1,5 @@
+import type { MarkdownInstance } from 'astro'
+
 export type Person = {
   code: string
   name: string
@@ -31,3 +33,6 @@ export type Blog = {
   clojureIn?: { season: string; industry: string; quote: string }
   hideAuthor?: boolean
 }
+
+/** The parts of a blog post that can be read without importing it */
+export type BlogSummary = Pick<MarkdownInstance<Blog>, 'frontmatter' | 'url'>
