@@ -17,7 +17,7 @@ export const Narrow = {
   decorators: canvas
 }
 
-/** Beside the menu button on a 320px phone. "· part of" is held at 11px. */
+/** Beside the menu button on a 320px phone. "part of" is held at 11px. */
 export const Narrowest = {
   args: { width: 236 },
   decorators: canvas

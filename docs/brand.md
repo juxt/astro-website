@@ -26,7 +26,7 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
 | `ink` | Raised panels and cards on black. |
-| `muted` | Secondary text: captions, labels, "· part of" in the Logo lockup. |
+| `muted` | Secondary text: captions, labels, "part of" in the Logo lockup. |
 
 Body text is `text-white`.
 
@@ -65,10 +65,10 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 ## Logo lockup
 
-"JUXT · part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The footer uses it; the navbar still shows the old logo until it is changed.
+"JUXT part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The footer uses it; the navbar still shows the old logo until it is changed.
 
-- Full size: JUXT logo 28px high, "· part of" 13px in `muted`, Grid Dynamics logo 24px high; about 305px wide. In a narrower space the whole lockup shrinks in proportion, but "· part of" never goes below 11px.
-- Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. "· part of" is plain text.
+- Full size: JUXT logo 28px high, "part of" 13px in `muted`, Grid Dynamics logo 24px high; about 300px wide. In a narrower space the whole lockup shrinks in proportion, but "part of" never goes below 11px.
+- Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. "part of" is plain text, with no dot or other separator before it.
 - On black or `surface-darker` only. The Grid Dynamics logo is never larger than the JUXT logo, and neither is recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.
 - Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
