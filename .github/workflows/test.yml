@@ -33,7 +33,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Reads the pnpm version from packageManager in package.json
       - name: Set up pnpm
         uses: pnpm/action-setup@v6.1.1
 

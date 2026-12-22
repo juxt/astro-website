@@ -1,4 +1,3 @@
-# Keep a flat node_modules, as Yarn did
 shamefullyHoist: true
 
 overrides:
