@@ -65,7 +65,7 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 
 ## Logo lockup
 
-"JUXT part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The footer uses it; the navbar still shows the old logo until it is changed.
+"JUXT part of [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The navbar and footer use it.
 
 - Full size: JUXT logo 28px high, "part of" 13px in `muted`, Grid Dynamics logo 24px high; about 300px wide. In a narrower space the whole lockup shrinks in proportion, but "part of" never goes below 11px.
 - Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. "part of" is plain text, with no dot or other separator before it.
