@@ -3,13 +3,20 @@ type SectionProps = {
   className?: string
   style?: string | Record<string, string | number>
   id?: string
+  // TODO: drop once every page uses the brand layout.
+  brand?: boolean
 }
 
-const { className, style, id } = Astro.props as SectionProps
+const { className, style, id, brand } = Astro.props as SectionProps
 ---
 
 <div style={style} class={className} id={id}>
-  <div class='mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl'>
+  <div
+    class:list={[
+      'mx-auto',
+      brand ? 'max-w-page px-6 brand:px-12' : 'px-4 sm:px-12 2xl:px-0 max-w-7xl'
+    ]}
+  >
     <slot />
   </div>
 </div>
