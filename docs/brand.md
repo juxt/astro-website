@@ -68,8 +68,9 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 
 ## Button or text link
 
-- **Button:** does something (send, subscribe, filter, download), or is one of a section's actions, even when that action is a link.
-- **Text link:** takes the reader somewhere without being one of those actions. Always a text link inside a sentence.
+- **Primary button:** does something (send, subscribe, download), or is a section's main action, even when that action is a link.
+- **Outline button:** any other action: beside a primary button, on each item or block of a list ("Read more", "See more at xtdb.com"), or a way back ("Back to …").
+- **Text link:** inside a sentence, or under a list to lead on to more of the same ("To all Clojure blog posts").
 
 Some controls are neither:
 
@@ -95,7 +96,7 @@ Put an icon or `<Arrow />` inside the button; the spacing is built in. A long la
 
 Button styling is defined once, in `buttonClasses(variant, { size })` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
-Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel, and it barely shows on the AI Radar's coloured banners. There is no black variant: keep buttons off orange panels.
+Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel, and it barely shows on the AI Radar's coloured banners. There is no black variant: keep buttons off orange panels. The AI Radar banners do carry buttons; how to make those stand out is not yet decided.
 
 A form must show that it is sending, and stop a second submit: replace the form with a sending message, or disable the button and change its label ("Submitting..."). `Button` has no loading state of its own. The newsletter signup is the exception: it posts to Mailchimp in a new tab.
 
