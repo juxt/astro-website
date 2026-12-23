@@ -5,8 +5,6 @@ import { fieldClasses, fieldLabelClasses } from './field-classes'
 type FieldProps = {
   label: string
   multiline?: boolean
-  // Marks the label only. The native `required` attribute would swap the forms'
-  // own validation message for the browser's popup.
   required?: boolean
   invalid?: boolean
   className?: string

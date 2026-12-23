@@ -1,13 +1,10 @@
-// Lines and text take the surrounding text colour, so one definition reads on
-// light and dark. `focus` is for /style-guide only.
+// `focus` is for /style-guide only.
 export const fieldLabelClasses =
   'flex flex-col gap-1 min-w-0 font-brand text-xs text-left'
 
-/** Two columns that stack on a phone. */
 export const fieldRowClasses =
   'grid grid-cols-1 sm:grid-cols-2 gap-x-[18px] gap-y-4'
 
-/** The message under a form, on a fill of its own so it reads anywhere. */
 export const formErrorClasses = 'bg-red-50 text-red-700 text-sm px-3 py-2'
 
 // The focus line thickens with a shadow, so nothing moves. The transparent
