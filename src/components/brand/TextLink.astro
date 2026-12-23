@@ -1,0 +1,47 @@
+---
+/**
+ * Brand text link. See /style-guide.
+ *
+ * Standalone by default; set `inline` for a link inside a sentence.
+ * `showHover` and `showFocus` exist only for /style-guide.
+ */
+import Arrow from './Arrow.astro'
+import { linkClasses, linkColour } from './link-classes'
+
+type Props = {
+  href: string
+  inline?: boolean
+  arrow?: boolean
+  showHover?: boolean
+  showFocus?: boolean
+  class?: string
+  [attr: string]: unknown
+}
+
+const {
+  inline = false,
+  arrow = false,
+  showHover = false,
+  showFocus = false,
+  class: className,
+  ...attrs
+} = Astro.props
+
+// Trimmed, so the underline doesn't run into the spaces around the label.
+const label = (await Astro.slots.render('default')).trim()
+---
+
+<a
+  class:list={[
+    linkClasses({ inline, hover: showHover, focus: showFocus }),
+    className
+  ]}
+  {...attrs}
+  ><Fragment set:html={label} />{
+    arrow && (
+      <span class:list={['inline-flex', linkColour]}>
+        <Arrow />
+      </span>
+    )
+  }</a
+>

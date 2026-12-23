@@ -21,8 +21,10 @@ Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `
 
 | Token | Use for |
 |---|---|
-| `accent` | Buttons, links, highlights, the footer heading underline. The only highlight colour. |
+| `accent` | Buttons, highlights, the footer heading underline. The only highlight colour. |
 | `accent-dark` | A darker `accent`, for button hover and keyboard focus. |
+| `link` | Text links on light surfaces. |
+| `link-on-dark` | Text links on dark surfaces. |
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
@@ -62,11 +64,20 @@ Each size sets its own weight. Add `block` to any `h1`–`h6` you style by hand:
 - `variant='primary'` (default): the main action in a section. One per section. `accent` fill, dark text.
 - `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent` border; the text takes the surrounding colour, so it reads on light and dark.
 
-Button styling is defined once, in `buttonClasses(variant)` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
+- `size='medium'` (default, about 41px high), `'small'` (38px, lighter text) or `'large'` (56px).
+- Put an icon or `<Arrow />` inside the button; the spacing is built in. A long label wraps.
+
+Button styling is defined once, in `buttonClasses(variant, { size })` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
 Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
+
+## Links
+
+`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Dark surfaces get the lighter blue through the `dark` class.
+
+A link goes somewhere; a button does something or is the main action of a section. Existing pages still use orange links.
 
 ## Logo lockup
 

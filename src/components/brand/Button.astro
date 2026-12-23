@@ -7,10 +7,15 @@
  * `showHover` and `showFocus` render those states at rest; they exist so
  * /style-guide can show them side by side. Don't use them on real pages.
  */
-import { buttonClasses, type ButtonVariant } from './button-classes'
+import {
+  buttonClasses,
+  type ButtonSize,
+  type ButtonVariant
+} from './button-classes'
 
 type Props = {
   variant?: ButtonVariant
+  size?: ButtonSize
   href?: string
   type?: 'button' | 'submit' | 'reset'
   showHover?: boolean
@@ -21,6 +26,7 @@ type Props = {
 
 const {
   variant = 'primary',
+  size = 'medium',
   href,
   type = 'button',
   showHover = false,
@@ -30,7 +36,7 @@ const {
 } = Astro.props
 
 const classes = [
-  buttonClasses(variant, { hover: showHover, focus: showFocus }),
+  buttonClasses(variant, { size, hover: showHover, focus: showFocus }),
   className
 ]
 ---

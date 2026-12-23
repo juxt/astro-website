@@ -29,6 +29,10 @@ _Avoid_: brand colour, primary colour
 A name for a colour that says what it is for (the **Accent**, a surface, text), not what it looks like. Pages refer to roles, so a value can change without renaming.
 _Avoid_: colour name, palette entry
 
+**Text link**:
+A blue, underlined link that takes the reader somewhere, on its own line or inside a sentence. Not a button.
+_Avoid_: blue link, CTA link
+
 **Style guide**:
 The page that shows the brand's colours, type, casing rules and shared pieces as they really render. It is the reference for anyone building pages. It is public but unlisted: anyone with the address can open it, but the site doesn't link to it and search engines are asked to skip it.
 _Avoid_: design system page, brand page, kitchen sink
