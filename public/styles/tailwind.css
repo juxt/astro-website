@@ -31,8 +31,10 @@
   --astro-code-token-link: theme(colors.red.200);
 }
 
+/* Lays out the anchor icon that Markdown headings get. `:where` keeps the
+   specificity low enough for utility classes on a heading to override it. */
 @layer components {
-  *:is(h1, h2, h3, h4, h5, h6) {
+  :where(.prose) :is(h1, h2, h3, h4, h5, h6) {
     @apply flex items-center gap-2;
   }
 }
