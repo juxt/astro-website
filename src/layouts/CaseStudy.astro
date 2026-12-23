@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import { QuoteIcon } from '@components/Icons'
 
 export type CaseStudyProps = {
@@ -23,18 +24,28 @@ const caseStudyImageFilename = image.split('.').slice(0, -1)
 >
   <div class='lg:w-1/2 flex flex-col gap-6'>
     <div class='flex flex-col gap-2'>
-      <h2 class='text-4xl'>{title}</h2>
-      <h3 class='text-2xl font-light'>{subtitle}</h3>
+      <SectionHeading>{title}</SectionHeading>
+      <p class='text-lead brand:text-lead-lg'>{subtitle}</p>
     </div>
     <div class='flex flex-col gap-2'>
-      <div class='text-lg uppercase font-semibold text-zinc-600'>Outcome</div>
-      <div class='flex flex-col gap-4 font-light text-lg'>
+      <div
+        class='text-body brand:text-body-lg font-semibold brand:font-semibold text-zinc-600'
+      >
+        Outcome
+      </div>
+      <div class='flex flex-col gap-4 text-body brand:text-body-lg'>
         {outcome.map((p) => <p>{p}</p>)}
       </div>
     </div>
     <div class='flex flex-col gap-2'>
-      <div class='text-lg uppercase font-semibold text-zinc-600'>tech</div>
-      <div class='flex gap-2 font-medium'>
+      <div
+        class='text-body brand:text-body-lg font-semibold brand:font-semibold text-zinc-600'
+      >
+        Tech
+      </div>
+      <div
+        class='flex gap-2 text-body brand:text-body-lg font-medium brand:font-medium'
+      >
         {tech.join(' | ')}
       </div>
     </div>
@@ -52,16 +63,14 @@ const caseStudyImageFilename = image.split('.').slice(0, -1)
         <div class='flex gap-2 items-baseline'>
           <QuoteIcon className='fill-accent w-6 shrink-0' />
           <div class='flex flex-col gap-2'>
-            <div class='italic font-light'>{testimonial.quote}</div>
+            <div class='italic text-body brand:text-body-lg'>
+              {testimonial.quote}
+            </div>
             {(testimonial.by || testimonial.role) && (
-              <div class='flex items-center gap-1'>
+              <div class='flex items-center gap-1 text-body brand:text-body-lg'>
                 <span>—</span>
-                {testimonial.by && (
-                  <div class='text-sm'> {testimonial.by},</div>
-                )}
-                {testimonial.role && (
-                  <div class='text-sm'>{testimonial.role}</div>
-                )}
+                {testimonial.by && <div> {testimonial.by},</div>}
+                {testimonial.role && <div>{testimonial.role}</div>}
               </div>
             )}
           </div>

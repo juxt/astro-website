@@ -1,5 +1,5 @@
 ---
-title: 'Online Mental Wellbeing Community'
+title: 'Online mental wellbeing community'
 subtitle": 'To develop Clojure and Kafka streams applications for data processing'
 outcome:
   - 'Kooth engaged with JUXT to build Kafka Streaming apps in the emerging Kooth DataMesh: simplifying topologies, improving testing and writing new data products'
