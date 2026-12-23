@@ -1,5 +1,5 @@
 ---
-title: 'Pre-Delivery'
+title: 'Pre-delivery'
 image: 'services-pre-delivery.jpg'
 weight: 2
 direction: 'center'

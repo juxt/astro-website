@@ -1,19 +1,18 @@
 ---
 import Section from './Section.astro'
 import Button from './brand/Button.astro'
+import SectionHeading from './brand/SectionHeading.astro'
 ---
 
-<Section className='py-20 text-white bg-black'>
+<Section brand className='py-[88px] brand:py-[112px] text-white bg-black'>
   <div>
-    <header class='py-16 sm:text-center'>
-      <h1 class='mb-4 text-4xl font-bold tracking-tight'>
-        Stay in touch
-      </h1>
-      <p class='lg:w-1/2 mx-auto text-lg text-slate-400'>
+    <header class='sm:text-center'>
+      <SectionHeading class='mb-4'>Stay in touch</SectionHeading>
+      <p class='lg:w-1/2 mx-auto text-lead brand:text-lead-lg text-slate-400'>
         We'll keep you updated with the latest in JUXT news.
       </p>
       <section class='mt-3 max-w-sm sm:mx-auto sm:px-4'>
-        <h2 class='sr-only'>Sign up for our newsletter</h2>
+        <h3 class='sr-only'>Sign up for our newsletter</h3>
         <form
           target='_blank'
           action='https://JUXT.us13.list-manage.com/subscribe/post?u=b72ef384b5199134185cbeed8&id=a5edacb9c2'

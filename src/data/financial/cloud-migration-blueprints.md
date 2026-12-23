@@ -1,5 +1,5 @@
 ---
-title: 'Cloud Migration Blueprints'
+title: 'Cloud migration blueprints'
 tech:
   - 'Cloud'
   - 'Kubernetes'

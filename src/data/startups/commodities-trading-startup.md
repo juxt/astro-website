@@ -1,5 +1,5 @@
 ---
-title: 'Commodities Trading Startup'
+title: 'Commodities trading startup'
 tech:
   - 'High Performant UI'
   - 'GraphQL'

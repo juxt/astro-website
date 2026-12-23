@@ -1,5 +1,5 @@
 ---
-title: 'Leading Property Portal'
+title: 'Leading property portal'
 tech:
   - 'Functional Programming'
   - 'Data Immutability'

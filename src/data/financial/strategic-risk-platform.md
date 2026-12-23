@@ -1,5 +1,5 @@
 ---
-title: 'Strategic Risk Platform'
+title: 'Strategic risk platform'
 tech:
   - 'Cloud'
   - 'Java'

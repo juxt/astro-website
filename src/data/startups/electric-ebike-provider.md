@@ -1,5 +1,5 @@
 ---
-title: 'Electric eBike Provider'
+title: 'Electric eBike provider'
 tech:
   - 'Event Sourcing'
   - 'Data Immutability'
