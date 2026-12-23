@@ -1,6 +1,6 @@
-import classNames from 'classnames'
 import { useState } from 'preact/hooks'
 import { formatDate } from '@utils/common'
+import { buttonClasses } from './brand/button-classes'
 import { Blog } from './utils/types'
 
 var now = new Date();
@@ -27,19 +27,21 @@ export function ClojureInBlogs({
 
   return (
     <>
-      <div className='text-lg pb-6 text-white'>Filter by industry</div>
+      <div className='text-body brand:text-body-lg pb-6 text-white'>Filter by industry</div>
       <div className='flex flex-row flex-wrap items-start gap-4 pb-4 text-white'>
         {industries?.map(({ label, value }) => {
           return (
-            <div
+            <button
+              type='button'
+              aria-pressed={selectedIndustry === value}
               onClick={() => setSelectedIndustry(value)}
-              className={classNames(
-                'border-2 p-2 border-green-500 cursor-pointer',
-                { 'bg-green-500': selectedIndustry === value }
+              className={buttonClasses(
+                selectedIndustry === value ? 'primary' : 'outline',
+                { size: 'small' }
               )}
             >
               {label}
-            </div>
+            </button>
           )
         })}
       </div>
@@ -52,14 +54,14 @@ export function ClojureInBlogs({
               return (
                 <a
                   href={blog.href}
-                  className='text-white group cursor-pointer justify-end flex flex-col w-96 mx-auto gap-4'
+                  className='text-white group cursor-pointer justify-end flex flex-col w-full max-w-96 mx-auto gap-4'
                 >
                   <div className='flex flex-col justify-between'>
-                    <h3 className='text-lg font-semibold'>
+                    <h2 className='text-lead brand:text-lead-lg font-semibold brand:font-semibold'>
                       {location}: <br />
                       {title}
-                    </h3>
-                    <h5 className='font-extralight'>{blog.description}</h5>
+                    </h2>
+                    <p className='text-body brand:text-body-lg'>{blog.description}</p>
                   </div>
                   <div class="relative overflow-hidden">
                       <img className='' alt='blog' src={blog.heroImage} />
@@ -70,7 +72,7 @@ export function ClojureInBlogs({
                           </div>
                       }
                   </div>
-                  <div className='font-thin'>
+                  <div className='text-body brand:text-body-lg'>
                     {formatDate(blog.publishedDate)}
                   </div>
                 </a>

@@ -72,6 +72,24 @@ function rehypeExternalLinks() {
   }
 }
 
+// An AI radar page's banner holds its h1, so the Markdown headings move down a
+// level here: the Markdown can't change, being also the source of the PDF. The
+// overview has only its `#` title to move.
+function rehypeDemoteRadarHeadings() {
+  return (tree, file) => {
+    const [, page] = file.path?.split('/src/pages/ai-radar/') ?? []
+    if (!page) return
+    const levels = page === 'index.mdx' ? /^h1$/ : /^h[1-5]$/
+    function visit(node) {
+      if (node.type === 'element' && levels.test(node.tagName)) {
+        node.tagName = `h${Number(node.tagName[1]) + 1}`
+      }
+      if (node.children) node.children.forEach(visit)
+    }
+    visit(tree)
+  }
+}
+
 // https://astro.build/config
 export default defineConfig({
   integrations: [
@@ -152,7 +170,8 @@ export default defineConfig({
             ]
           }
         ],
-        rehypeExternalLinks
+        rehypeExternalLinks,
+        rehypeDemoteRadarHeadings
       ]
     })
   },

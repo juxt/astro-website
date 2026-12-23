@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
 import Layout from '@layouts/Layout.astro'
@@ -49,14 +50,18 @@ const boxStructure = [
 <Layout navbar title='Info'>
   <main>
     <Banner
+      brand
       text='Info'
       style={{
         backgroundImage: `url(${bannerPicture})`
       }}
     />
-    <Section className='bg-zinc-900 py-12 text-white'>
-      <h2 class='pb-4 text-3xl md:text-4xl'>Hi, welcome to JUXT!</h2>
-      <p class='text-xl md:text-2xl font-extralight'>
+    <Section
+      brand
+      className='bg-zinc-900 py-[88px] brand:py-[112px] text-white'
+    >
+      <SectionHeading class='pb-4'>Hi, welcome to JUXT!</SectionHeading>
+      <p class='text-lead brand:text-lead-lg'>
         In this page, we've listed some useful links that can walk you through
         our approach, methodology and culture. Do you have further questions?
         Send us an email at info@juxt.pro. If you want to say hello, we'd love
@@ -64,18 +69,18 @@ const boxStructure = [
         <br /> The JUXT team
       </p>
     </Section>
-    <Section className='py-12'>
+    <Section brand className='py-[88px] brand:py-[112px]'>
       <div
-        class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(3,_24rem)] justify-center gap-10'
+        class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(3,_minmax(0,24rem))] justify-center gap-10'
       >
         {
           boxStructure.map((box) => {
             return (
               <a
                 href={box.href}
-                class='group h-full group cursor-pointer flex flex-col w-96 mx-auto bg-gradient-to-b from-white to-neutral-100 min-h-[24rem] overflow-hidden relative shadow-lg hover:shadow-2xl transition-all'
+                class='group h-full group cursor-pointer flex flex-col w-full max-w-96 mx-auto bg-gradient-to-b from-white to-neutral-100 min-h-[24rem] overflow-hidden relative shadow-lg hover:shadow-2xl transition-all'
               >
-                <div class='p-4 text-2xl group-hover:text-accent transition-colors'>
+                <div class='p-4 text-lead brand:text-lead-lg group-hover:text-accent transition-colors'>
                   {box.title}
                 </div>
                 <div class='flex-grow'>
@@ -94,26 +99,32 @@ const boxStructure = [
       </div>
     </Section>
 
-    <Section>
+    <Section brand className='py-[88px] brand:py-[112px]'>
       <div
-        class='text-black flex flex-wrap justify-center lg:flex-nowrap gap-14 py-28 lg:justify-between'
+        class='text-black flex flex-wrap justify-center lg:flex-nowrap gap-14 lg:justify-between'
       >
         <div class='flex flex-col gap-4 text-center'>
-          <div class='text-3xl font-light'>Email</div>
-          <div class='font-light'>
+          <div class='font-brand text-subheading brand:text-subheading-lg'>
+            Email
+          </div>
+          <div class='text-body brand:text-body-lg'>
             For all general enquiries, please email
             <span class='font-medium'>info@juxt.pro</span>
           </div>
         </div>
         <div class='flex flex-col gap-4 text-center'>
-          <div class='text-3xl font-light'>UK Office</div>
-          <div class='flex flex-col gap-2 font-light'>
+          <div class='font-brand text-subheading brand:text-subheading-lg'>
+            UK office
+          </div>
+          <div class='flex flex-col gap-2 text-body brand:text-body-lg'>
             <div>Norfolk House, Silbury Blvd. ‍Milton Keynes, MK9 2AH</div>
           </div>
         </div>
         <div class='flex flex-col gap-4 text-center'>
-          <div class='text-3xl font-light'>Phone</div>
-          <div class='font-light'>
+          <div class='font-brand text-subheading brand:text-subheading-lg'>
+            Phone
+          </div>
+          <div class='text-body brand:text-body-lg'>
             Call us during UK business hours: +44 (0) 333 93 98 309
           </div>
         </div>

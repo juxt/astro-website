@@ -12,8 +12,10 @@ const { quadrantName } = Astro.props
 const quadrantData = extractQuadrantData(quadrantName)
 ---
 
-<!-- Hide radar on mobile, show on desktop/tablet only -->
-<div class='hidden md:block'>
+<!-- Hidden on mobile. The widths keep the chart the size it was in a narrower article. -->
+<div
+  class='hidden md:block mx-auto max-w-[1056px] 2xl:max-w-[1152px] px-6 brand:px-0'
+>
   <SingleQuadrantRadar
     quadrantName={quadrantData.quadrantName}
     quadrantColor={quadrantData.quadrantColor}
