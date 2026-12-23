@@ -5,7 +5,6 @@ import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
 import { Person } from '@utils/types'
 import Layout from '@layouts/Layout.astro'
-import { sectionHeadingClasses } from '@components/brand/section-heading-classes'
 import SectionHeading from '@components/brand/SectionHeading.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 import ValueItem from '@components/team/ValueItem.astro'
@@ -271,7 +270,9 @@ var people = (
     </GallerySection>
 
     <Section brand className='py-[88px] brand:py-[112px] text-white'>
-      <h2 id='contact' class:list={[sectionHeadingClasses, 'pb-4']}>Let's talk</h2>
+      <div id='contact'>
+        <SectionHeading class='pb-4'>Let's talk</SectionHeading>
+      </div>
       <div class='py-10 grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
           <ContactUsForm
