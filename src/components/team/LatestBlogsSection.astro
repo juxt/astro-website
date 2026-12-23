@@ -1,4 +1,6 @@
 ---
+import type { MarkdownInstance } from 'astro'
+import type { Blog, Person } from '@utils/types'
 import { getImage, Image } from 'astro:assets'
 import Section from '@components/team/Section.astro'
 import { parseBlogs, bgColorClass } from '@utils/common'
@@ -40,7 +42,7 @@ const filteredBlogs = unfilteredBlogs
 // NOTE: There's a potential bug here with dates being in different formats
 //       e.g. Kpow has the date: 29 Mar 2023, but most other posts use ISO format 2023-03-29
 const blogs = filteredBlogs
-    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+    .sort((a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime());
 ---
 <>
   <Section className="pt-[88px] brand:pt-[112px]" {...Astro.props}>
