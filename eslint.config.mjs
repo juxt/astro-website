@@ -9,7 +9,7 @@ const tsUnusedVarsRule = {
 }
 
 export default [
-  { ignores: ['dist/**', '.astro/**', '.netlify/**', 'public/**'] },
+  { ignores: ['dist/**', '.astro/**', '.netlify/**', 'public/**', '.claude/worktrees/**'] },
   ...eslintPluginAstro.configs['flat/recommended'],
   ...eslintPluginAstro.configs['flat/jsx-a11y-strict'],
   {
