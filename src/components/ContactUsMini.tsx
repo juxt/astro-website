@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
+import { buttonClasses } from './brand/button-classes'
 
 const inputProps = {
   type: 'text',
@@ -36,11 +37,11 @@ function Form() {
   const hasErrors = Object.keys(errors).length > 0
 
   const isSubmittingComponent = (
-    <div className='md:px-8 text-black text-xl md:text-2xl'>Sending...</div>
+    <div className='md:px-8 text-black text-lead brand:text-lead-lg'>Sending...</div>
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-accent'>
+    <div className='md:px-8 text-center text-lead brand:text-lead-lg'>
       Thanks for leaving your details.
       <br />
       We'll be in touch very soon.
@@ -48,7 +49,7 @@ function Form() {
   )
 
   const isSubmitErrorComponent = (
-    <div className='md:px-8 text-xl md:text-2xl text-red-600'>
+    <div className='md:px-8 text-lead brand:text-lead-lg text-red-600'>
       Hmm... It seems there's a problem.
       <br />
       Please reach out to us at <strong>info@juxt.pro</strong>
@@ -102,10 +103,7 @@ function Form() {
             <div className='text-red-500'>All fields are required</div>
           )}
 
-          <button
-            type='submit'
-            className='bg-accent px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
-          >
+          <button type='submit' className={buttonClasses()}>
             Send &gt;&gt;
           </button>
         </form>
@@ -121,12 +119,14 @@ export default function ContactUsMini() {
     <div class='flex justify-center gap-10 text-black'>
       <div>
         <div>
-          <div class='text-4xl md:text-5xl font-bold'>Contact Us</div>
+          <h2 class='font-brand text-section brand:text-section-lg'>
+            Contact us
+          </h2>
         </div>
         <div className='flex flex-col-reverse lg:flex-row gap-10 p-12 lg:pb-0'>
           <div>
-            <div class='text-2xl md:text-3xl font-light'>info@juxt.pro</div>
-            <div class='text-2xl md:text-3xl font-light'>
+            <div class='text-lead brand:text-lead-lg'>info@juxt.pro</div>
+            <div class='text-lead brand:text-lead-lg'>
               +44 (0) 333 93 98 309
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function ContactUsMini() {
             alt='contact us'
           />
         </div>
-        <div class='text-2xl md:text-3xl font-bold'>Or</div>
+        <div class='text-subheading brand:text-subheading-lg'>Or</div>
         <div class='p-12'>
           <Form />
         </div>

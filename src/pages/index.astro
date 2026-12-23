@@ -5,7 +5,8 @@ import { MarkdownInstance } from 'astro'
 import { parseBlogs, slugifyPath } from '@utils/common'
 import Banner from '@components/Banner.astro'
 import { BlogCard } from '@components/BlogCard'
-import Clickable from '@components/Clickable.astro'
+import Button from '@components/brand/Button.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import { QuoteIcon } from '@components/Icons'
 import Section from '@components/Section.astro'
 import ContactUsMini from '@components/ContactUsMini.tsx'
@@ -154,8 +155,9 @@ const featuredBlogs = await parseBlogs({
 <Layout title='JUXT' navbar navbarNoBg>
   <main>
     <Banner
+      brand
       navbarNoBg
-      text='Scaling Simplicity'
+      text='Scaling simplicity'
       style={{
         backgroundImage: `url(${homepageBannerPicture})`
       }}
@@ -171,30 +173,27 @@ const featuredBlogs = await parseBlogs({
         ))
       }
     </div>
-    <Section className='bg-gray-900 py-12 text-white'>
-      <h2 class='text-3xl md:text-4xl pb-10'>AI-assisted engineering that unlocks your organization's potential</h2>
-      <p class='text-xl md:text-2xl font-extralight pb-6'>
+    <Section brand className='bg-gray-900 py-[88px] brand:py-[112px] text-white'>
+      <SectionHeading class='pb-10'>
+        AI-assisted engineering that unlocks your organization's potential
+      </SectionHeading>
+      <p class='text-lead brand:text-lead-lg pb-6'>
         For over a decade, we've built high-quality, scalable, and resilient
         software systems for the world's largest companies, without fail.
       </p>
-      <h3 class='text-xl md:text-2xl font-extralight'>
+      <p class='text-lead brand:text-lead-lg'>
         AI-assisted development is moving from experimentation to enterprise
         adoption. We help engineering teams introduce it with rigour, measure its
         impact with credible metrics, and scale it to deliver concrete results.
-      </h3>
+      </p>
       <div
         class='pt-16 flex flex-col items-center sm:items-start sm:flex-row flex-wrap gap-6'
       >
         {
           phasesParsed.map((phase, idx) => (
-            <Clickable>
-              <a
-                href={`#phase-${idx}`}
-                class='capitalize block py-1.5 px-1.5 text-2xl'
-              >
-                {phase.title}
-              </a>
-            </Clickable>
+            <Button variant='outline' href={`#phase-${idx}`}>
+              {phase.title}
+            </Button>
           ))
         }
       </div>
@@ -211,8 +210,9 @@ const featuredBlogs = await parseBlogs({
 
           return (
             <Section
+              brand
               id={`phase-${idx}`}
-              className={`${isDark ? 'bg-black text-white' : ''} py-28`}
+              className={`${isDark ? 'bg-black text-white' : ''} py-[88px] brand:py-[112px]`}
             >
               <div
                 class={`flex items-center xl:items-start gap-16 ${sectionStyle}`}
@@ -229,10 +229,10 @@ const featuredBlogs = await parseBlogs({
                   </div>
                 )}
                 <div class='md:w-2/3 xl:w-1/2'>
-                  <h2 class='text-5xl font-light pb-8'>{phase.title}</h2>
+                  <SectionHeading class='pb-8'>{phase.title}</SectionHeading>
                   <div class='flex flex-col gap-8'>
                     <div
-                      class='flex [&_li]:list-disc flex-col gap-6 text-lg font-extralight'
+                      class='flex [&_li]:list-disc flex-col gap-6 text-body brand:text-body-lg'
                       {/* eslint-disable-next-line */}
                       set:html={phase.content}
                     />
@@ -246,26 +246,27 @@ const featuredBlogs = await parseBlogs({
     </div>
 
     <Section
-      className={'bg-gient-to-b from-black to bg-gray-600 bg-[length:0px_0px] md:bg-no-repeat md:bg-right md:bg-contain pt-16 pb-20 text-white'}
+      brand
+      className={'bg-gient-to-b from-black to bg-gray-600 bg-[length:0px_0px] md:bg-no-repeat md:bg-right md:bg-contain py-[88px] brand:py-[112px] text-white'}
     >
       <div class='flex justify-center pb-10'>
-        <h2 class='text-4xl lg:text-5xl font-bold'>Our Approach</h2>
+        <SectionHeading class='text-center'>Our approach</SectionHeading>
       </div>
-      <div class='text-xl leading-relaxed font-extralight flex flex-col gap-6 max-w-3xl mx-auto text-left'>
-        <p>
+      <div class='text-body brand:text-body-lg flex flex-col gap-6 max-w-3xl mx-auto text-left'>
+        <p class='text-lead brand:text-lead-lg'>
           We use AI to build software and we build systems that use AI.
           Both demand deep engineering skill applied with discipline. AI
           tooling rewards teams who already know what good software looks
           like. We bring that knowledge, grounded in four principles:
-          <span class='font-bold text-accent'>simplicity</span>,
-          <span class='font-bold text-accent'>evidence</span>,
-          <span class='font-bold text-accent'>judgement</span> and
-          <span class='font-bold text-accent'>rigour</span>.
+          <span class='text-body-lg brand:text-lead-lg font-bold brand:font-bold text-accent'>simplicity</span>,
+          <span class='text-body-lg brand:text-lead-lg font-bold brand:font-bold text-accent'>evidence</span>,
+          <span class='text-body-lg brand:text-lead-lg font-bold brand:font-bold text-accent'>judgement</span> and
+          <span class='text-body-lg brand:text-lead-lg font-bold brand:font-bold text-accent'>rigour</span>.
         </p>
         <p>
           These principles shape everything we deliver, resulting in:
         </p>
-        <div class='grid grid-cols-1 md:grid-cols-2 gap-4 text-left text-sm'>
+        <div class='grid grid-cols-1 md:grid-cols-2 gap-4 text-left'>
           <div class='flex gap-3 items-center'>
             <div class='bg-gray-800 w-5 h-5 shrink-0 border border-accent'>
               <TickIcon className={'fill-white'} />
@@ -294,8 +295,8 @@ const featuredBlogs = await parseBlogs({
       </div>
       <div class='flex justify-between flex-col lg:flex-row'>
         <div class='lg:w-1/2'>
-          <h2 class='text-3xl lg:text-4xl font-semibold pt-20 pb-10'>Simplicity</h2>
-          <div class='font-extralight text-xl leading-relaxed flex flex-col gap-6'>
+          <h3 class='text-subheading brand:text-subheading-lg pt-20 pb-10'>Simplicity</h3>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               The central problem in software engineering is accidental
               complexity, the unnecessary kind that accumulates when concerns
@@ -336,8 +337,8 @@ const featuredBlogs = await parseBlogs({
           />
         </div>
         <div class='lg:w-1/2'>
-          <h2 class='text-3xl lg:text-4xl font-semibold py-10'>Evidence</h2>
-          <div class='font-extralight text-xl leading-relaxed flex flex-col gap-6'>
+          <h3 class='text-subheading brand:text-subheading-lg py-10'>Evidence</h3>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               Every team is different, and every individual within a team is
               different. What works in one context won't work in another, and
@@ -355,8 +356,8 @@ const featuredBlogs = await parseBlogs({
       </div>
       <div class='flex justify-between flex-col lg:flex-row'>
         <div class='lg:w-1/2'>
-          <h2 class='text-3xl lg:text-4xl font-semibold py-10'>Judgement</h2>
-          <div class='font-extralight text-xl leading-relaxed flex flex-col gap-6'>
+          <h3 class='text-subheading brand:text-subheading-lg py-10'>Judgement</h3>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               AI makes code cheaper to produce, which shifts the bottleneck
               from writing software to evaluating it. Cognitive offloading is
@@ -406,8 +407,8 @@ const featuredBlogs = await parseBlogs({
           </div>
         </div>
         <div class='lg:w-1/2 pb-16'>
-          <h2 class='text-3xl lg:text-4xl font-semibold py-10'>Rigour</h2>
-          <div class='font-extralight text-xl leading-relaxed flex flex-col gap-6'>
+          <h3 class='text-subheading brand:text-subheading-lg py-10'>Rigour</h3>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               Software that degrades the experience for customers, frustrates
               the developers maintaining it or falls over under load is just a
@@ -425,7 +426,7 @@ const featuredBlogs = await parseBlogs({
       </div>
     </Section>
 
-    <Section className='text-black py-20 md:py-40 bg-gray-100'>
+    <Section brand className='text-black py-[88px] brand:py-[112px] bg-gray-100'>
       <ContactUsMini client:only />
     </Section>
   </main>
