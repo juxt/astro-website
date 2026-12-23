@@ -1,26 +1,23 @@
-import ContactDemo from './ContactDemo.astro'
-import MessageDemo from './MessageDemo.astro'
-import NewsletterDemo from './NewsletterDemo.astro'
+import FormDemo from './FormDemo.astro'
 import { themedCanvas } from '../canvas'
 
 // Layouts only: no <form>, so nothing here can send an enquiry.
+// Astrobook ignores a story's own `component`, hence the `demo` arg.
 export default {
-  component: ContactDemo
+  component: FormDemo
 }
 
 export const Contact = {
-  args: {},
+  args: { demo: 'contact' },
   decorators: themedCanvas
 }
 
 export const Message = {
-  component: MessageDemo,
-  args: {},
+  args: { demo: 'message' },
   decorators: themedCanvas
 }
 
 export const Newsletter = {
-  component: NewsletterDemo,
-  args: {},
+  args: { demo: 'newsletter' },
   decorators: themedCanvas
 }
