@@ -119,7 +119,7 @@ export function single_quadrant_visualization(
   // Draw quarter-circle grid arcs
   const grid = radar.append('g').attr('class', 'grid')
 
-  rings.forEach((ring, i) => {
+  rings.forEach((ring) => {
     // Draw quarter-circle arc using path
     const arcPath = `M ${centerX} ${centerY - ring.radius} A ${ring.radius} ${ring.radius} 0 0 1 ${centerX + ring.radius} ${centerY}`
 
