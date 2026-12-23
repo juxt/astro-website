@@ -103,6 +103,22 @@ export function currentPage(pathname: string) {
   return removeTrailingSlash(removeLeadingSlash(pathname))
 }
 
+const categoryNames: Record<string, string> = {
+  ai: 'AI',
+  db: 'DB',
+  xtdb: 'XTDB',
+  clojurescript: 'ClojureScript',
+  'clojure-in': 'Clojure In'
+}
+
+// For display only: the `?category=` filter matches the value as the post wrote it.
+export function categoryLabel(category = '') {
+  return (
+    categoryNames[category.toLowerCase()] ??
+    category.charAt(0).toUpperCase() + category.slice(1)
+  )
+}
+
 export function formatDate(ISO8601String: string) {
   try {
     const date = new Date(ISO8601String)
