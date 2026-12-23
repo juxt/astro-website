@@ -46,7 +46,7 @@ The small uppercase label over a group of footer links, underlined in the **Acce
 ## Relationships
 
 - The **Alignment step** is defined by the **Style guide**; pages follow the **Style guide**.
-- The **Logo lockup** is used wherever the JUXT logo appears on the site. Job listings on Google still use the older logo with its **Endorsement line**.
+- The **Logo lockup** is used wherever the JUXT logo appears on the site, apart from the XT26 page's own JUXT "and" Grid Dynamics heading. Job listings on Google still use the older logo with its **Endorsement line**.
 - Buttons and **Footer headings** are uppercase; every other heading, nav link and title is sentence case.
 
 ## Flagged ambiguities

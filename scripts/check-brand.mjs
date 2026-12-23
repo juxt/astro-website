@@ -38,9 +38,9 @@ const rules = [
   },
   {
     message: 'raw orange hex: use `accent` or `accent-dark`',
-    pattern: /#(f4901d|ad6310)(?![0-9a-f])/i,
+    pattern: /#(f4901d|ad6310)([0-9a-f]{2})?(?![0-9a-f])/i,
     // Where the tokens are defined and shown, and diagrams drawn inside posts.
-    except: /^(tailwind\.config\.cjs|src\/style-guide\/foundations\/Colours\.astro|src\/pages\/blog\/.*)$/,
+    except: /^(tailwind\.config\.cjs|src\/style-guide\/foundations\/Colours\.astro|src\/pages\/blog\/.*\.mdx?)$/,
     exceptEventPages: true
   }
 ]
@@ -72,7 +72,11 @@ function uppercaseHeadings(text) {
   ].filter(([block]) =>
     /text-transform:\s*uppercase|@apply[^;}]*(?<![\w-])uppercase/.test(block)
   )
-  return [...tags, ...css].map((match) => match.index)
+  // Classes that style headings from a wrapper, such as `prose-h2:`.
+  const variants = [
+    ...text.matchAll(/(prose-h[1-6]|\[&[_>]h[1-6]\]):uppercase(?![\w-])/g)
+  ]
+  return [...tags, ...css, ...variants].map((match) => match.index)
 }
 
 const lineAt = (text, index) => text.slice(0, index).split('\n').length

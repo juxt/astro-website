@@ -136,11 +136,11 @@ Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.
 
 ## Logo lockup
 
-"JUXT | [Grid Dynamics logo]". Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links, wherever the JUXT logo stands for the company, XT event pages included.
+"JUXT | [Grid Dynamics logo]". Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links, wherever the JUXT logo stands for the company, XT event pages included. The XT26 page keeps its own JUXT "and" Grid Dynamics heading.
 
 - Full size: JUXT logo 16px high, a 1px divider as tall as it, Grid Dynamics logo 18px high; about 175px wide. In a narrower space everything shrinks in proportion.
 - Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. The divider is decoration; screen readers hear "part of" in its place.
-- On black, `surface-darker` or another near-black surface only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
+- On black, `surface-darker` or the dark grey (`zinc-800`) of the XT24, consultation and roundtable pages only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.
 - Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
 - The Grid Dynamics artwork is its own file, `public/images/grid-dynamics/logo-on-dark.svg`. Crop any empty margin from a replacement, or it renders smaller.
