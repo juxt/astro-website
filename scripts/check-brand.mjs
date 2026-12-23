@@ -35,7 +35,10 @@ const rules = [
   },
   {
     message: 'old logo: use brand/LogoLockup',
-    pattern: /images\/logo(-on-light)?\.svg/
+    pattern: /images\/logo(-on-light)?\.svg/,
+    // These two form pages keep it, as the event pages do.
+    except: /^src\/pages\/(consultation|jdt-tech-roundtable)\.astro$/,
+    exceptEventPages: true
   },
   {
     message: 'raw orange hex: use `accent` or `accent-dark`',
