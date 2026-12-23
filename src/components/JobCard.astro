@@ -1,6 +1,6 @@
 ---
 import { CareerPostProps } from '@layouts/CareerPost.astro'
-import Clickable from './Clickable.astro'
+import Button from './brand/Button.astro'
 import DraftBanner from './DraftBanner'
 import { ClockIcon, LocationIcon, StarIcon } from './Icons'
 import { slugifyPath } from '@utils/common'
@@ -14,7 +14,7 @@ const careerJobLink = `/careers/${slug}`
 ---
 
 <div
-  class='flex flex-col justify-between gap-10 w-72 bg-gradient-to-b from-white to-neutral-100 shadow-lg hover:shadow-2xl transition-shadow'
+  class='flex flex-col justify-between gap-10 w-72 font-brand text-body brand:text-body-lg bg-gradient-to-b from-white to-neutral-100 shadow-lg hover:shadow-2xl transition-shadow'
 >
   <div class='flex flex-col justify-between'>
     <DraftBanner draft={draft} pageName='Job Profile' />
@@ -26,10 +26,10 @@ const careerJobLink = `/careers/${slug}`
           >
             <StarIcon className='w-full stroke-accent' />
           </div>
-          <div class='text-accent'>{department}</div>
+          <div class='text-zinc-600'>{department}</div>
         </div>
         <div class='flex flex-col gap-4'>
-          <div class='text-2xl font-light'>{position}</div>
+          <div class='text-subheading brand:text-subheading-lg'>{position}</div>
           <div class='flex flex-col gap-2'>
             <div class='flex gap-1 items-center'>
               <LocationIcon className='w-5 h-5 stroke-black' />
@@ -44,14 +44,10 @@ const careerJobLink = `/careers/${slug}`
       </div>
     </div>
   </div>
-  <div class='flex gap-4 p-4'>
-    <Clickable>
-      <a href={`mailto:careers@juxt.pro?subject=JOB APPLICATION: ${position}`}>
-        Apply Now
-      </a>
-    </Clickable>
-    <Clickable>
-      <a href={careerJobLink}> Full Job Profile</a>
-    </Clickable>
+  <div class='flex flex-wrap gap-4 p-4 text-black'>
+    <Button href={`mailto:careers@juxt.pro?subject=JOB APPLICATION: ${position}`}>
+      Apply now
+    </Button>
+    <Button variant='outline' href={careerJobLink}>Full job profile</Button>
   </div>
 </div>

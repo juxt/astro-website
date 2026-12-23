@@ -5,7 +5,7 @@ import Banner from '@components/Banner.astro'
 import DraftBanner from '@components/DraftBanner'
 import Section from '@components/Section.astro'
 import Layout from './Layout.astro'
-import Button from '@components/careers/Button.astro'
+import Button from '@components/brand/Button.astro'
 
 export type CareerPostProps = {
   location: string
@@ -95,51 +95,50 @@ const schema = JSON.stringify({
 
 <Layout navbar title={position} ogDescription={description}>
   <script slot='head' type='application/ld+json' set:html={schema}></script>
-  <main class='transition-colors bg-white'>
+  <main class='transition-colors bg-white font-brand'>
     <Banner
-      text='Job Profile'
+      brand
+      text='Job profile'
       style={{
         backgroundImage: `url(${bannerPicture})`
       }}
     />
     <DraftBanner draft={draft} pageName='Job Profile' />
-    <Section>
+    <Section brand className='py-[88px] brand:py-[112px]'>
       <div
-        class='flex flex-col lg:flex-row gap-20 py-16 text-black overflow-visible relative'
+        class='flex flex-col lg:flex-row gap-20 text-black overflow-visible relative'
       >
         <div
           class='flex flex-col lg:w-1/3 shrink-0 lg:sticky lg:top-28 self-start'
         >
-          <div class='text-lg text-zinc-800 font-semibold'>
+          <div class='text-body brand:text-body-lg text-zinc-800 font-semibold brand:font-semibold'>
             {department}
           </div>
-          <div class='text-md text-zinc-800'>
+          <div class='text-body brand:text-body-lg text-zinc-800'>
             {position}
           </div>
-          <div class='text-zinc-700 text-sm'>
+          <div class='text-body brand:text-body-lg text-zinc-700'>
             {contract}
           </div>
-          <div class='text-sm text-zinc-700'>
+          <div class='text-body brand:text-body-lg text-zinc-700'>
             {location}
           </div>
 
-          <div class='mt-4 text-sm font-medium font lg:w-60 text-zinc-800'>
+          <div class='mt-4 text-body brand:text-body-lg lg:w-60 text-zinc-800'>
             To apply, send your CV and a short covering letter to
             <a href='mailto:careers@juxt.pro' class='text-zinc-600 underline'> careers@juxt.pro</a>.
           </div>
-          <div class='mt-2 text-sm font-bold text-zinc-600 lg:w-60'>
+          <div class='mt-2 text-body brand:text-body-lg font-bold brand:font-bold text-zinc-600 lg:w-60'>
             Applicants must have a permanent right to work in the UK.
           </div>
           <div class='mt-4'>
-            <a href={`mailto:careers@juxt.pro?subject=JOB APPLICATION: ${position}`} >
-              <Button theme='dark-hovered'>
-                APPLY NOW
-              </Button>
-            </a>
+            <Button href={`mailto:careers@juxt.pro?subject=JOB APPLICATION: ${position}`}>
+              Apply now
+            </Button>
           </div>
         </div>
         <div
-          class='prose prose-a:text-accent hover:prose-a:text-black prose-a:transition-colors'
+          class='prose text-body brand:text-body-lg prose-h2:text-subheading brand:prose-h2:text-subheading-lg prose-a:text-accent-dark hover:prose-a:text-black prose-a:transition-colors'
         >
           <slot />
         </div>
