@@ -1,10 +1,17 @@
 ---
 import { Image } from 'astro:assets'
 
-const { src } = Astro.props;
+import type { HTMLAttributes } from 'astro/types'
 
-var props = Astro.props;
-delete props.src;
+type Props = Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height'> & {
+  src: string
+  alt: string
+  width?: number
+  height?: number
+  quality?: number
+}
+
+const { src, ...props } = Astro.props;
 
 const isSvg = src.endsWith('.svg');
 
