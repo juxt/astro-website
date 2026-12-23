@@ -94,6 +94,7 @@ const schema = JSON.stringify({
 ---
 
 <Layout navbar title={position} ogDescription={description}>
+  {/* eslint-disable-next-line astro/no-set-html-directive -- JSON-LD must be emitted unescaped */}
   <script slot='head' type='application/ld+json' set:html={schema}></script>
   <main class='transition-colors bg-white font-brand'>
     <Banner

@@ -8,7 +8,10 @@
     // Loaded by Astrobook for the style guide (see astro.config.ts)
     "src/**/*.stories.ts",
     "src/style-guide/Head.astro",
-    "src/style-guide/Home.astro"
+    "src/style-guide/Home.astro",
+    "src/components/{JobCard,TalkToUs}.astro",
+    "src/components/team/{GitHubRepositoriesSection,GitHubRepositoryItem}.astro",
+    "src/components/team/{QuoteSection,ResourceCollectionSection,ResourceItem,TwoColumnSection}.astro"
   ],
   "ignoreDependencies": [
     // Optional peer of eslint-plugin-astro, needed for its jsx-a11y rules

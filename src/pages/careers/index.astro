@@ -9,7 +9,6 @@ import Button from '@components/brand/Button.astro'
 import { buttonClasses } from '@components/brand/button-classes'
 import SectionHeading from '@components/brand/SectionHeading.astro'
 import OutlineItem from '@components/careers/OutlineItem.astro'
-import JobCard from '@components/JobCard.astro'
 import Section from '@components/Section.astro'
 import { CareerPostProps } from '@layouts/CareerPost.astro'
 import Layout from '@layouts/Layout.astro'
@@ -34,13 +33,6 @@ const workingAtJUXT = await getImage({
   width: 1700,
   quality: 90,
   alt: 'Working at JUXT'
-}).then((img) => img.src)
-
-const benefitsPicture = await getImage({
-  src: import('../../assets/site/career-benefits.jpeg'),
-  width: 1700,
-  quality: 90,
-  alt: 'benefits'
 }).then((img) => img.src)
 ---
 
