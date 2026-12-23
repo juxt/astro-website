@@ -10,7 +10,7 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `TextLink`.
+- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
