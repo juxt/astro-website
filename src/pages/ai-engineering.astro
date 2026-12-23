@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import Banner from '@components/Banner.astro'
 import Clickable from '@components/Clickable.astro'
@@ -11,16 +12,15 @@ type PhaseProps = {
   image: string
   direction?: 'left' | 'right' | 'center'
   weight: number
-  content: string
 }
 
-const phases = Object.values(import.meta.glob<PhaseProps>('../data/ai-engineering/*.md', { eager: true }))
+const phases = Object.values(import.meta.glob<MarkdownInstance<PhaseProps>>('../data/ai-engineering/*.md', { eager: true }))
 
 const phasesParsed = phases
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((phase) => ({
     ...phase.frontmatter,
-    content: phase.compiledContent()
+    Content: phase.Content
   }))
 
 const bannerPicture = await getImage({
@@ -86,9 +86,9 @@ const bannerPicture = await getImage({
                   <div class='flex flex-col gap-8'>
                     <div
                       class='flex [&_li]:list-disc flex-col gap-6 text-lg font-extralight'
-                      {/* eslint-disable-next-line */}
-                      set:html={phase.content}
-                    />
+                    >
+                      <phase.Content />
+                    </div>
                   </div>
                 </div>
               </div>
