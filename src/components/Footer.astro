@@ -1,5 +1,8 @@
 ---
 import LogoLockup from './brand/LogoLockup'
+import Button from './brand/Button.astro'
+import FooterHeading from './brand/FooterHeading.astro'
+import type { ButtonVariant } from './brand/button-classes'
 import {
   BlueskyIcon,
   GithubIcon,
@@ -12,7 +15,7 @@ import {
 
 type NavigationItem = {
   href: string
-  className?: string
+  buttonVariant?: ButtonVariant
   label?: string
   flag?: boolean
   icon?: string
@@ -80,7 +83,7 @@ const followUs = [
 
         <div class='flex flex-col gap-3'>
           <div class='flex flex-col gap-2'>
-            <div class='font-semibold text-zinc-300'>Head Office</div>
+            <div class='font-semibold text-zinc-300'>Head office</div>
             <div class='flex flex-col gap-1 text-xs text-zinc-400 font-light'>
               <div>2 Pear Tree Court, London</div>
               <div>EC1R 0DS, United Kingdom</div>
@@ -104,40 +107,47 @@ const followUs = [
             href='/privacy-policy'
             class='text-zinc-300 text-xs font-light underline'
           >
-            Privacy Policy
+            Privacy policy
           </a>
           <a
             href='/terms-of-use'
             class='text-zinc-300 text-xs font-light underline'
           >
-            Terms of Use
+            Terms of use
           </a>
           <a href='/contact' class='text-zinc-300 text-xs font-light underline'>
-            Contact Us
+            Contact us
           </a>
         </div>
       </div>
 
       <div
-        class='flex flex-col md:flex-row flex-wrap lg:justify-between gap-8 sm:gap-10 w-full'
+        class='grid md:grid-cols-2 min-[1100px]:flex min-[1100px]:justify-between gap-8 sm:gap-10 w-full'
       >
         {
           footer.map((group) => {
             return (
               <div class='flex flex-col gap-4 font-light'>
-                <div class='text-zinc-400 text-sm text-bold'>
-                  {group.groupLabel}
-                </div>
+                <FooterHeading as='h2'>{group.groupLabel}</FooterHeading>
                 <div class='flex flex-col gap-4 font-light'>
                   {group.items.map((item) => {
                     const Icon = renderIcon(item)
 
+                    if (item.buttonVariant) {
+                      return (
+                        <Button
+                          href={item.href}
+                          variant={item.buttonVariant}
+                          size='small'
+                        >
+                          {item.label}
+                        </Button>
+                      )
+                    }
+
                     return (
                       <a
-                        class:list={[
-                          'w-fit group flex gap-1 items-center text-zinc-100 capitalize text-xs hover:text-accent transition-colors',
-                          item.className
-                        ]}
+                        class='w-fit group flex gap-1 items-center text-zinc-100 text-xs hover:text-accent transition-colors'
                         href={item.href}
                       >
                         {item.label && (
@@ -188,9 +198,9 @@ const followUs = [
               target='_blank'
               action='https://JUXT.us13.list-manage.com/subscribe/post?u=b72ef384b5199134185cbeed8&id=a5edacb9c2'
               method='post'
-              class='flex gap-2 -mx-2'
+              class='flex gap-2 flex-wrap -mx-2'
             >
-              <div class='grow-[9999] basis-64 mt-3'>
+              <div class='grow-[9999] basis-52 mt-3'>
                 <div class='group relative'>
                   <svg
                     viewBox='0 0 24 24'
@@ -217,24 +227,22 @@ const followUs = [
                   />
                 </div>
               </div>
-              <div
-                class='grow flex mt-3 border ring-1 ring-accent border-accent px-4 py-1.5 w-fit hover:bg-accent transition-colors cursor-pointer hover:text-white visited:text-white active:text-white font-normal text-sm justify-center'
-              >
-                <button type='submit'>Subscribe</button>
-              </div>
+              <Button type='submit' size='small' class='grow mt-3'>
+                Subscribe
+              </Button>
             </form>
           </section>
         </div>
       </div>
 
       <div class='flex flex-col gap-4'>
-        <div class='text-zinc-400 text-sm text-bold text-center'>Follow Us</div>
+        <FooterHeading as='h2' class='mx-auto'>Follow us</FooterHeading>
         <div class='flex gap-4 font-light flex-wrap justify-center'>
           {
             followUs.map(({ icon: Icon, link, name }) => (
               <a
                 target='_blank'
-                class='group text-zinc-100 flex gap-2 items-center text-xs capitalize hover:text-accent transition-colors'
+                class='group text-zinc-100 flex gap-2 items-center text-xs hover:text-accent transition-colors'
                 href={link}
               >
                 <div class='w-4'>
