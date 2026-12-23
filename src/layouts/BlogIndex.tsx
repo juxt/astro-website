@@ -50,7 +50,10 @@ function paginationNumbers(pageNumber: number, totalPages: number) {
 
 // The dark variant of the GDCS UI Kit's navigation buttons, in our accent: the
 // listing is dark in both themes.
-const arrowClasses = `inline-flex items-center justify-center size-10 bg-black/30 text-white transition-colors hover:bg-black/50 disabled:opacity-50 disabled:pointer-events-none ${focusRing.rest}`
+const squareClasses = `inline-flex items-center justify-center size-10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing.rest}`
+const restClasses =
+  'bg-black/30 text-white enabled:hover:bg-black/50'
+const currentClasses = 'bg-accent text-black/90'
 
 function Chevrons({ path, back }: { path: string; back?: boolean }) {
   return (
@@ -81,7 +84,7 @@ function Pagination({ pageNumber, setPageNumber, totalPages }) {
     <button
       type='button'
       aria-label={name}
-      class={arrowClasses}
+      class={classNames(squareClasses, restClasses)}
       disabled={disabled}
       onClick={() => setPageNumber(target)}
     >
@@ -104,23 +107,15 @@ function Pagination({ pageNumber, setPageNumber, totalPages }) {
           <button
             key={num}
             type='button'
-            aria-label={`Page ${num + 1}`}
             aria-current={selected ? 'page' : undefined}
-            title={`Page ${num + 1}`}
             class={classNames(
-              'group inline-flex items-center justify-center h-8',
-              selected ? 'w-12' : 'w-8',
-              focusRing.rest
+              squareClasses,
+              'text-nav font-medium',
+              selected ? currentClasses : restClasses
             )}
             onClick={() => setPageNumber(num)}
           >
-            <span
-              class={
-                selected
-                  ? 'h-2 w-12 bg-accent'
-                  : 'size-2 bg-white transition-all group-hover:size-3 group-hover:bg-accent'
-              }
-            />
+            {num + 1}
           </button>
         )
       })}

@@ -84,7 +84,7 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 ## Pagination
 
-The blog listing's arrows and page markers follow the navigation buttons in the Grid Dynamics UI Kit, with `accent` in place of the kit's yellow and the usual focus outline. Square arrow buttons, a small square for each page and a bar for the current one.
+The blog listing's arrows and page markers follow the navigation buttons in the Grid Dynamics UI Kit, with `accent` in place of the kit's yellow and the usual focus outline. Square buttons for the arrows and page numbers, with the current page filled in `accent`. The kit's unnumbered page markers are for carousels, not lists of pages.
 
 ## Links
 
