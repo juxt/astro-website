@@ -5,18 +5,37 @@ const states = [
   { name: 'Empty', props: {} },
   { name: 'Filled', props: { value: 'Alex Morgan' } },
   { name: 'Focus', props: { showFocus: true } },
-  { name: 'Error', props: { invalid: true } }
+  { name: 'Error', props: { invalid: true } },
+  { name: 'Error with focus', props: { invalid: true, showFocus: true } }
 ]
 ---
 
 <div class='grid gap-12 sm:grid-cols-2 max-w-3xl'>
   {
     states.map(({ name, props }) => (
-      <div class='grid content-start gap-4'>
+      <div
+        class='grid content-start gap-4'
+        data-filled={name === 'Filled' || undefined}
+      >
         <h2 class='text-body brand:text-body-lg font-medium'>{name}</h2>
         <Field label='Name' required {...props} />
-        <Field label='Message' multiline rows={3} {...props} />
+        <Field
+          label='Message'
+          multiline
+          rows={3}
+          {...props}
+          value={undefined}
+        />
       </div>
     ))
   }
 </div>
+
+<script>
+  // The server render drops a textarea's value.
+  document
+    .querySelectorAll<HTMLTextAreaElement>('[data-filled] textarea')
+    .forEach((area) => {
+      area.value = 'We would like to talk about a new project.'
+    })
+</script>

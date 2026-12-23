@@ -2,10 +2,7 @@
 import Button from '../../components/brand/Button.astro'
 import SectionHeading from '../../components/brand/SectionHeading.astro'
 import { Field } from '../../components/brand/Field'
-import {
-  fieldRowClasses,
-  formErrorClasses
-} from '../../components/brand/field-classes'
+import { fieldRowClasses } from '../../components/brand/field-classes'
 ---
 
 <div class='grid gap-4 max-w-3xl'>
@@ -15,10 +12,12 @@ import {
     <Field label='Last name' required value='Morgan' />
   </div>
   <div class={fieldRowClasses}>
-    <Field label='Email address' type='email' required invalid />
-    <Field label='Phone' />
+    <Field label='Email address' type='email' required />
+    <Field label='Company' required />
   </div>
-  <Field label='Message' multiline rows={4} />
-  <p class={formErrorClasses}>All fields are required</p>
+  <div class={fieldRowClasses}>
+    <Field label='Job title' required />
+    <Field label='Country' required />
+  </div>
   <Button size='large' class='justify-self-end'>Submit</Button>
 </div>

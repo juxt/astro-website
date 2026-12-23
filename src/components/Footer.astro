@@ -24,7 +24,9 @@ type NavigationItem = {
   alt?: string
 }
 
-const navigation = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]
+const navigation = Object.values(
+  import.meta.glob('../data/metadata.json', { eager: true })
+) as any[]
 
 const [{ footer }] = navigation
 
@@ -187,8 +189,8 @@ const followUs = [
           your inbox
         </div>
 
-        <div class='flex flex-row gap-6 justify-center'>
-          <section class='max-w-sm sm:mx-auto sm:px-4'>
+        <div class='flex flex-row gap-6 justify-center w-full'>
+          <section class='w-full max-w-sm sm:mx-auto sm:px-4'>
             <h2 class='sr-only'>Sign up for our newsletter</h2>
             <NewsletterForm />
           </section>

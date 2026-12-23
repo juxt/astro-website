@@ -10,11 +10,12 @@ export const formErrorClasses = 'bg-red-50 text-red-700 text-sm px-3 py-2'
 // The focus line thickens with a shadow, so nothing moves. The transparent
 // outline shows up in forced-colours mode, where shadows don't.
 const base =
-  'w-full rounded-none border-0 border-b bg-transparent px-0.5 text-base text-inherit focus:outline-none aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:shadow-[0_1px_0_0_theme(colors.red.500)]'
+  'w-full rounded-none border-0 border-b bg-transparent px-0.5 text-base text-inherit focus:outline-none aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:shadow-[0_2px_0_0_theme(colors.red.500)]'
 
 const focused = {
   rest: 'border-current focus:border-accent-dark focus:shadow-[0_1px_0_0_theme(colors.accent-dark)]',
-  shown: 'border-accent-dark shadow-[0_1px_0_0_theme(colors.accent-dark)]'
+  shown:
+    'border-accent-dark shadow-[0_1px_0_0_theme(colors.accent-dark)] aria-[invalid=true]:shadow-[0_2px_0_0_theme(colors.red.500)]'
 }
 
 export function fieldClasses({ multiline = false, focus = false } = {}) {
