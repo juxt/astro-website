@@ -25,6 +25,7 @@ module.exports = {
         'body-lg': ['19px', { lineHeight: '1.6', fontWeight: '400' }],
         nav: ['15px', { lineHeight: '1.5', fontWeight: '400' }],
         button: ['14px', { lineHeight: '1.2', fontWeight: '800', letterSpacing: '0.8px' }],
+        'button-lg': ['16px', { lineHeight: '1.2', fontWeight: '800', letterSpacing: '0.8px' }],
         'footer-heading': ['13px', { lineHeight: '1.4', fontWeight: '700' }]
       },
       fontFamily: {
@@ -36,6 +37,9 @@ module.exports = {
         moonlight: '#0b0e14',
         // Brand colour roles. Named by use, not by value.
         accent: '#F4901D',
+        'accent-dark': '#AD6310',
+        link: '#0069B3',
+        'link-on-dark': '#4DA3E8',
         ink: '#1A1A1A',
         'surface-dark': '#000000',
         'surface-darker': '#111827',

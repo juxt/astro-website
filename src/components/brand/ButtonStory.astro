@@ -1,14 +1,36 @@
 ---
-/** Story wrapper: Astrobook passes props only, so the label goes in as `label`. */
+// Every story in a stories file shares one component, so `sizes` switches here.
 import Button from './Button.astro'
+import ButtonSizesStory from './ButtonSizesStory.astro'
+import type { ButtonVariant } from './button-classes'
 
-type Props = {
-  variant?: 'primary' | 'outline'
-  label: string
-  showHover?: boolean
-}
+type Props =
+  | { sizes: true; variant?: never; label?: never }
+  | { sizes?: false; variant: ButtonVariant; label: string }
 
-const { label, ...props } = Astro.props
+const { sizes = false, variant, label } = Astro.props
+
+const states = [
+  { name: 'Rest', props: {} },
+  { name: 'Hover', props: { showHover: true } },
+  { name: 'Keyboard focus', props: { showFocus: true } },
+  { name: 'Disabled', props: { disabled: true } }
+]
 ---
 
-<Button {...props}>{label}</Button>
+{
+  sizes ? (
+    <ButtonSizesStory />
+  ) : (
+    <div class='flex flex-wrap gap-6'>
+      {states.map(({ name, props }) => (
+        <div class='grid justify-items-start gap-2'>
+          <Button variant={variant} {...props}>
+            {label}
+          </Button>
+          <span class='text-body brand:text-body-lg'>{name}</span>
+        </div>
+      ))}
+    </div>
+  )
+}

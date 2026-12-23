@@ -4,13 +4,13 @@ The rules for how the JUXT site looks. JUXT is part of Grid Dynamics: the site k
 
 The style guide renders these rules from the real tokens and components, using [Astrobook](https://www.npmjs.com/package/astrobook). It is part of the site at `/style-guide`, both with `pnpm start` and in production. It is unlisted: anyone with the URL can open it, but no page links to it, and it is kept out of the sitemap and search engines.
 
-Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/style-guide/canvas.ts`. The colour, type, casing and spacing pages live in `src/style-guide/foundations/`.
+Each brand component has its story next to it: `Button.astro` → `Button.stories.ts` in `src/components/brand/`. Astrobook passes story `args` as props and can't fill a `<slot>`, so a component that takes slot content also gets a small `…Story.astro` wrapper beside it (see `ButtonStory.astro`). Put each story on the dark surface with `decorators: canvas` from `src/style-guide/canvas.ts` (`themedCanvas` for pieces also used on light, so the style guide's theme switch shows both). The colour, type, casing and spacing pages live in `src/style-guide/foundations/`.
 
 ## Building a page
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`.
+- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `TextLink`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
@@ -22,7 +22,10 @@ Legacy name still used by unmigrated pages: `Clickable` (replaced by `Button var
 
 | Token | Use for |
 |---|---|
-| `accent` | Buttons, links, highlights, the footer heading underline. The only highlight colour. |
+| `accent` | Buttons, highlights, the footer heading underline. The only highlight colour. |
+| `accent-dark` | A darker `accent`, for button hover and keyboard focus. |
+| `link` | Text links on light surfaces. |
+| `link-on-dark` | Text links on dark surfaces. |
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
@@ -63,12 +66,25 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 
 ## Buttons
 
-`<Button>` renders a link when given `href`, otherwise a `<button>`.
+`<Button>` renders a link when given `href`, otherwise a `<button>`. A link stays a link and a form control stays a button.
 
-- `variant='primary'` (default): the main action in a section. One per section.
-- `variant='outline'`: secondary actions, and lists of links such as "Read more".
+- `variant='primary'` (default): the main action in a section. One per section. `accent` fill, dark text.
+- `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent` border; the text takes the surrounding colour, so it reads on light and dark.
 
-`showHover` exists only so the style guide can show the hover state; leave it off on real pages. Known gap: white-on-orange hover text is about 2.3:1, below WCAG AA contrast. It's kept to match JUXT's existing hover; revisit if the brand changes further.
+- `size='medium'` (default, about 41px high), `'small'` (38px, lighter text) or `'large'` (56px).
+- Put an icon or `<Arrow />` inside the button; the spacing is built in. A long label wraps.
+
+Button styling is defined once, in `buttonClasses(variant, { size })` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
+
+Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel.
+
+`showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
+
+## Links
+
+`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
+
+A link goes somewhere; a button does something or is the main action of a section. Existing pages still use orange links.
 
 ## Logo lockup
 

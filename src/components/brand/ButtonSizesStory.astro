@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro'
+import Button from './Button.astro'
+
+const sizes = ['small', 'medium', 'large'] as const
+---
+
+<div class='grid justify-items-start gap-6'>
+  {
+    sizes.map((size) => (
+      <div class='flex flex-wrap items-center gap-4'>
+        <Button size={size}>Get in touch</Button>
+        <Button size={size} variant='outline'>
+          Book a consultation <Arrow />
+        </Button>
+        <span class='text-body brand:text-body-lg capitalize'>{size}</span>
+      </div>
+    ))
+  }
+  <div class='grid w-64 justify-items-start gap-2'>
+    <Button size='large'>
+      Book your strategy consultation <Arrow />
+    </Button>
+    <span class='text-body brand:text-body-lg'>A long label wraps</span>
+  </div>
+</div>
