@@ -17,13 +17,6 @@ const { frontmatter } = Astro.props
 const { bannerTitle, tabTitle } = frontmatter
 const { description } = frontmatter
 
-// The article's Markdown opens with its own `#` title; the banner's is the page's h1.
-// Demoted here because the Markdown is also the source of the PDF.
-const article = (await Astro.slots.render('default')).replace(
-  /<(\/?)h1\b/g,
-  '<$1h2'
-)
-
 const shareIconStyle =
   'fill-zinc-800 dark:fill-zinc-300 hover:fill-accent dark:hover:fill-accent transition-colors'
 ---
@@ -73,10 +66,11 @@ const shareIconStyle =
 
     <!-- AI Radar Content -->
     <div class='ai-radar-container max-w-page px-6 brand:px-12 mx-auto'>
-      {/* eslint-disable-next-line astro/no-set-html-directive -- the site's own rendered Markdown */}
-      <article set:html={article}
+      <article
         class='py-[88px] brand:py-[112px] prose prose-lg dark:prose-invert max-w-none text-body brand:text-body-lg prose-h2:font-brand prose-h2:text-section brand:prose-h2:text-section-lg prose-h3:font-brand prose-h3:text-subheading brand:prose-h3:text-subheading-lg'
-      />
+      >
+        <slot />
+      </article>
     </div>
   </main>
 </Layout>
