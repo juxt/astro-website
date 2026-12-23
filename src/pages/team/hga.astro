@@ -1,28 +1,17 @@
 ---
 import * as myData from '../../data/people/hga.md'
 
-const { code, jobTitle, fullName } = myData.frontmatter
+const { jobTitle, fullName } = myData.frontmatter
 
-import { getImage, Image } from 'astro:assets'
 import ProfilePage from '@components/team/ProfilePage.astro'
 
-import Section from '@components/team/Section.astro'
-import TwoColumnSection from '@components/team/TwoColumnSection.astro'
 import GreetingSection from '@components/team/GreetingSection.astro'
-import QuoteSection from '@components/team/QuoteSection.astro'
 import LatestBlogsSection from '@components/team/LatestBlogsSection.astro'
-import ResourceCollectionSection from '@components/team/ResourceCollectionSection.astro'
-import GitHubRepositoriesSection from '@components/team/GitHubRepositoriesSection.astro'
-import GitHubRepositoryItem from '@components/team/GitHubRepositoryItem.astro'
 import ContactSection from '@components/team/ContactSection.astro'
-import ResourceItem from '@components/team/ResourceItem.astro'
-import SmallTitle from '@components/team/SmallTitle.astro'
 import SimpleColumn from '@components/team/SimpleColumn.astro'
 import FeatureSection from '@components/team/FeatureSection.astro'
 import FeatureText from '@components/team/FeatureText.astro'
 import FeatureYouTube from '@components/team/FeatureYouTube.astro'
-import GallerySection from '@components/team/GallerySection.astro'
-import GalleryImage from '@components/team/GalleryImage.astro'
 import MeetOtherExecs from '@components/team/MeetOtherExecs.astro'
 
 description: "Meet Henry Garner, CTO at JUXT. Learn about his expertise in AI-assisted engineering, data science and functional programming."

@@ -9,6 +9,7 @@
     "check-blog-filenames": "node scripts/check-blog-filenames.mjs",
     "code-quality": "fallow --skip health",
     "typecheck": "astro check --minimumSeverity error",
+    "lint": "eslint . --max-warnings 0",
     "build": "pnpm run check-blog-filenames && astro build && pnpm run build:css && pnpm run pagefind",
     "preview": "astro preview",
     "prepare": "husky install",

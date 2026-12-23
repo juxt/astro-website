@@ -1,4 +1,4 @@
-import { formatDate } from '@utils/common'
+import { categoryLabel, formatDate } from '@utils/common'
 import { Blog, Person } from '@utils/types'
 import DraftBanner from './DraftBanner'
 import { TagIcon } from './Icons'
@@ -16,11 +16,11 @@ function BlogAuthor({ name, lastName, image, jobTitle }: Person) {
         </div>
       </div>
       <div className='flex flex-col gap-1'>
-        <div className='text-sm dark:text-zinc-100 underline-offset-2'>
+        <div className='dark:text-zinc-100 underline-offset-2'>
           <div>{name}</div>
           <div>{lastName}</div>
         </div>
-        <div className='text-xs w-28 dark:text-zinc-300'>{jobTitle}</div>
+        <div className='dark:text-zinc-300'>{jobTitle}</div>
       </div>
     </>
   )
@@ -40,19 +40,19 @@ export function BlogCard({
   return (
     <a
       href={href}
-      className='h-full group cursor-pointer flex justify-between flex-col w-96 mx-auto bg-gradient-to-b from-white to-neutral-100 dark:from-slate-700 dark:to-slate-800 relative shadow-lg hover:shadow-2xl transition-all'
+      className='font-brand text-body brand:text-body-lg h-full group cursor-pointer flex justify-between flex-col w-96 mx-auto bg-gradient-to-b from-white to-neutral-100 dark:from-slate-700 dark:to-slate-800 relative shadow-lg hover:shadow-2xl transition-all'
     >
       <div className='text-black py-4 w-full h-full relative flex flex-col justify-between'>
         <div className='flex flex-col pb-10 gap-4'>
-          <div className='flex justify-between px-4 items-center font-mono'>
+          <div className='flex justify-between px-4 items-center gap-4'>
             <div className='flex gap-1 items-center'>
               <TagIcon className='w-4 h-4 stroke-accent dark:stroke-slate-300' />
-              <div className='text-accent dark:text-zinc-300 font-medium uppercase text-sm'>
-                {category}
+              <div className='text-accent dark:text-zinc-300 font-medium brand:font-medium'>
+                {categoryLabel(category)}
               </div>
             </div>
 
-            <div className='text-zinc-600 dark:text-zinc-300 text-xs'>
+            <div className='text-zinc-600 dark:text-zinc-300'>
               {formatDate(publishedDate)}
             </div>
           </div>
@@ -71,10 +71,10 @@ export function BlogCard({
                 className='absolute h-full top-0 left-1/2 -translate-x-1/2'
               />
             </div>
-            <h2 className='px-4 dark:text-zinc-50 text-2xl font-light capitalize underline-offset-4 hover:underline'>
+            <h2 className='px-4 dark:text-zinc-50 text-subheading brand:text-subheading-lg underline-offset-4 hover:underline'>
               {title}
             </h2>
-            <h3 className='px-4 dark:text-zinc-50 font-light'>{description}</h3>
+            <p className='px-4 dark:text-zinc-50'>{description}</p>
           </div>
         </div>
         {!hideAuthor && (
