@@ -1,6 +1,7 @@
 ---
 import { Blog } from '@utils/types'
 import { MarkdownInstance } from 'astro'
+import Button from '../components/brand/Button.astro'
 import AIRadarDownloadPdf from '../components/AIRadarDownloadPdf.astro'
 import { RADAR_COLORS, getQuadrantColorFromPath } from '../utils/radar-colors'
 import aiRadarImage from '../assets/site/ai-radar.jpg'
@@ -45,6 +46,13 @@ function inferPathInfo(pathname: string): {
 
   return { inferredParentSection, bannerColor }
 }
+
+// The Markdown uses `#` for the rings, under the banner's h1. Every level moves
+// down one here because the Markdown is also the source of the PDF.
+const article = (await Astro.slots.render('default')).replace(
+  /<(\/?)h([1-5])\b/g,
+  (_, slash, level) => `<${slash}h${Number(level) + 1}`
+)
 ---
 
 <Layout
@@ -58,14 +66,15 @@ function inferPathInfo(pathname: string): {
     <!-- Full-width Section Banner -->
     <div class='w-full shadow-lg py-8' style={`background: ${bannerColor}`}>
       <div
-        class='flex sm:flex-row flex-col gap-6 justify-between items-center px-4 sm:px-12 2xl:px-0 max-w-6xl mx-auto'
+        class='flex sm:flex-row flex-col gap-6 justify-between items-center text-white max-w-page px-6 brand:px-12 mx-auto'
       >
         <div class='flex items-center gap-4'>
           {
             inferredParentSection && (
-              <a
+              <Button
+                variant='outline'
+                size='small'
                 href={`/${inferredParentSection}`}
-                class='inline-flex items-center gap-3 text-sm text-white/90 font-medium px-4 py-2 rounded-lg bg-white/10'
               >
                 <svg
                   class='w-5 h-5'
@@ -81,11 +90,11 @@ function inferPathInfo(pathname: string): {
                   />
                 </svg>
                 Back
-              </a>
+              </Button>
             )
           }
           <h1
-            class='text-2xl md:text-3xl font-bold text-white tracking-wide flex-1 text-center'
+            class='font-brand text-headline brand:text-headline-lg text-white flex-1 text-center'
           >
             {title}
           </h1>
@@ -97,12 +106,11 @@ function inferPathInfo(pathname: string): {
     </div>
 
     <!-- AI Radar Section Content -->
-    <div
-      class='ai-radar-section-container px-4 sm:px-12 2xl:px-0 max-w-6xl mx-auto'
-    >
-      <article class='py-8 prose prose-lg dark:prose-invert max-w-none'>
-        <slot />
-      </article>
+    <div class='ai-radar-section-container max-w-page px-6 brand:px-12 mx-auto'>
+      <article
+        class='py-[88px] brand:py-[112px] prose prose-lg dark:prose-invert max-w-none text-body brand:text-body-lg prose-h2:font-brand prose-h2:text-section brand:prose-h2:text-section-lg prose-h3:font-brand prose-h3:text-subheading brand:prose-h3:text-subheading-lg'
+        set:html={article}
+      />
     </div>
   </main>
 </Layout>
