@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets'
 import Section from '@components/team/Section.astro'
 import { parseBlogs, bgColorClass } from '@utils/common'
 import { BlogCard } from '@components/BlogCard'
+import Button from '@components/brand/Button.astro'
 import SmallTitle from '@components/team/SmallTitle.astro'
 
 const isDev = import.meta.env.DEV;
@@ -44,9 +45,9 @@ const blogs = filteredBlogs
     .sort((a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime());
 ---
 <>
-  <Section className="pt-20" {...Astro.props}>
+  <Section className="pt-[88px] brand:pt-[112px]" {...Astro.props}>
     <div class="pb-10 flex flex-col items-center">
-      <SmallTitle>{title || 'Recent Content'}</SmallTitle>
+      <SmallTitle className="text-center">{title || 'Recent content'}</SmallTitle>
       <slot/>
     </div>
   </Section>
@@ -73,9 +74,9 @@ const blogs = filteredBlogs
     }
   </div>
 
-  <Section className="pb-20" {...Astro.props}>
+  <Section className="pb-[88px] brand:pb-[112px]" {...Astro.props}>
     <div class="pt-10 flex flex-col items-center">
-        <a class="bg-accent px-4 py-3 text-white rounded-sm" href={"/blog?personName=" + name + "&personLastName=" + lastName}>More...</a>
+        <Button href={"/blog?personName=" + name + "&personLastName=" + lastName}>More...</Button>
     </div>
   </Section>
 </>

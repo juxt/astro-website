@@ -13,10 +13,10 @@ if (bgColor) {
 }
 ---
 <div class={bgClass}>
-  { title && <h2 class="text-lg font-medium">{title}</h2> }
-  { subtitle && <h3 class="text-sm font-medium">{subtitle}</h3> }
+  { title && <h2 class="text-subheading brand:text-subheading-lg">{title}</h2> }
+  { subtitle && <p class="pt-2 text-body brand:text-body-lg font-medium brand:font-medium">{subtitle}</p> }
   
-  <div class="pt-2 overflow-hidden">
+  <div class="pt-4 text-body brand:text-body-lg">
     <slot/>
   </div>
 </div>
