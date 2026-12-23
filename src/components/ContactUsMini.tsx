@@ -2,11 +2,11 @@ import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
+import { inputClasses } from './field-classes'
 
 const inputProps = {
   type: 'text',
-  className:
-    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+  className: inputClasses
 }
 
 function Form() {

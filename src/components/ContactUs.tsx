@@ -5,11 +5,11 @@ import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
-import { fieldClasses } from './field-classes'
+import { inputClasses } from './field-classes'
 
 const inputProps = {
   type: 'text',
-  className: `${fieldClasses} flex-grow-1 border-accent rounded-sm block py-2.5 px-2.5`
+  className: inputClasses
 }
 
 function TickBox({ text }: { text: string }) {
