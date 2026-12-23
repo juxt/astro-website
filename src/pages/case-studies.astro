@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
@@ -6,7 +7,7 @@ import type { CaseStudyProps } from '@layouts/CaseStudy.astro'
 import CaseStudy from '@layouts/CaseStudy.astro'
 import Layout from '@layouts/Layout.astro'
 
-const caseStudies = Object.values(import.meta.glob<CaseStudyProps>(
+const caseStudies = Object.values(import.meta.glob<MarkdownInstance<CaseStudyProps>>(
   '../data/case-studies/*.md', { eager: true }
 ))
 

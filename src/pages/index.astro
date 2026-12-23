@@ -9,7 +9,7 @@ import Button from '@components/brand/Button.astro'
 import SectionHeading from '@components/brand/SectionHeading.astro'
 import { QuoteIcon } from '@components/Icons'
 import Section from '@components/Section.astro'
-import ContactUsMini from '@components/ContactUsMini.tsx'
+import ContactUsMini from '@components/ContactUsMini'
 import { Blog, Person } from '@utils/types'
 import CaseStudy, { CaseStudyProps } from '@layouts/CaseStudy.astro'
 import Layout from '@layouts/Layout.astro'
@@ -89,7 +89,7 @@ const blogs = Object.values(import.meta.glob<MarkdownInstance<Blog>>('./blog/{*.
 
 const isDev = import.meta.env.DEV
 
-const caseStudies = Object.values(import.meta.glob<CaseStudyProps>(
+const caseStudies = Object.values(import.meta.glob<MarkdownInstance<CaseStudyProps>>(
   '../data/case-studies/*.md', { eager: true }
 ))
 
@@ -118,16 +118,15 @@ type PhaseProps = {
   image: string
   direction?: 'left' | 'right' | 'center'
   weight: number
-  content: string
 }
 
-const phases = Object.values(import.meta.glob<PhaseProps>('../data/ai-engineering/*.md', { eager: true }))
+const phases = Object.values(import.meta.glob<MarkdownInstance<PhaseProps>>('../data/ai-engineering/*.md', { eager: true }))
 
 const phasesParsed = phases
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((phase) => ({
     ...phase.frontmatter,
-    content: phase.compiledContent()
+    Content: phase.Content
   }))
 
 const phaseImages = [
@@ -234,9 +233,9 @@ const featuredBlogs = await parseBlogs({
                   <div class='flex flex-col gap-8'>
                     <div
                       class='flex [&_li]:list-disc flex-col gap-6 text-body brand:text-body-lg'
-                      {/* eslint-disable-next-line */}
-                      set:html={phase.content}
-                    />
+                    >
+                      <phase.Content />
+                    </div>
                   </div>
                 </div>
               </div>
