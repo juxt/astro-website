@@ -68,8 +68,8 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 
 ## Button or text link
 
-- **Button:** does something (send, subscribe, filter, download), or is the main action of a section, even when that action is a link.
-- **Text link:** takes the reader somewhere and isn't the section's main action. Always a text link inside a sentence.
+- **Button:** does something (send, subscribe, filter, download), or is one of a section's actions, even when that action is a link.
+- **Text link:** takes the reader somewhere without being one of those actions. Always a text link inside a sentence.
 
 Some controls are neither:
 
@@ -91,13 +91,13 @@ Pick the size by where the button sits:
 - `size='small'` (38px, lighter text): the navbar, the footer, the newsletter signup, filters and toolbars.
 - `size='large'` (56px): the closing call to action of a landing page, when it stands alone.
 
-- Put an icon or `<Arrow />` inside the button; the spacing is built in. A long label wraps.
+Put an icon or `<Arrow />` inside the button; the spacing is built in. A long label wraps.
 
 Button styling is defined once, in `buttonClasses(variant, { size })` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
 Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel, and it barely shows on the AI Radar's coloured banners. There is no black variant: keep buttons off orange panels.
 
-A form must show that it is sending, and stop a second submit: replace the form with a sending message, or disable the button and change its label ("Submitting..."). `Button` has no loading state of its own.
+A form must show that it is sending, and stop a second submit: replace the form with a sending message, or disable the button and change its label ("Submitting..."). `Button` has no loading state of its own. The newsletter signup is the exception: it posts to Mailchimp in a new tab.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
@@ -118,7 +118,7 @@ Links inside running text are blue on every page, including articles, job posts 
 - `mailto:` and `tel:`: same tab.
 - The privacy policy link inside a form: new tab, so that typed text isn't lost.
 
-Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.config.ts`). In `.astro` and `.tsx` files, add it yourself.
+Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.config.ts`); for now that also catches their `mailto:` and `tel:` links. In `.astro` and `.tsx` files, add it yourself.
 
 ## Logo lockup
 
