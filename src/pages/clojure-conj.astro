@@ -177,7 +177,7 @@ const finalResources = await Promise.all(
       Clojure blog posts by JUXT
     </SectionHeading>
     <div
-      class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
+      class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
     >
       {
         finalResources.map((blog) => {

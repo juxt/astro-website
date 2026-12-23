@@ -31,7 +31,9 @@ export function ClojureInBlogs({
       <div className='flex flex-row flex-wrap items-start gap-4 pb-4 text-white'>
         {industries?.map(({ label, value }) => {
           return (
-            <div
+            <button
+              type='button'
+              aria-pressed={selectedIndustry === value}
               onClick={() => setSelectedIndustry(value)}
               className={buttonClasses(
                 selectedIndustry === value ? 'primary' : 'outline',
@@ -39,7 +41,7 @@ export function ClojureInBlogs({
               )}
             >
               {label}
-            </div>
+            </button>
           )
         })}
       </div>

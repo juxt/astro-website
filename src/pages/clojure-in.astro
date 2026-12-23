@@ -160,7 +160,7 @@ const finalResources = await parseBlogs({
       <div class='flex flex-col gap-10'>
         <h3 class='font-brand text-subheading brand:text-subheading-lg text-white'>Podcast</h3>
         <div
-          class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10 text-white'
+          class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10 text-white'
         >
           {
             podcasts.map((podcast) => {
@@ -205,7 +205,7 @@ const finalResources = await parseBlogs({
         </a>
         <h3 class='font-brand text-subheading brand:text-subheading-lg text-white'>Blog posts</h3>
         <div
-          class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
+          class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
         >
           {
             finalResources.map((blog) => {
