@@ -1,0 +1,21 @@
+---
+import Pagination from './Pagination'
+
+type Props = {
+  page?: number
+  showHover?: boolean
+  showFocus?: boolean
+}
+
+const { page = 1, showHover = false, showFocus = false } = Astro.props
+---
+
+<div class='bg-surface-darker p-6'>
+  <Pagination
+    pageNumber={page - 1}
+    totalPages={31}
+    setPageNumber={() => {}}
+    showHover={showHover}
+    showFocus={showFocus}
+  />
+</div>
