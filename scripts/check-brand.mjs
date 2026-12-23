@@ -3,7 +3,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 
 // XT event pages keep their own design, as a record of each event.
-const eventPage = /^src\/(components\/XT2\d|pages\/xt2\d|components\/ContactUsFormXT2\d)/
+const eventPage =
+  /^src\/(components\/XT2\d|pages\/xt2\d|components\/ContactUsFormXT2\d)/
 
 const files = [
   ...readdirSync('src', { recursive: true })
@@ -40,7 +41,8 @@ const rules = [
     message: 'raw orange hex: use `accent` or `accent-dark`',
     pattern: /#(f4901d|ad6310)([0-9a-f]{2})?(?![0-9a-f])/i,
     // Where the tokens are defined and shown, and diagrams drawn inside posts.
-    except: /^(tailwind\.config\.cjs|src\/style-guide\/foundations\/Colours\.astro|src\/pages\/blog\/.*\.mdx?)$/,
+    except:
+      /^(tailwind\.config\.cjs|src\/style-guide\/foundations\/Colours\.astro|src\/pages\/blog\/.*\.mdx?)$/,
     exceptEventPages: true
   }
 ]
