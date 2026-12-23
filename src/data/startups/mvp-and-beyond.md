@@ -1,5 +1,5 @@
 ---
-title: 'MVP and Beyond'
+title: 'MVP and beyond'
 image: 'mvp-and-beyond.jpg'
 weight: 0
 direction: 'left'

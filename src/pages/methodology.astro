@@ -1,9 +1,10 @@
 ---
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
-import Clickable from '@components/Clickable.astro'
 import { ChevronRightIcon, TickIcon } from '@components/Icons'
 import Section from '@components/Section.astro'
+import Button from '@components/brand/Button.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 
 const threadsPicture = await getImage({
@@ -18,14 +19,15 @@ const threadsPicture = await getImage({
 <Layout title='JUXT' navbar>
   <main>
     <Section
+      brand
       style={{
         backgroundImage: `url(${threadsPicture})`
       }}
-      className={'bg-slate-900 bg-[length:0px_0px] md:bg-no-repeat md:bg-right md:bg-contain py-20 text-white'}
+      className={'bg-slate-900 bg-[length:0px_0px] md:bg-no-repeat md:bg-right md:bg-contain py-[88px] brand:py-[112px] text-white'}
     >
       <div class='md:w-1/2'>
-        <h2 class='text-4xl pb-10 font-bold'>Our Approach</h2>
-        <div class='text-lg font-extralight flex flex-col gap-8'>
+        <h1 class='pb-10 text-headline brand:text-headline-lg'>Our approach</h1>
+        <div class='text-body brand:text-body-lg flex flex-col gap-8'>
           <p class=''>
             Complexity, still the primary cause of failure and delay of IT
             projects, arises from the <span class='italic'>
@@ -38,8 +40,8 @@ const threadsPicture = await getImage({
             <span class='font-bold text-accent'>form</span>,
             <span class='font-bold text-accent'>data</span>, and
             <span class='font-bold text-accent'>time</span>
-              — their subtle interactions and couplings combine to have a
-            suffocating impact on software projects.
+             — their subtle interactions and couplings combine to have a suffocating
+            impact on software projects.
           </p>
           <p class=''>
             Our approach to building IT systems is defined by a unique
@@ -76,13 +78,11 @@ const threadsPicture = await getImage({
         </div>
       </div>
     </Section>
-    <Section className={'bg-white py-20 text-black'}>
+    <Section brand className={'bg-white py-[88px] brand:py-[112px] text-black'}>
       <div class='flex justify-between flex-col lg:flex-row'>
         <div class='lg:w-1/2'>
-          <h2 class='text-6xl lg:text-7xl font-semibold pb-10 uppercase'>
-            Time
-          </h2>
-          <div class='font-extralight flex flex-col gap-6'>
+          <SectionHeading class='pb-10'>Time</SectionHeading>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p class=''>
               We believe that systems should be built on the conceptual bedrock
               of a dual timeline. This provides a universal set of essential
@@ -133,7 +133,7 @@ const threadsPicture = await getImage({
         </div>
       </div>
     </Section>
-    <Section className={'bg-black py-20'}>
+    <Section brand className={'bg-black py-[88px] brand:py-[112px]'}>
       <div class='flex justify-between flex-col-reverse lg:flex-row text-white'>
         <div
           class='lg:w-1/2 lg:self-center flex justify-center lg:justify-start overflow-hidden'
@@ -147,10 +147,8 @@ const threadsPicture = await getImage({
           />
         </div>
         <div class='lg:w-1/2'>
-          <h2 class='text-6xl lg:text-7xl font-semibold pb-10 uppercase'>
-            Data
-          </h2>
-          <div class='font-extralight flex flex-col gap-6'>
+          <SectionHeading class='pb-10'>Data</SectionHeading>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               Data is fundamental to the creation of software. It will routinely
               outlive the interpretations we derive from it and the applications
@@ -179,20 +177,18 @@ const threadsPicture = await getImage({
               towards the correct approach for data management, and
               organizations, such as
               <span class='font-bold text-accent'>Facebook</span> and
-              <span class='font-bold text-accent'>Google</span> have proved how
-              powerful the widespread use of graph-structured data can be.
+              <span class='font-bold text-accent'>Google</span> have proved how powerful
+              the widespread use of graph-structured data can be.
             </p>
           </div>
         </div>
       </div>
     </Section>
-    <Section className={'bg-white py-20 text-black'}>
+    <Section brand className={'bg-white py-[88px] brand:py-[112px] text-black'}>
       <div class='flex justify-between flex-col lg:flex-row'>
         <div class='lg:w-1/2'>
-          <h2 class='text-6xl lg:text-7xl font-semibold pb-10 uppercase'>
-            Form
-          </h2>
-          <div class='font-extralight flex flex-col gap-6'>
+          <SectionHeading class='pb-10'>Form</SectionHeading>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               Organizations can unlock different amounts of value from data
               depending on how they interpret it, how they shape it and the
@@ -206,11 +202,10 @@ const threadsPicture = await getImage({
               </span>
             </p>
             <p>
-              These are the <span class='font-bold text-accent'>forms</span> we
-              construct for interpreting, analyzing and extracting value from
-              our data. Tools such as relational schemas and ontologies are
-              common structures we use for understanding, analyzing and managing
-              our information.
+              These are the <span class='font-bold text-accent-dark'>forms</span
+              > we construct for interpreting, analyzing and extracting value from
+              our data. Tools such as relational schemas and ontologies are common
+              structures we use for understanding, analyzing and managing our information.
             </p>
             <p>
               Too often, software developers will attempt to "codify" these
@@ -237,7 +232,7 @@ const threadsPicture = await getImage({
         </div>
       </div>
     </Section>
-    <Section className={'bg-black py-20'}>
+    <Section brand className={'bg-black py-[88px] brand:py-[112px]'}>
       <div class='flex justify-between flex-col-reverse lg:flex-row text-white'>
         <div
           class='lg:w-1/2 lg:self-center flex justify-center lg:justify-start relative'
@@ -258,18 +253,15 @@ const threadsPicture = await getImage({
           />
         </div>
         <div class='lg:w-1/2 pb-16'>
-          <h2 class='text-6xl lg:text-7xl font-semibold pb-10 uppercase'>
-            Code
-          </h2>
-          <div class='font-extralight flex flex-col gap-6'>
+          <SectionHeading class='pb-10'>Code</SectionHeading>
+          <div class='text-body brand:text-body-lg flex flex-col gap-6'>
             <p>
               The software <span class='italic'>patterns</span> and
-              <span class='italic'>practices</span> that underlie your
-              application architecture are certainly important, but less
-              fundamentally relevant than making the correct choices with
-              regards to the structure of your data in time. Assuming those
-              other foundations are in place, we believe that the best approach
-              to code is to keep it
+              <span class='italic'>practices</span> that underlie your application
+              architecture are certainly important, but less fundamentally relevant
+              than making the correct choices with regards to the structure of your
+              data in time. Assuming those other foundations are in place, we believe
+              that the best approach to code is to keep it
               <span class='italic'>short, readable</span> and
               <span class='italic'>expressive</span>.
             </p>
@@ -306,22 +298,22 @@ const threadsPicture = await getImage({
               <span class='italic'>logic</span>, pure functional
               <span class='italic'>calculations</span> and
               <span class='italic'>derivations</span>, with resulting
-              <span class='italic'>actions</span> that automate the execution of
-              business processes.
+              <span class='italic'>actions</span> that automate the execution of business
+              processes.
             </p>
             <p>As software complexity is tamed, productivity soars.</p>
           </div>
         </div>
       </div>
     </Section>
-    <Section className={'bg-white py-20 text-black'}>
+    <Section brand className={'bg-white py-[88px] brand:py-[112px] text-black'}>
       <div>
         <div class='lg:w-2/3'>
-          <h2 class='text-4xl pb-10 font-bold'>Enabling Technologies</h2>
-          <h3 class='text-xl font-extralight pb-14 lg:pb-20'>
+          <SectionHeading class='pb-10'>Enabling technologies</SectionHeading>
+          <p class='text-lead brand:text-lead-lg pb-14 lg:pb-20'>
             We select and develop particular tools and technologies that compose
             harmoniously, chosen to support our methodology.
-          </h3>
+          </p>
         </div>
       </div>
 
@@ -339,8 +331,8 @@ const threadsPicture = await getImage({
             />
           </div>
           <div class='lg:w-1/2 shrink-0'>
-            <h2 class='text-4xl font-semibold pb-10'>XTDB</h2>
-            <div class='font-extralight flex flex-col gap-6'>
+            <h3 class='text-subheading brand:text-subheading-lg pb-10'>XTDB</h3>
+            <div class='text-body brand:text-body-lg flex flex-col gap-6'>
               <p>XTDB is our unbundled bitemporal graph database:</p>
               <div>
                 <div class='flex items-center'>
@@ -370,11 +362,13 @@ const threadsPicture = await getImage({
                 'valid' time and 'transaction' time. Queries that are often
                 impossible in other databases are made simple in XTDB.
               </p>
-              <Clickable>
-                <a href='https://xtdb.com/' target='_blank'>
-                  See more at xtdb.com
-                </a>
-              </Clickable>
+              <Button
+                variant='outline'
+                href='https://xtdb.com/'
+                target='_blank'
+              >
+                See more at xtdb.com
+              </Button>
             </div>
           </div>
         </div>
@@ -392,8 +386,10 @@ const threadsPicture = await getImage({
             />
           </div>
           <div class='lg:w-1/2 shrink-0'>
-            <h2 class='text-4xl font-semibold pb-10'>Clojure</h2>
-            <div class='font-extralight flex flex-col gap-6'>
+            <h3 class='text-subheading brand:text-subheading-lg pb-10'>
+              Clojure
+            </h3>
+            <div class='text-body brand:text-body-lg flex flex-col gap-6'>
               <p>
                 Many object-oriented programming languages coax the developer
                 into coupling code with data.
@@ -420,8 +416,10 @@ const threadsPicture = await getImage({
             />
           </div>
           <div class='lg:w-1/2 shrink-0'>
-            <h2 class='text-4xl font-semibold pb-10'>Agile</h2>
-            <div class='font-extralight flex flex-col gap-6'>
+            <h3 class='text-subheading brand:text-subheading-lg pb-10'>
+              Agile
+            </h3>
+            <div class='text-body brand:text-body-lg flex flex-col gap-6'>
               <p>
                 JUXT's leadership is made up of experienced software consultants
                 who have led Agile projects, run Agile training courses and
@@ -451,8 +449,10 @@ const threadsPicture = await getImage({
             />
           </div>
           <div class='lg:w-1/2 shrink-0'>
-            <h2 class='text-4xl font-semibold pb-10'>Cloud</h2>
-            <div class='font-extralight flex flex-col gap-6'>
+            <h3 class='text-subheading brand:text-subheading-lg pb-10'>
+              Cloud
+            </h3>
+            <div class='text-body brand:text-body-lg flex flex-col gap-6'>
               <p>
                 We’ve been building systems on AWS since early 2014, over that
                 time we’ve accumulated first-hand knowledge and expertise of

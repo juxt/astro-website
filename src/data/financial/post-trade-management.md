@@ -1,5 +1,5 @@
 ---
-title: 'Post Trade Management'
+title: 'Post trade management'
 tech:
   - 'Cloud'
   - 'Kotlin'

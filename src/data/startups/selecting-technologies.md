@@ -1,5 +1,5 @@
 ---
-title: 'Selecting Technologies'
+title: 'Selecting technologies'
 image: 'selecting-technologies.jpg'
 weight: 1
 direction: 'right'

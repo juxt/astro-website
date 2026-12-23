@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 import ContactUsMini from '@components/ContactUsMini'
 
@@ -17,7 +18,9 @@ type StartUpsProps = {
   weight: number
 }
 
-const startUps = Object.values(import.meta.glob<StartUpsProps>('../data/startups/*.md', { eager: true }))
+const startUps = Object.values(
+  import.meta.glob<StartUpsProps>('../data/startups/*.md', { eager: true })
+)
 
 const startUpsParsed = startUps
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
@@ -37,6 +40,7 @@ const deliveryPicture = await getImage({
 <Layout navbar title='Delivery'>
   <main>
     <Banner
+      brand
       text='Delivery'
       style={{
         backgroundImage: `url(${deliveryPicture})`,
@@ -44,17 +48,17 @@ const deliveryPicture = await getImage({
       }}
     />
 
-    <Section className='bg-black py-12'>
+    <Section brand className='bg-black py-[88px] brand:py-[112px]'>
       <div class='flex flex-col gap-10'>
-        <h2 class='text-3xl font-normal text-white'>
+        <SectionHeading class='text-white'>
           JUXT engineers have helped deliver projects across finance, property,
           health, green-tech, and law.
-        </h2>
-        <div class='text-white text-xl font-extralight leading-normal'>
+        </SectionHeading>
+        <div class='text-white text-lead brand:text-lead-lg'>
           We work closely with project leaders to understand the core objectives
-          deeply and successfully deliver an MVP. Make JUXT your technical partner,
-          and we will bring a wealth of experience and judgment to the early phases
-          of your project lifecycle and beyond.
+          deeply and successfully deliver an MVP. Make JUXT your technical
+          partner, and we will bring a wealth of experience and judgment to the
+          early phases of your project lifecycle and beyond.
         </div>
       </div>
     </Section>
@@ -69,15 +73,16 @@ const deliveryPicture = await getImage({
           const sectionStyle = isLeft
             ? 'flex-col-reverse xl:flex-row-reverse'
             : isCenter
-            ? 'flex-col flex-col-reverse'
-            : 'flex-col-reverse xl:flex-row'
+              ? 'flex-col flex-col-reverse'
+              : 'flex-col-reverse xl:flex-row'
 
           const bannerNoExtension = startup.image.split('.')[0]
 
           return (
             <Section
+              brand
               id={`${idx}`}
-              className={`${isCasestudy ? 'bg-gray-700 text-white' : ''} py-28`}
+              className={`${isCasestudy ? 'bg-gray-700 text-white' : ''} py-[88px] brand:py-[112px]`}
             >
               <div
                 class={`flex items-center xl:items-start gap-16 ${sectionStyle}`}
@@ -92,30 +97,32 @@ const deliveryPicture = await getImage({
                   src={import(`../assets/startups/${bannerNoExtension}.jpg`)}
                 />
                 <div class={isCenter ? 'm-auto md:w-2/3' : 'md:w-2/3 xl:w-1/2'}>
-                  <h2 class='text-5xl font-light pb-8'>{startup.title}</h2>
+                  <SectionHeading class='pb-8'>{startup.title}</SectionHeading>
                   <div class='flex flex-col gap-8'>
                     <div
-                      class='flex flex-col gap-6 text-lg font-extralight'
+                      class='flex flex-col gap-6 text-body brand:text-body-lg'
                       {
                       /* eslint-disable-next-line */ }
                       set:html={startup.content}
                     />
                     {startup.testimonial && (
                       <div class='flex flex-col gap-2'>
-                        <div class='text-lg italic'>
+                        <div class='text-body brand:text-body-lg italic'>
                           {`"${startup.testimonial.quote}"`}
                         </div>
-                        <div class='font-light italic'>
+                        <div class='text-body brand:text-body-lg italic'>
                           {startup.testimonial.by}
                         </div>
                       </div>
                     )}
                     {startup.tech && (
                       <div class='flex flex-col gap-6'>
-                        <h3 class='text-3xl'> Supported By</h3>
+                        <h3 class='text-subheading brand:text-subheading-lg'>
+                          Supported by
+                        </h3>
                         <div class='flex gap-2 flex-wrap'>
                           {startup.tech.map((tech) => (
-                            <div class='text-sm font-light border-accent border px-3 py-1 rounded-full'>
+                            <div class='text-body brand:text-body-lg border-accent border px-3 py-1 rounded-full'>
                               {tech}
                             </div>
                           ))}
@@ -130,7 +137,7 @@ const deliveryPicture = await getImage({
         })
       }
     </div>
-    <Section className='pt-28'>
+    <Section brand className='py-[88px] brand:py-[112px]'>
       <ContactUsMini />
     </Section>
   </main>
