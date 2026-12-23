@@ -234,7 +234,7 @@ export default function ContactUs() {
         </div>
         <div className='flex flex-col md:flex-row gap-6 md:items-center p-6 bg-accent bg-opacity-90 shadow-xl lg:w-1/2'>
           <img src={morganRoss.src} alt='testimonial' width='150' />
-          <div className='text-body'>
+          <div className='text-body brand:text-body-lg'>
             "The web applications exceeded our expectations on functionality and
             time to market. JUXT led the development team through this period of
             incredible achievements." <br />
