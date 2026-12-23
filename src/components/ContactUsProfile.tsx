@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { Field } from './brand/Field'
-import { formErrorClasses } from './brand/field-classes'
+import { fieldStackClasses, formErrorClasses } from './brand/field-classes'
 
 export default function ContactUsProfile({ subject }) {
   // TODO: Use type checking instead
@@ -75,27 +75,29 @@ export default function ContactUsProfile({ subject }) {
           {...register('access_key')}
           value='c2bf653a-2baa-466d-bbcc-390272663918'
         />
-        <Field
-          label='Your name'
-          {...register('name', { required: true })}
-          invalid={!!errors.name}
-          required
-        />
-        <Field
-          label='Your email'
-          {...register('email', { required: true })}
-          invalid={!!errors.email}
-          required
-          type='email'
-        />
-        <Field
-          label='How can I help?'
-          {...register('description', { required: true })}
-          invalid={!!errors.description}
-          required
-          multiline
-          rows={4}
-        />
+        <div className={fieldStackClasses}>
+          <Field
+            label='Your name'
+            {...register('name', { required: true })}
+            invalid={!!errors.name}
+            required
+          />
+          <Field
+            label='Your email'
+            {...register('email', { required: true })}
+            invalid={!!errors.email}
+            required
+            type='email'
+          />
+          <Field
+            label='How can I help?'
+            {...register('description', { required: true })}
+            invalid={!!errors.description}
+            required
+            multiline
+            rows={4}
+          />
+        </div>
         <div className='text-xs'>
           By submitting your details you agree to JUXT’s{' '}
           <a href='/privacy-policy' target='_blank' className='underline'>

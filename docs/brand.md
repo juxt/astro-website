@@ -109,7 +109,7 @@ Forms follow the contact form in the Grid Dynamics UI Kit, in JUXT's colours. Us
 - Required fields have `*` after the label. Pass `required` for this: it doesn't set the browser's `required` attribute, so each form keeps its own validation.
 - The label, text and line take the surrounding text colour, so the same field works on light and dark.
 - Focus thickens the line in `accent-dark`. `invalid` turns it red. The form also says what is wrong in words, in `formErrorClasses`.
-- Pair short fields with `fieldRowClasses`: two columns that stack on a phone.
+- Stack fields in `fieldStackClasses` and pair short ones with `fieldRowClasses` (two columns that stack on a phone). Both leave 32px between fields, so each label reads with its own field.
 - The submit button is the primary `Button`, sized as in [Buttons](#buttons).
 - The XT event pages keep their own forms.
 

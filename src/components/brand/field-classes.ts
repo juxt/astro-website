@@ -1,8 +1,11 @@
 // `focus` is for /style-guide only.
 export const fieldLabelClasses = 'flex flex-col gap-1 min-w-0 text-xs text-left'
 
+// Wide enough that a label reads with the field below it, not the line above.
+export const fieldStackClasses = 'grid gap-y-8'
+
 export const fieldRowClasses =
-  'grid grid-cols-1 sm:grid-cols-2 gap-x-[18px] gap-y-4'
+  'grid grid-cols-1 sm:grid-cols-2 gap-x-[18px] gap-y-8'
 
 export const formErrorClasses = 'bg-red-50 text-red-700 text-sm px-3 py-2'
 

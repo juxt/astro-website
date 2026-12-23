@@ -5,7 +5,11 @@ import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
 import { Field } from './brand/Field'
-import { fieldRowClasses, formErrorClasses } from './brand/field-classes'
+import {
+  fieldRowClasses,
+  fieldStackClasses,
+  formErrorClasses
+} from './brand/field-classes'
 
 function TickBox({ text }: { text: string }) {
   return (
@@ -99,53 +103,55 @@ function Form() {
           {...register('access_key')}
           value='c2bf653a-2baa-466d-bbcc-390272663918'
         />
-        <div className={fieldRowClasses}>
+        <div className={fieldStackClasses}>
+          <div className={fieldRowClasses}>
+            <Field
+              label='First name'
+              {...register('firstName', { required: true })}
+              invalid={!!errors.firstName}
+              required
+            />
+            <Field
+              label='Last name'
+              {...register('lastName', { required: true })}
+              invalid={!!errors.lastName}
+              required
+            />
+          </div>
           <Field
-            label='First name'
-            {...register('firstName', { required: true })}
-            invalid={!!errors.firstName}
+            label='Work email'
+            {...register('email', { required: true })}
+            invalid={!!errors.email}
             required
+            type='email'
           />
-          <Field
-            label='Last name'
-            {...register('lastName', { required: true })}
-            invalid={!!errors.lastName}
-            required
-          />
-        </div>
-        <Field
-          label='Work email'
-          {...register('email', { required: true })}
-          invalid={!!errors.email}
-          required
-          type='email'
-        />
-        <div className={fieldRowClasses}>
-          <Field
-            label='Job title'
-            {...register('jobTitle', { required: true })}
-            invalid={!!errors.jobTitle}
-            required
-          />
-          <Field
-            label='Company name'
-            {...register('companyName', { required: true })}
-            invalid={!!errors.companyName}
-            required
-          />
-        </div>
-        <div className={fieldRowClasses}>
-          <Field
-            label='Phone'
-            {...register('phone')}
-            invalid={!!errors.phone}
-          />
-          <Field
-            label='Country'
-            {...register('country', { required: true })}
-            invalid={!!errors.country}
-            required
-          />
+          <div className={fieldRowClasses}>
+            <Field
+              label='Job title'
+              {...register('jobTitle', { required: true })}
+              invalid={!!errors.jobTitle}
+              required
+            />
+            <Field
+              label='Company name'
+              {...register('companyName', { required: true })}
+              invalid={!!errors.companyName}
+              required
+            />
+          </div>
+          <div className={fieldRowClasses}>
+            <Field
+              label='Phone'
+              {...register('phone')}
+              invalid={!!errors.phone}
+            />
+            <Field
+              label='Country'
+              {...register('country', { required: true })}
+              invalid={!!errors.country}
+              required
+            />
+          </div>
         </div>
         <div className='text-xs'>
           By submitting your details you agree to JUXT’s{' '}

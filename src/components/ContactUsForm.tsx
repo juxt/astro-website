@@ -204,7 +204,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
     <form
       onSubmit={handleSubmit(submitContactForm)}
       id={id}
-      className={isDark ? 'space-y-8' : 'space-y-4'}
+      className='space-y-8'
     >
       <input type='hidden' {...register('subject')} value={subject} />
       <input
