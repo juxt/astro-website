@@ -23,11 +23,6 @@ type NavigationItem = {
   alt?: string
 }
 
-type Navigation = {
-  groupLabel: string
-  items: NavigationItem[]
-}
-
 const navigation = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]
 
 const [{ footer }] = navigation

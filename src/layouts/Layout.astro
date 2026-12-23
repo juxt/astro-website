@@ -26,16 +26,6 @@ const url = Astro.url
 const currentPageName =
   currentPage(url.pathname) || (url.pathname === '/' && 'home')
 
-type Metadata = {
-  homepage: {
-    featuredBlogs: string[]
-    featuredCaseStudies: string[]
-  }
-  navbar: { label: string; href: string }[]
-  footer: { label: string; href: string; flag?: string }[]
-  seo: Record<string, { description: string; image?: string }>
-}
-
 const {
   title,
   navbar,

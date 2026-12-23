@@ -36,7 +36,7 @@ async function importSvg(path) {
 const svgUrl = isSvg ? await importSvg(src) : null;
 ---
 {isSvg ? (
-  <img src={svgUrl} {...props} />
+  <img src={svgUrl} {...props} alt={props.alt} />
 ) : (
   <Image src={importImage(src)} {...props} />
 )}

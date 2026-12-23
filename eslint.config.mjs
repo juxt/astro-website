@@ -9,18 +9,17 @@ const tsUnusedVarsRule = {
 }
 
 export default [
+  { ignores: ['dist/**', '.astro/**', '.netlify/**', 'public/**'] },
   ...eslintPluginAstro.configs['flat/recommended'],
   ...eslintPluginAstro.configs['flat/jsx-a11y-strict'],
   {
+    ...tseslint.configs.base,
     files: ['**/*.{ts,tsx}'],
-    ...tseslint.configs.recommended[0],
-    rules: {
-      ...tseslint.configs.recommended[0]?.rules,
-      ...tsUnusedVarsRule
-    }
+    rules: tsUnusedVarsRule
   },
   {
     files: ['**/*.astro'],
+    plugins: { '@typescript-eslint': tseslint.plugin },
     rules: {
       'astro/no-set-html-directive': 'error',
       'astro/jsx-a11y/click-events-have-key-events': 'off',

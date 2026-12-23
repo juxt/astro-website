@@ -1,17 +1,9 @@
 ---
 import NavbarElement from './Navbar'
 import AlertBanner from '@components/AlertBanner.astro'
-import type { ButtonVariant } from './brand/button-classes'
 
 export interface Props {
   navbarNoBg: boolean
-}
-
-type Navigation = {
-  label: string
-  href: string
-  target?: string
-  buttonVariant?: ButtonVariant
 }
 
 const navigation = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]

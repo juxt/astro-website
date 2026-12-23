@@ -4,24 +4,15 @@ import * as myData from '../../data/people/joe.md'
 
 // 2. Extract the fields you are planning to use in your profile page.
 // NOTE: This won't error if properties are missing
-const { code, jobTitle, fullName } = myData.frontmatter
+const { jobTitle, fullName } = myData.frontmatter
 
 // 3. Import any components you need
 import ProfilePage from '@components/team/ProfilePage.astro'
-import { BlogCard } from '@components/BlogCard'
 import BlockQuote from '@components/BlockQuote.astro'
-import TwoColumnSection from '@components/team/TwoColumnSection.astro'
-import Section from '@components/team/Section.astro'
-import GallerySection from '@components/team/GallerySection.astro'
-import GalleryImage from '@components/team/GalleryImage.astro'
 import AssetImage from '@components/team/AssetImage.astro'
 import GreetingSection from '@components/team/GreetingSection.astro'
-import QuoteSection from '@components/team/QuoteSection.astro'
 import LatestBlogsSection from '@components/team/LatestBlogsSection.astro'
-import ResourceCollectionSection from '@components/team/ResourceCollectionSection.astro'
 import ContactSection from '@components/team/ContactSection.astro'
-import { GithubIcon } from '@components/Icons'
-import SmallTitle from '@components/team/SmallTitle.astro'
 import SimpleColumn from '@components/team/SimpleColumn.astro'
 import FeatureSection from '@components/team/FeatureSection.astro'
 import FeatureText from '@components/team/FeatureText.astro'

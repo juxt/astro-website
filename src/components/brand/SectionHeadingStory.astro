@@ -10,4 +10,5 @@ type Props = { html: string }
 const { html } = Astro.props
 ---
 
+{/* eslint-disable-next-line astro/no-set-html-directive -- the HTML comes from our own stories */}
 <SectionHeading><Fragment set:html={html} /></SectionHeading>
