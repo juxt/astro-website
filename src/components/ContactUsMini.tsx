@@ -104,7 +104,7 @@ function Form() {
             <div className='text-red-500'>All fields are required</div>
           )}
 
-          <button type='submit' className={buttonClasses()}>
+          <button type='submit' className={`${buttonClasses()} self-end`}>
             Send &gt;&gt;
           </button>
         </form>
