@@ -29,9 +29,7 @@ module.exports = {
         'footer-heading': ['13px', { lineHeight: '1.4', fontWeight: '700' }]
       },
       fontFamily: {
-        sans: ['"Fira Sans"', ...defaultTheme.fontFamily.sans],
-        // Brand font. Same as `sans`; brand components name it explicitly.
-        brand: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
+        sans: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
       },
       colors: {
         moonlight: '#0b0e14',

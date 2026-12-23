@@ -1,4 +1,5 @@
 ---
+import LogoLockup from '@components/brand/LogoLockup'
 import Layout from '@layouts/Layout.astro'
 import ContactUs from '@components/ContactUs'
 
@@ -14,12 +15,10 @@ const description =
         <div
           class='w-full max-w-page px-6 brand:px-12 py-[88px] brand:py-[112px]'
         >
-          <a href='/' class='block pb-8'>
-            <img width={300} src='/images/logo.svg' alt='Juxt Logo' />
-          </a>
-          <h1
-            class='pb-8 font-brand text-headline brand:text-headline-lg text-white'
-          >
+          <div class='pb-8'>
+            <LogoLockup />
+          </div>
+          <h1 class='pb-8 text-headline brand:text-headline-lg text-white'>
             Get started
           </h1>
           <ContactUs client:only='preact' />

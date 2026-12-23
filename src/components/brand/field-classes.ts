@@ -1,6 +1,5 @@
 // `focus` is for /style-guide only.
-export const fieldLabelClasses =
-  'flex flex-col gap-1 min-w-0 font-brand text-xs text-left'
+export const fieldLabelClasses = 'flex flex-col gap-1 min-w-0 text-xs text-left'
 
 export const fieldRowClasses =
   'grid grid-cols-1 sm:grid-cols-2 gap-x-[18px] gap-y-4'

@@ -4,7 +4,7 @@ import 'preact/jsx-runtime'
  * The Logo lockup: "JUXT | [Grid Dynamics logo]". See docs/brand.md.
  *
  * It takes its size from its own container, up to the full size, so put it
- * where it can have a definite width. Use it on black or `surface-darker` only.
+ * where it can have a definite width. Use it on black or near-black surfaces only.
  */
 
 // Full size is the JUXT logo 16px high. The logos and gaps are in `em`, 10.83em

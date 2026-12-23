@@ -11,11 +11,12 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 Build from the brand components and tokens, never from copies or raw values:
 
 - Components: `src/components/brand/` — `Button`, `Field`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `Pagination`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
-- Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
-- The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
+- Tokens: `tailwind.config.cjs` holds the colour roles, the font, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
+- The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
-- `Section` and `Banner` take a `brand` prop for this width and the main headline size. Pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
+- `Banner` already uses this width and the main headline size. `Section` takes a `brand` prop for this width: pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
+- `pnpm check-brand` (run in CI) rejects old brand names, raw accent hex, the old logo and uppercase headings. XT event pages may keep their own capitals and colours.
 
 ## Colour roles
 
@@ -41,7 +42,7 @@ The blog and the AI Radar pages have two themes, with a switch that remembers th
 
 ## Type
 
-Font: Fira Sans, loaded on every page and the default; brand components name it with `font-brand`.
+Font: Fira Sans, loaded on every page and the default.
 
 Sizes come in pairs: the small size by default, the large size above 1000px wide through the `brand:` variant. Always write both. The sizes and the single jump at 1000px are copied from Grid Dynamics' live site; if theirs change, follow them rather than tuning ours.
 
@@ -135,14 +136,13 @@ Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.
 
 ## Logo lockup
 
-"JUXT | [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The navbar and footer use it.
+"JUXT | [Grid Dynamics logo]". Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links, wherever the JUXT logo stands for the company, XT event pages included.
 
 - Full size: JUXT logo 16px high, a 1px divider as tall as it, Grid Dynamics logo 18px high; about 175px wide. In a narrower space everything shrinks in proportion.
 - Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. The divider is decoration; screen readers hear "part of" in its place.
-- On black or `surface-darker` only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
+- On black, `surface-darker` or another near-black surface only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.
 - Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
-- The XT24 event pages keep the old logo in their own content, as a record of a past event; their shared footer shows the lockup. The consultation and technology roundtable pages also keep it for now.
 - The Grid Dynamics artwork is its own file, `public/images/grid-dynamics/logo-on-dark.svg`. Crop any empty margin from a replacement, or it renders smaller.
 
 ## Footer headings

@@ -17,7 +17,6 @@ const bannerPicture = await getImage({
 <Layout navbar title='Contact Us'>
   <main>
     <Banner
-      brand
       text='Contact us'
       style={{
         backgroundImage: `url(${bannerPicture})`
@@ -37,16 +36,14 @@ const bannerPicture = await getImage({
         </div>
         <div class='md:col-span-2 grid grid-cols-3 gap-12 col-span-5'>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
-              Email
-            </h3>
+            <h3 class='text-subheading brand:text-subheading-lg'>Email</h3>
             <div class='text-body brand:text-body-lg'>
               For all general enquiries, please email
               <span class='font-medium'>info@juxt.pro</span>
             </div>
           </div>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
+            <h3 class='text-subheading brand:text-subheading-lg'>
               Head office
             </h3>
             <div class='flex flex-col text-body brand:text-body-lg'>
@@ -57,9 +54,7 @@ const bannerPicture = await getImage({
             </div>
           </div>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
-              Phone
-            </h3>
+            <h3 class='text-subheading brand:text-subheading-lg'>Phone</h3>
             <div class='text-body brand:text-body-lg'>
               Call us at: <span class='whitespace-nowrap'>0333 939 8309</span>
             </div>

@@ -18,7 +18,7 @@ The JUXT logo and the Grid Dynamics logo shown together as one unit, in the form
 _Avoid_: double logo, co-brand
 
 **Endorsement line**:
-The words "A Grid Dynamics company" currently drawn into the JUXT logo. The **Logo lockup** replaces it.
+The words "A Grid Dynamics company" drawn into the older JUXT logo. The **Logo lockup** has replaced it on the site; only job listings on Google still use it.
 _Avoid_: tagline, strapline
 
 **Accent**:
@@ -46,7 +46,7 @@ The small uppercase label over a group of footer links, underlined in the **Acce
 ## Relationships
 
 - The **Alignment step** is defined by the **Style guide**; pages follow the **Style guide**.
-- The **Logo lockup** is used wherever the JUXT logo appears on the site, except the content of past event pages and, for now, the consultation and technology roundtable pages. Those keep the older logo with its **Endorsement line**, and so do job listings on Google.
+- The **Logo lockup** is used wherever the JUXT logo appears on the site. Job listings on Google still use the older logo with its **Endorsement line**.
 - Buttons and **Footer headings** are uppercase; every other heading, nav link and title is sentence case.
 
 ## Flagged ambiguities

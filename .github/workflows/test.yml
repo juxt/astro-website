@@ -50,6 +50,9 @@ jobs:
       - name: Check code quality
         run: pnpm code-quality
 
+      - name: Check brand rules
+        run: pnpm check-brand
+
   typecheck:
     runs-on: ubuntu-latest
 

@@ -5,7 +5,7 @@ export type ButtonSize = 'small' | 'medium' | 'large'
 
 // `not-prose` keeps a page's prose link styles off link buttons.
 const base =
-  'not-prose border-[1.5px] inline-flex items-center justify-center gap-1.5 w-fit rounded-pill font-brand uppercase text-center no-underline transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none'
+  'not-prose border-[1.5px] inline-flex items-center justify-center gap-1.5 w-fit rounded-pill uppercase text-center no-underline transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none'
 
 // Padding counts the 1.5px border. One-line heights: 38px, 41px, 56px.
 const sizes: Record<ButtonSize, string> = {

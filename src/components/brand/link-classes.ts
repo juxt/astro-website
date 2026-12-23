@@ -19,8 +19,7 @@ export const linkColours: Record<LinkSurface, string> = {
 const hoverColour = 'hover:text-inherit dark:hover:text-inherit'
 
 // `not-prose` keeps a page's prose link styles off brand links.
-const base =
-  'not-prose font-brand underline underline-offset-2 transition-colors'
+const base = 'not-prose underline underline-offset-2 transition-colors'
 
 export function linkClasses({
   surface = 'dark' as LinkSurface,
