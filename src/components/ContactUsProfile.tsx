@@ -1,12 +1,8 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
-import { inputClasses } from './field-classes'
-
-const inputProps = {
-  type: 'text',
-  className: inputClasses
-}
+import { Field } from './brand/Field'
+import { fieldStackClasses, formErrorClasses } from './brand/field-classes'
 
 export default function ContactUsProfile({ subject }) {
   // TODO: Use type checking instead
@@ -79,25 +75,29 @@ export default function ContactUsProfile({ subject }) {
           {...register('access_key')}
           value='c2bf653a-2baa-466d-bbcc-390272663918'
         />
-        <div className='flex flex-col md:flex-row gap-4'>
-          <input
-            {...inputProps}
+        <div className={fieldStackClasses}>
+          <Field
+            label='Your name'
             {...register('name', { required: true })}
-            placeholder='Your Name'
+            invalid={!!errors.name}
+            required
+          />
+          <Field
+            label='Your email'
+            {...register('email', { required: true })}
+            invalid={!!errors.email}
+            required
+            type='email'
+          />
+          <Field
+            label='How can I help?'
+            {...register('description', { required: true })}
+            invalid={!!errors.description}
+            required
+            multiline
+            rows={4}
           />
         </div>
-        <input
-          {...inputProps}
-          {...register('email', { required: true })}
-          placeholder='Your Email'
-          type='email'
-        />
-        <textarea
-          rows={6}
-          {...inputProps}
-          {...register('description', { required: true })}
-          placeholder='How can I help?'
-        />
         <div className='text-xs'>
           By submitting your details you agree to JUXT’s{' '}
           <a href='/privacy-policy' target='_blank' className='underline'>
@@ -106,7 +106,7 @@ export default function ContactUsProfile({ subject }) {
         </div>
 
         {hasErrors && (
-          <div className='text-red-500'>All fields are required</div>
+          <div className={formErrorClasses}>All fields are required</div>
         )}
 
         <button type='submit' className={`${buttonClasses()} self-end`}>
