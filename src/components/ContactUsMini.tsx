@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
+import { sectionHeadingClasses } from './brand/section-heading-classes'
 
 const inputProps = {
   type: 'text',
@@ -119,9 +120,7 @@ export default function ContactUsMini() {
     <div class='flex justify-center gap-10 text-black'>
       <div>
         <div>
-          <h2 class='font-brand text-section brand:text-section-lg'>
-            Contact us
-          </h2>
+          <h2 class={sectionHeadingClasses}>Contact us</h2>
         </div>
         <div className='flex flex-col-reverse lg:flex-row gap-10 p-12 lg:pb-0'>
           <div>
