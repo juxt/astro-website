@@ -63,6 +63,7 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 - Headings, sub-headings, nav links, blog titles: sentence case. ("Engineering for regulated industries", "Case studies".)
 - Buttons and footer headings: UPPERCASE. The components apply it; write the label in sentence case in the source.
 - Job titles: exactly as written ("Senior Kotlin Engineer").
+- Blog categories: sentence case through `categoryLabel`, which holds the spellings for names such as AI and XTDB. Posts keep their own values.
 - Bold key words appear only in landing-page section headings, marked with `<strong>` inside `<SectionHeading>`. Titles and other headings stay one weight.
 
 ## Buttons
