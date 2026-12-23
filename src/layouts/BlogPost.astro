@@ -131,7 +131,7 @@ const isExpert = (expert && !expertDraft) || (isDev && expert)
 
 const blogHref = Astro.url.href
 const shareIconStyle =
-  'fill-zinc-800 dark:fill-zinc-300 hover:fill-juxt dark:hover:fill-juxt transition-colors'
+  'fill-zinc-800 dark:fill-zinc-300 hover:fill-accent dark:hover:fill-accent transition-colors'
 
 const heroImageFilename = `${heroImage.split('.').slice(0, -1)}`
 const personImageFilename = image.split('.').slice(0, -1)
@@ -202,10 +202,10 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
           class='flex text-center max-w-xl mx-auto lg:text-left lg:max-w-none lg:w-1/2 lg:mx-0 flex-col lg:justify-center items-center lg:items-start'
         >
           <div class='w-full flex gap-1 pb-1 items-center'>
-            <TagIcon className='w-4 h-4 stroke-juxt dark:stroke-slate-300' />
+            <TagIcon className='w-4 h-4 stroke-accent dark:stroke-slate-300' />
             <a
               href={categoryHref}
-              class='text-juxt hover:underline font-medium font-mono dark:text-zinc-300 uppercase text-sm'
+              class='text-accent hover:underline font-medium font-mono dark:text-zinc-300 uppercase text-sm'
               data-pagefind-meta='category'
               data-pagefind-filter='category'
             >
@@ -213,7 +213,7 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
             </a>
             <div class='grow'></div>
             <div
-              class='text-juxt font-medium font-mono dark:text-zinc-300 uppercase text-sm'
+              class='text-accent font-medium font-mono dark:text-zinc-300 uppercase text-sm'
             >
               {formatDate(publishedDate)}
             </div>
@@ -296,7 +296,7 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
     </div>
 
     <article
-      class='px-4 pb-20 lg:px-0 mx-auto prose prose-a:text-juxt hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
+      class='px-4 pb-20 lg:px-0 mx-auto prose prose-a:text-accent hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
       data-pagefind-body={isDraftPreview ? undefined : true}
     >
       <slot />

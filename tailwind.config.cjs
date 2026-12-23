@@ -34,7 +34,6 @@ module.exports = {
         brand: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
       },
       colors: {
-        juxt: '#f4901d',
         moonlight: '#0b0e14',
         // Brand colour roles. Named by use, not by value.
         accent: '#F4901D',

@@ -4,11 +4,11 @@ delete Astro.props.class;
 
 const { theme } = Astro.props;
 
-var colors = "border-juxt text-white hover:bg-juxt hover:text-white";
+var colors = "border-accent text-white hover:bg-accent hover:text-white";
 if (theme == "dark") {
-    colors = "border-juxt text-juxt hover:bg-juxt hover:text-white";
+    colors = "border-accent text-accent hover:bg-accent hover:text-white";
 } else if (theme == "dark-hovered") {
-    colors = "border-juxt text-white bg-juxt";
+    colors = "border-accent text-white bg-accent";
 }
 ---
 <div class={"border w-fit px-4 py-1.5 cursor-pointer transition-colors"

@@ -6,13 +6,13 @@ import { useForm } from 'react-hook-form'
 const inputProps = {
   type: 'text',
   className:
-    'flex-grow-1 bg-gray-50 border border-juxt text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
 }
 
 function TickBox({ text }: { text: string }) {
   return (
     <div className='flex gap-4 items-center'>
-      <div className='bg-juxt w-8 h-8 shrink-0 border border-white hover:shadow-lg'>
+      <div className='bg-accent w-8 h-8 shrink-0 border border-white hover:shadow-lg'>
         <TickIcon className={'fill-white'} />
       </div>
       <p className='text-lg'>{text}</p>
@@ -67,7 +67,7 @@ function Form() {
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-juxt'>
+    <div className='md:px-8 text-center text-xl md:text-2xl text-accent'>
       Thanks for your submission! We'll be in touch shortly.
     </div>
   )
@@ -158,7 +158,7 @@ function Form() {
 
         <button
           type='submit'
-          className='bg-juxt px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
+          className='bg-accent px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
         >
           Submit
         </button>
@@ -196,7 +196,7 @@ export default function ContactUs() {
 
           <div className='flex items-center lg:items-stretch flex-col gap-4 lg:pr-2'>
             <img src={jdt.src} alt='Jdt' width='150' />
-            <div className='text-sm text-left font-light text-juxt'>
+            <div className='text-sm text-left font-light text-accent'>
               Jeremy Taylor <br /> Head of Product, XTDB
             </div>
           </div>

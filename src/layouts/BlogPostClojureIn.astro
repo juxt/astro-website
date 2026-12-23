@@ -120,7 +120,7 @@ const enrichedFinalBlogs = await parseBlogs({
 })
 
 const blogHref = Astro.url.href
-const shareIconStyle = 'fill-white hover:fill-juxt transition-colors'
+const shareIconStyle = 'fill-white hover:fill-accent transition-colors'
 
 const heroImageFilename = `${heroImage.split('.').slice(0, -1)}`
 
@@ -248,7 +248,7 @@ const clojureInPicture = await getImage({
   <DraftBanner draft={draft} pageName='Blog' />
   <main class='transition-colors dark:bg-gray-900'>
     <article
-      class='px-4 py-20 lg:px-0 mx-auto prose prose-a:text-juxt hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
+      class='px-4 py-20 lg:px-0 mx-auto prose prose-a:text-accent hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
       data-pagefind-body
     >
       <slot />

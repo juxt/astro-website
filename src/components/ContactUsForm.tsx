@@ -80,7 +80,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
 
   const hasErrors = Object.keys(errors).length > 0
 
-  const baseInputClasses = 'w-full px-4 py-3 text-sm border border-juxt/40 focus:outline-none focus:border-juxt transition-colors'
+  const baseInputClasses = 'w-full px-4 py-3 text-sm border border-accent/40 focus:outline-none focus:border-accent transition-colors'
 
   const inputClasses = transparentInputs
     ? `${baseInputClasses} bg-transparent ${isDark ? 'text-white placeholder:text-gray-400' : 'text-gray-900 placeholder:text-gray-400'}`
@@ -92,7 +92,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
     return (
       <div className='py-12 text-center'>
         <div className={`w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full ${isDark ? 'bg-white/10' : 'bg-green-50'}`}>
-          <svg className={`w-8 h-8 ${isDark ? 'text-juxt' : 'text-green-500'}`} fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+          <svg className={`w-8 h-8 ${isDark ? 'text-accent' : 'text-green-500'}`} fill='none' stroke='currentColor' viewBox='0 0 24 24'>
             <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 13l4 4L19 7' />
           </svg>
         </div>
@@ -119,7 +119,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
         </h3>
         <p className={`font-light ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           Please reach us directly at{' '}
-          <a href='mailto:info@juxt.pro' className='text-juxt hover:underline'>
+          <a href='mailto:info@juxt.pro' className='text-accent hover:underline'>
             info@juxt.pro
           </a>
         </p>
@@ -192,7 +192,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
         <button
           type='submit'
           disabled={isSubmitting}
-          className='w-full bg-juxt px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-juxt/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+          className='w-full bg-accent px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
           style={submitLabelColor ? { color: submitLabelColor } : undefined}
         >
           {isSubmitting ? 'Submitting...' : submitLabel}

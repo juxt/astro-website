@@ -46,8 +46,8 @@ export function BlogCard({
         <div className='flex flex-col pb-10 gap-4'>
           <div className='flex justify-between px-4 items-center font-mono'>
             <div className='flex gap-1 items-center'>
-              <TagIcon className='w-4 h-4 stroke-juxt dark:stroke-slate-300' />
-              <div className='text-juxt dark:text-zinc-300 font-medium uppercase text-sm'>
+              <TagIcon className='w-4 h-4 stroke-accent dark:stroke-slate-300' />
+              <div className='text-accent dark:text-zinc-300 font-medium uppercase text-sm'>
                 {category}
               </div>
             </div>
