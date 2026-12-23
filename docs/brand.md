@@ -17,7 +17,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 - `Section` and `Banner` take a `brand` prop for this width and the main headline size. Pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
 
-Legacy name still used by unmigrated pages: `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
+`Clickable` is a legacy component that nothing uses (replaced by `Button variant='outline'`). Don't use it.
 
 ## Colour roles
 
@@ -66,6 +66,18 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 - Blog categories: sentence case through `categoryLabel`, which holds the spellings for names such as AI and XTDB. Posts keep their own values.
 - Bold key words appear only in landing-page section headings, marked with `<strong>` inside `<SectionHeading>`. Titles and other headings stay one weight.
 
+## Button or text link
+
+- **Button:** does something (send, subscribe, filter, download), or is the main action of a section, even when that action is a link.
+- **Text link:** takes the reader somewhere and isn't the section's main action. Always a text link inside a sentence.
+
+Some controls are neither:
+
+- **Card:** the whole card is one link. A button drawn inside it is decoration (a `span` with `buttonClasses()`), never a second link.
+- **Navbar and footer links:** plain text that turns `accent` on hover (the footer's small legal links are underlined instead). Their calls to action are small buttons.
+- **Icon link** (social, share): needs a name for screen readers, such as `aria-label`.
+- **Filter toggle:** small buttons with `aria-pressed`; `primary` marks the selected one. The one-primary rule doesn't count them.
+
 ## Buttons
 
 `<Button>` renders a link when given `href`, otherwise a `<button>`. A link stays a link and a form control stays a button.
@@ -73,12 +85,19 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 - `variant='primary'` (default): the main action in a section. One per section. `accent` fill, dark text.
 - `variant='outline'`: secondary actions, and lists of links such as "Read more". `accent` border; the text takes the surrounding colour, so it reads on light and dark.
 
-- `size='medium'` (default, about 41px high), `'small'` (38px, lighter text) or `'large'` (56px).
+Pick the size by where the button sits:
+
+- `size='medium'` (default, about 41px high): page content and forms.
+- `size='small'` (38px, lighter text): the navbar, the footer, the newsletter signup, filters and toolbars.
+- `size='large'` (56px): the closing call to action of a landing page, when it stands alone.
+
 - Put an icon or `<Arrow />` inside the button; the spacing is built in. A long label wraps.
 
 Button styling is defined once, in `buttonClasses(variant, { size })` (`src/components/brand/button-classes.ts`). `Button` uses it, and Preact components, which can't render an Astro component, call it for their own `<a>` or `<button>`. Don't copy or override the classes.
 
-Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel.
+Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel, and it barely shows on the AI Radar's coloured banners. There is no black variant: keep buttons off orange panels.
+
+A form must show that it is sending, and stop a second submit: replace the form with a sending message, or disable the button and change its label ("Submitting..."). `Button` has no loading state of its own.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
@@ -90,7 +109,16 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 `<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
 
-A link goes somewhere; a button does something or is the main action of a section. Links inside blog posts are blue too (`blogProseClasses`). Other existing pages still use orange links.
+Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does. Blog posts follow this; some other pages still have orange or unstyled links.
+
+### New tab or same tab
+
+- Another website: new tab (`target='_blank'`).
+- A page of this site: same tab.
+- `mailto:` and `tel:`: same tab.
+- The privacy policy link inside a form: new tab, so that typed text isn't lost.
+
+Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.config.ts`). In `.astro` and `.tsx` files, add it yourself.
 
 ## Logo lockup
 
