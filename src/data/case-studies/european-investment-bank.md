@@ -1,5 +1,5 @@
 ---
-title: 'Leading European Investment Bank'
+title: 'Leading European investment bank'
 subtitle: 'To deliver an innovative public-facing global sales platform for a multi-national investment bank'
 outcome:
   - 'JUXT delivered a highly innovative data-driven user-interface, covering multiple life-cycle phases of complex structured derivatives.'

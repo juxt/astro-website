@@ -26,19 +26,20 @@ const caseStudiesPicture = await getImage({
 <Layout navbar title='Case Studies'>
   <main>
     <Banner
-      text='Case Studies'
+      brand
+      text='Case studies'
       style={{
         backgroundImage: `url(${caseStudiesPicture})`
       }}
     />
-    <Section className='bg-zinc-900 py-12 text-white'>
-      <p class='text-xl md:text-2xl font-extralight'>
+    <Section brand className='bg-zinc-900 py-[88px] brand:py-[112px] text-white'>
+      <p class='text-lead brand:text-lead-lg'>
         IT projects are full of risk — make sure you choose a vendor that can
         deliver — here are some of our favorite success stories.
       </p>
     </Section>
-    <Section>
-      <div class='flex flex-col gap-36 py-28'>
+    <Section brand className='py-[88px] brand:py-[112px]'>
+      <div class='flex flex-col gap-36'>
         {
           caseStudiesParsed.map((caseStudy) => (
             <CaseStudy {...caseStudy.frontmatter} />

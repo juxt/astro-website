@@ -1,5 +1,5 @@
 ---
-title: 'Sports Betting Exchange'
+title: 'Sports betting exchange'
 subtitle: 'From prototype to launch'
 outcome:
   - 'Delivered a secure and performant financial platform, tested to handle 10 million users with over 4000 prices changes per second.'

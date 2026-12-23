@@ -1,5 +1,5 @@
 ---
-title: 'Financial Services Software Provider'
+title: 'Financial services software provider'
 subtitle: 'To help deliver a new cash management platform using Clojure and Kafka'
 outcome:
   - 'JUXT assisted teams at Gresham Technologies to build out features ahead of the product launch with a major bank.'
