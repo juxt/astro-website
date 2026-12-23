@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import Banner from '@components/Banner.astro'
@@ -13,11 +14,10 @@ type FinancialServicesProps = {
   testimonial?: { by?: string; quote?: string }
   awards?: string[]
   direction?: 'left' | 'right' | 'center'
-  content: string
   weight: number
 }
 
-const financialServices = Object.values(import.meta.glob<FinancialServicesProps>(
+const financialServices = Object.values(import.meta.glob<MarkdownInstance<FinancialServicesProps>>(
   '../data/financial/*.md', { eager: true }
 ))
 
@@ -25,7 +25,7 @@ const financialServicesParsed = financialServices
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((financial) => ({
     ...financial.frontmatter,
-    content: financial.compiledContent()
+    Content: financial.Content
   }))
 
 const financialPicture = await getImage({
@@ -93,10 +93,9 @@ const financialPicture = await getImage({
                   <div class='flex flex-col gap-8'>
                     <div
                       class='flex flex-col gap-6 text-lg font-extralight'
-                      {
-                      /* eslint-disable-next-line */ }
-                      set:html={financial.content}
-                    />
+                    >
+                      <financial.Content />
+                    </div>
                     {financial.testimonial && (
                       <div class='flex flex-col gap-2'>
                         <div class='text-lg italic'>
