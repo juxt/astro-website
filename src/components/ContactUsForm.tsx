@@ -85,7 +85,6 @@ export function ContactUsForm(props: ContactUsFormProps) {
 
   const hasErrors = Object.keys(errors).length > 0
 
-  // The XT26 (`dark`) fields, which keep the look they had.
   const baseInputClasses =
     'w-full px-4 py-3 text-sm border border-accent/40 focus:outline-none focus:border-accent transition-colors'
 
