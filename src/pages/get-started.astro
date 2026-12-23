@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import Banner from '@components/Banner.astro'
@@ -12,16 +13,15 @@ type ServicesProps = {
   image: string
   direction?: 'left' | 'right' | 'center'
   weight: number
-  content: string
 }
 
-const services = Object.values(import.meta.glob<ServicesProps>('../data/get-started/*.md', { eager: true }))
+const services = Object.values(import.meta.glob<MarkdownInstance<ServicesProps>>('../data/get-started/*.md', { eager: true }))
 
 const servicesParsed = services
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((services) => ({
     ...services.frontmatter,
-    content: services.compiledContent()
+    Content: services.Content
   }))
 
 const servicesBannerPicture = await getImage({
@@ -102,10 +102,9 @@ const servicesBannerPicture = await getImage({
                   <div class='flex flex-col gap-8'>
                     <div
                       class='flex [&_li]:list-disc flex-col gap-6 text-lg font-extralight'
-                      {
-                      /* eslint-disable-next-line */ }
-                      set:html={service.content}
-                    />
+                    >
+                      <service.Content />
+                    </div>
                   </div>
                 </div>
               </div>
