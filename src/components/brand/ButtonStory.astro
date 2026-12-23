@@ -1,17 +1,18 @@
 ---
 /**
- * Story wrapper: one variant in every state, side by side. Astrobook passes
- * props only, so it can't fill the slot.
+ * Story wrapper: one variant in every state, or every size with `sizes`.
+ * Astrobook passes props only, so it can't fill the slot, and every story in a
+ * file shares this one component.
  */
 import Button from './Button.astro'
+import ButtonSizesStory from './ButtonSizesStory.astro'
 import type { ButtonVariant } from './button-classes'
 
-type Props = {
-  variant: ButtonVariant
-  label: string
-}
+type Props =
+  | { sizes: true; variant?: never; label?: never }
+  | { sizes?: false; variant: ButtonVariant; label: string }
 
-const { variant, label } = Astro.props
+const { sizes = false, variant, label } = Astro.props
 
 const states = [
   { name: 'Rest', props: {} },
@@ -21,15 +22,19 @@ const states = [
 ]
 ---
 
-<div class='flex flex-wrap gap-6'>
-  {
-    states.map(({ name, props }) => (
-      <div class='grid justify-items-start gap-2'>
-        <Button variant={variant} {...props}>
-          {label}
-        </Button>
-        <span class='text-body brand:text-body-lg'>{name}</span>
-      </div>
-    ))
-  }
-</div>
+{
+  sizes ? (
+    <ButtonSizesStory />
+  ) : (
+    <div class='flex flex-wrap gap-6'>
+      {states.map(({ name, props }) => (
+        <div class='grid justify-items-start gap-2'>
+          <Button variant={variant} {...props}>
+            {label}
+          </Button>
+          <span class='text-body brand:text-body-lg'>{name}</span>
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -16,3 +16,8 @@ export const Outline = {
   args: { variant: 'outline', label: 'Read more' },
   decorators: themedCanvas
 }
+
+export const Sizes = {
+  args: { sizes: true },
+  decorators: themedCanvas
+}
