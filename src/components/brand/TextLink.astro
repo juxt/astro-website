@@ -34,7 +34,9 @@ const label = (await Astro.slots.render('default')).trim()
     className
   ]}
   {...attrs}
-  ><Fragment set:html={label} />{
+  >{
+    /* eslint-disable-next-line astro/no-set-html-directive -- our own rendered slot */
+  }<Fragment set:html={label} />{
     arrow && (
       <span class:list={['inline-flex', linkColours[surface]]}>
         <Arrow />

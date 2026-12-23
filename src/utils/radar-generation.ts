@@ -725,7 +725,7 @@ export function radar_visualization(config: RadarConfig): void {
       .attr('text-anchor', 'middle')
       .style('fill', RADAR_COLORS.circleEntryText)
       .style('font-family', config.font_family)
-      .style('font-size', function (d) {
+      .style('font-size', function () {
         return blip_text.length > 2 ? '8px' : '9px'
       })
       .style('pointer-events', 'none')

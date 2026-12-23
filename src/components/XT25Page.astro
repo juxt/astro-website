@@ -156,7 +156,7 @@ if (Astro.url.pathname.includes('xt25-gs')) {
       >
         This Event is Invite-Only and Free for Attendees
       </span>
-      <ContactUsFormXT24 client:only subject={contactSubject || subject} />
+      <ContactUsFormXT24 client:only='preact' subject={contactSubject || subject} />
     </div>
   </div>
 

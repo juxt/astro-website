@@ -1,4 +1,4 @@
-import { readFile, writeFile, readdir, mkdir, copyFile } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { join, resolve, dirname } from 'node:path'
 import { unified } from 'unified'
 import { forceSimulation, forceCollide } from 'd3-force'
@@ -64,10 +64,6 @@ type MdNode = any
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
-}
-
-function toAbsolutePath(fromDir: string, maybeRelative: string): string {
-  return resolve(join(fromDir, maybeRelative))
 }
 
 async function loadConfig(projectRoot: string): Promise<Config> {
@@ -502,7 +498,7 @@ async function generateForSection(
   projectRoot: string,
   sourceRoot: string,
   section: SectionConfig,
-  pagination: {
+  _pagination: {
     pageTargetWordCount: number
     smallSubsectionMaxWords: number
     minWordsOnCurrentPageForLongSubsection: number
@@ -525,8 +521,6 @@ async function generateForSection(
     .use(remarkGfm)
     .parse(raw)
 
-  // Collect ring entries before cleaning drops mdx JSX
-  const ringEntries = extractRingEntries(mdast)
   const unpublished = extractUnpublishedLabels(mdast)
   const stripped = stripMdxAndAdjustHeadings(mdast)
   const cleaned = stripUnpublishedSections(stripped, unpublished)
@@ -557,7 +551,7 @@ async function generateForSection(
 
   return {
     dividerHtml,
-    pagesHtml /* ringEntries returned via closure by caller if needed */
+    pagesHtml
   } as any
 }
 

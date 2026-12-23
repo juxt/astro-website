@@ -10,7 +10,7 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
+- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `Pagination`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
@@ -63,6 +63,7 @@ Each size sets its own weight. Inside rendered Markdown (`prose`), headings are 
 - Headings, sub-headings, nav links, blog titles: sentence case. ("Engineering for regulated industries", "Case studies".)
 - Buttons and footer headings: UPPERCASE. The components apply it; write the label in sentence case in the source.
 - Job titles: exactly as written ("Senior Kotlin Engineer").
+- Blog categories: sentence case through `categoryLabel`, which holds the spellings for names such as AI and XTDB. Posts keep their own values.
 - Bold key words appear only in landing-page section headings, marked with `<strong>` inside `<SectionHeading>`. Titles and other headings stay one weight.
 
 ## Buttons
@@ -81,11 +82,15 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
+## Pagination
+
+`Pagination` (a Preact component) is for lists split into pages. It follows the navigation buttons in the Grid Dynamics UI Kit: square buttons for the arrows and page numbers, the current page filled in `accent`, and the usual focus outline. The kit's unnumbered page markers are for carousels, not lists of pages. It shows three page numbers at a time, and is for dark surfaces only: use it on `surface-darker`.
+
 ## Links
 
 `<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
 
-A link goes somewhere; a button does something or is the main action of a section. Existing pages still use orange links.
+A link goes somewhere; a button does something or is the main action of a section. Links inside blog posts are blue too (`blogProseClasses`). Other existing pages still use orange links.
 
 ## Logo lockup
 
