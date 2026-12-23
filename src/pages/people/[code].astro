@@ -40,7 +40,7 @@ const {
 } = Astro.props
 
 const imageFilename = image.split('.').slice(0, -1)
-const shareIconStyle = 'fill-zinc-100 hover:fill-juxt transition-colors'
+const shareIconStyle = 'fill-zinc-100 hover:fill-accent transition-colors'
 ---
 
 <Layout navbar title='Experts'>
@@ -118,7 +118,7 @@ const shareIconStyle = 'fill-zinc-100 hover:fill-juxt transition-colors'
       </div>
     </div>
     <article
-      class='px-4 py-20 lg:px-0 mx-auto prose prose-a:text-juxt hover:prose-a:text-black prose-a:transition-colors'
+      class='px-4 py-20 lg:px-0 mx-auto prose prose-a:text-accent hover:prose-a:text-black prose-a:transition-colors'
     >
       <Content />
     </article>

@@ -87,7 +87,7 @@ const followUs = [
             </div>
             <div class='font-semibold text-zinc-300'>
               Tel: <a
-                class='text-xs text-zinc-400 font-light hover:text-juxt'
+                class='text-xs text-zinc-400 font-light hover:text-accent'
                 href='tel:03339398309'>0333 939 8309</a
               >
             </div>
@@ -135,7 +135,7 @@ const followUs = [
                     return (
                       <a
                         class:list={[
-                          'w-fit group flex gap-1 items-center text-zinc-100 capitalize text-xs hover:text-juxt transition-colors',
+                          'w-fit group flex gap-1 items-center text-zinc-100 capitalize text-xs hover:text-accent transition-colors',
                           item.className
                         ]}
                         href={item.href}
@@ -144,7 +144,7 @@ const followUs = [
                           <div class='flex gap-2 items-center'>
                             {item.icon && (
                               <div class='w-4'>
-                                <Icon className='fill-white group-hover:fill-juxt transition-all' />
+                                <Icon className='fill-white group-hover:fill-accent transition-all' />
                               </div>
                             )}
 
@@ -218,7 +218,7 @@ const followUs = [
                 </div>
               </div>
               <div
-                class='grow flex mt-3 border ring-1 ring-juxt border-juxt px-4 py-1.5 w-fit hover:bg-juxt transition-colors cursor-pointer hover:text-white visited:text-white active:text-white font-normal text-sm justify-center'
+                class='grow flex mt-3 border ring-1 ring-accent border-accent px-4 py-1.5 w-fit hover:bg-accent transition-colors cursor-pointer hover:text-white visited:text-white active:text-white font-normal text-sm justify-center'
               >
                 <button type='submit'>Subscribe</button>
               </div>
@@ -234,11 +234,11 @@ const followUs = [
             followUs.map(({ icon: Icon, link, name }) => (
               <a
                 target='_blank'
-                class='group text-zinc-100 flex gap-2 items-center text-xs capitalize hover:text-juxt transition-colors'
+                class='group text-zinc-100 flex gap-2 items-center text-xs capitalize hover:text-accent transition-colors'
                 href={link}
               >
                 <div class='w-4'>
-                  <Icon className='fill-white group-hover:fill-juxt transition-all' />
+                  <Icon className='fill-white group-hover:fill-accent transition-all' />
                 </div>
                 <p>{name}</p>
               </a>

@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 const inputProps = {
   type: 'text',
   className:
-    'flex-grow-1 bg-gray-50 border border-juxt text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
 }
 
 export default function ContactUsProfile({subject}) {
@@ -45,7 +45,7 @@ export default function ContactUsProfile({subject}) {
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-juxt'>
+    <div className='md:px-8 text-center text-xl md:text-2xl text-accent'>
       Thanks for leaving your details.
       <br />
       We'll be in touch very soon.
@@ -110,7 +110,7 @@ export default function ContactUsProfile({subject}) {
 
           <button
             type='submit'
-            className='bg-juxt px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
+            className='bg-accent px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
           >
             Send &gt;&gt;
           </button>

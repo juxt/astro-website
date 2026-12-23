@@ -16,7 +16,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 
-Legacy names still used by unmigrated pages: `juxt` (same orange as `accent`), `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
+Legacy name still used by unmigrated pages: `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
 
 ## Colour roles
 

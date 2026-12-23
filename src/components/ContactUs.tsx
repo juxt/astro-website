@@ -7,13 +7,13 @@ import { useForm } from 'react-hook-form'
 const inputProps = {
   type: 'text',
   className:
-    'flex-grow-1 bg-gray-50 border border-juxt text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
 }
 
 function TickBox({ text }: { text: string }) {
   return (
     <div className='flex gap-4 items-center'>
-      <div className='bg-juxt w-8 h-8 shrink-0 border border-white hover:shadow-lg'>
+      <div className='bg-accent w-8 h-8 shrink-0 border border-white hover:shadow-lg'>
         <TickIcon className={'fill-white'} />
       </div>
       <p className='text-lg'>{text}</p>
@@ -64,7 +64,7 @@ function Form() {
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-juxt'>
+    <div className='md:px-8 text-center text-xl md:text-2xl text-accent'>
       Thanks for your submission! We'll be in touch shortly.
     </div>
   )
@@ -152,7 +152,7 @@ function Form() {
 
         <button
           type='submit'
-          className='bg-juxt px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
+          className='bg-accent px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
         >
           Submit
         </button>
@@ -184,7 +184,7 @@ export default function ContactUs() {
             </div>
             <div className='text-medium md:text-2xl text-white leading-snug'>
               Book a
-              <span className='text-juxt'> 30-minute discovery call </span>
+              <span className='text-accent'> 30-minute discovery call </span>
               with our Chief Delivery Officer, and discover how JUXT can help
               bring your vision to market, on time and on budget.
             </div>
@@ -192,7 +192,7 @@ export default function ContactUs() {
 
           <div className='flex items-center lg:items-stretch flex-col gap-4'>
             <img src={joe.src} alt='Joe' width='150' />
-            <div className='text-sm text-left font-light text-juxt'>
+            <div className='text-sm text-left font-light text-accent'>
               Joe Littlejohn <br /> JUXT Chief Delivery Officer
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function ContactUs() {
               />
             ))}
           </div>
-          <div className='flex flex-col md:flex-row gap-6 md:items-center p-6 bg-juxt bg-opacity-90 shadow-xl lg:w-1/2'>
+          <div className='flex flex-col md:flex-row gap-6 md:items-center p-6 bg-accent bg-opacity-90 shadow-xl lg:w-1/2'>
             <img src={morganRoss.src} alt='testimonial' width='150' />
             <div className='font-extralight text-sm'>
               "The web applications exceeded our expectations on functionality
