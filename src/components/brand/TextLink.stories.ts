@@ -15,7 +15,6 @@ export const WithArrow = {
   decorators: themedCanvas
 }
 
-/** Inside a sentence: takes the size of the text around it. */
 export const Inline = {
   args: { inline: true },
   decorators: themedCanvas

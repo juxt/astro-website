@@ -1,8 +1,4 @@
-/**
- * The only place brand link styling is defined. Used by TextLink.astro; Preact
- * components can call it too.
- * `hover` and `focus` render that state at rest, for /style-guide only.
- */
+// `hover` and `focus` are for /style-guide only.
 import { focusRing } from './button-classes'
 
 /**

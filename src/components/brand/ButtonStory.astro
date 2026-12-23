@@ -1,9 +1,5 @@
 ---
-/**
- * Story wrapper: one variant in every state, or every size with `sizes`.
- * Astrobook passes props only, so it can't fill the slot, and every story in a
- * file shares this one component.
- */
+// Every story in a stories file shares one component, so `sizes` switches here.
 import Button from './Button.astro'
 import ButtonSizesStory from './ButtonSizesStory.astro'
 import type { ButtonVariant } from './button-classes'
