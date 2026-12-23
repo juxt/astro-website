@@ -82,6 +82,10 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
 
+## Pagination
+
+The blog listing's arrows and page markers follow the navigation buttons in the Grid Dynamics UI Kit, with `accent` in place of the kit's yellow and the usual focus outline. Square arrow buttons, a small square for each page and a bar for the current one.
+
 ## Links
 
 `<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
