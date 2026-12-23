@@ -1,6 +1,6 @@
 ---
 import Button from '@components/brand/Button.astro'
-import { sectionHeadingClasses } from '@components/brand/section-heading-classes'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 ---
 
@@ -155,9 +155,9 @@ import Layout from '@layouts/Layout.astro'
       <div class='grid lg:grid-cols-12 gap-12 lg:gap-20 items-start'>
         <div class='lg:col-span-5'>
           <p class='text-accent-dark text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>The accelerator</p>
-          <h2 class:list={[sectionHeadingClasses, 'text-gray-900']}>
+          <SectionHeading class='text-gray-900'>
             What is Meridian?
-          </h2>
+          </SectionHeading>
         </div>
         <div class='lg:col-span-7 space-y-6 text-gray-500 text-body brand:text-body-lg'>
           <p>
@@ -197,9 +197,9 @@ import Layout from '@layouts/Layout.astro'
     <div class='mx-auto max-w-page px-6 brand:px-12 py-[88px] brand:py-[112px]'>
       <div class='flex flex-col items-center text-center mb-16 md:mb-20'>
         <p class='text-accent text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>Foundations</p>
-        <h2 class:list={[sectionHeadingClasses, 'text-white']}>
+        <SectionHeading class='text-white'>
           Built on first principles
-        </h2>
+        </SectionHeading>
       </div>
 
       <div class='grid md:grid-cols-2 gap-6 lg:gap-8'>
@@ -287,9 +287,9 @@ import Layout from '@layouts/Layout.astro'
     <div class='mx-auto max-w-page px-6 brand:px-12 py-[88px] brand:py-[112px]'>
       <div class='flex flex-col items-center text-center mb-16 md:mb-20'>
         <p class='text-accent-dark text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>How we build</p>
-        <h2 class:list={[sectionHeadingClasses, 'text-gray-900']}>
+        <SectionHeading class='text-gray-900'>
           Agentic development,<br />applied to hard problems
-        </h2>
+        </SectionHeading>
         <p class='text-gray-500 text-lead brand:text-lead-lg max-w-2xl mt-6'>
           AI amplifies. JUXT brings the engineering discipline
           and domain expertise. Agentic development is the multiplier.
@@ -352,9 +352,9 @@ import Layout from '@layouts/Layout.astro'
     <div class='mx-auto max-w-page px-6 brand:px-12 py-[88px] brand:py-[112px]'>
       <div class='flex flex-col items-center text-center mb-12 md:mb-16'>
         <p class='text-accent text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>See it in action</p>
-        <h2 class:list={[sectionHeadingClasses, 'text-white']}>
+        <SectionHeading class='text-white'>
           Meridian in motion
-        </h2>
+        </SectionHeading>
       </div>
 
       <div class='max-w-sm mx-auto'>
@@ -418,9 +418,9 @@ import Layout from '@layouts/Layout.astro'
 
         <div class='lg:col-span-5 order-1 lg:order-2'>
           <p class='text-accent-dark text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>Built by practitioners</p>
-          <h2 class:list={[sectionHeadingClasses, 'text-gray-900']}>
+          <SectionHeading class='text-gray-900'>
             Decades of experience, encoded
-          </h2>
+          </SectionHeading>
         </div>
       </div>
     </div>
@@ -434,9 +434,9 @@ import Layout from '@layouts/Layout.astro'
     <div class='mx-auto max-w-page px-6 brand:px-12 py-[88px] brand:py-[112px]'>
       <div class='max-w-2xl mx-auto text-center'>
         <p class='text-accent text-body brand:text-body-lg font-semibold brand:font-semibold mb-4'>Early access</p>
-        <h2 class:list={[sectionHeadingClasses, 'text-white mb-6']}>
+        <SectionHeading class='text-white mb-6'>
           Interested in Meridian?
-        </h2>
+        </SectionHeading>
         <p class='text-gray-400 text-lead brand:text-lead-lg max-w-lg mx-auto mb-12'>
           Meridian is currently in early access. If you're working in post-trade risk
           and want to see what we're building, we'd like to hear from you.
