@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
 import { Field } from './brand/Field'
-import { formErrorClasses } from './brand/field-classes'
+import { fieldStackClasses, formErrorClasses } from './brand/field-classes'
 
 function Form() {
   const {
@@ -74,27 +74,29 @@ function Form() {
           {...register('access_key')}
           value='c2bf653a-2baa-466d-bbcc-390272663918'
         />
-        <Field
-          label='Name'
-          {...register('name', { required: true })}
-          invalid={!!errors.name}
-          required
-        />
-        <Field
-          label='Email'
-          {...register('email', { required: true })}
-          invalid={!!errors.email}
-          required
-          type='email'
-        />
-        <Field
-          label='How can we help?'
-          {...register('description', { required: true })}
-          invalid={!!errors.description}
-          required
-          multiline
-          rows={4}
-        />
+        <div className={fieldStackClasses}>
+          <Field
+            label='Name'
+            {...register('name', { required: true })}
+            invalid={!!errors.name}
+            required
+          />
+          <Field
+            label='Email'
+            {...register('email', { required: true })}
+            invalid={!!errors.email}
+            required
+            type='email'
+          />
+          <Field
+            label='How can we help?'
+            {...register('description', { required: true })}
+            invalid={!!errors.description}
+            required
+            multiline
+            rows={4}
+          />
+        </div>
         <div className='text-xs'>
           By submitting your details you agree to JUXT’s{' '}
           <a href='/privacy-policy' target='_blank' className='underline'>

@@ -2,22 +2,27 @@
 import Button from '../../components/brand/Button.astro'
 import SectionHeading from '../../components/brand/SectionHeading.astro'
 import { Field } from '../../components/brand/Field'
-import { fieldRowClasses } from '../../components/brand/field-classes'
+import {
+  fieldRowClasses,
+  fieldStackClasses
+} from '../../components/brand/field-classes'
 ---
 
 <div class='grid gap-4 max-w-3xl'>
   <SectionHeading>Let's talk</SectionHeading>
-  <div class={fieldRowClasses}>
-    <Field label='First name' required value='Alex' />
-    <Field label='Last name' required value='Morgan' />
-  </div>
-  <div class={fieldRowClasses}>
-    <Field label='Email address' type='email' required />
-    <Field label='Company' required />
-  </div>
-  <div class={fieldRowClasses}>
-    <Field label='Job title' required />
-    <Field label='Country' required />
+  <div class={fieldStackClasses}>
+    <div class={fieldRowClasses}>
+      <Field label='First name' required value='Alex' />
+      <Field label='Last name' required value='Morgan' />
+    </div>
+    <div class={fieldRowClasses}>
+      <Field label='Email address' type='email' required />
+      <Field label='Company' required />
+    </div>
+    <div class={fieldRowClasses}>
+      <Field label='Job title' required />
+      <Field label='Country' required />
+    </div>
   </div>
   <Button class='justify-self-end'>Submit</Button>
 </div>
