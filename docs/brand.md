@@ -109,7 +109,7 @@ Forms follow the contact form in the Grid Dynamics UI Kit, in JUXT's colours. Us
 - The label, text and line take the surrounding text colour, so the same field works on light and dark.
 - Focus thickens the line in `accent-dark`. `invalid` turns it red. The form also says what is wrong in words, in `formErrorClasses`.
 - Pair short fields with `fieldRowClasses`: two columns that stack on a phone.
-- The submit button is the primary `Button`, `size='large'` (`small` for the newsletter signup).
+- The submit button is the primary `Button`, sized as in [Buttons](#buttons).
 - The XT event pages keep their own forms.
 
 The style guide's form demos are layouts only and send nothing.

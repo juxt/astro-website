@@ -106,10 +106,7 @@ function Form() {
           <div className={formErrorClasses}>All fields are required</div>
         )}
 
-        <button
-          type='submit'
-          className={`${buttonClasses('primary', { size: 'large' })} self-end`}
-        >
+        <button type='submit' className={`${buttonClasses()} self-end`}>
           Send &gt;&gt;
         </button>
       </form>

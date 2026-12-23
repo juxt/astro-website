@@ -154,10 +154,7 @@ function Form() {
           </div>
         )}
 
-        <button
-          type='submit'
-          className={`${buttonClasses('primary', { size: 'large' })} self-end`}
-        >
+        <button type='submit' className={`${buttonClasses()} self-end`}>
           Submit
         </button>
         <div className='flex flex-row gap-6 text-xs items-center max-w-[350px]'>

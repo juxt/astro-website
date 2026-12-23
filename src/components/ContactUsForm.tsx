@@ -244,7 +244,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
           className={
             isDark
               ? 'w-full bg-accent px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
-              : `${buttonClasses('primary', { size: 'large' })} self-end`
+              : `${buttonClasses()} self-end`
           }
           style={submitLabelColor ? { color: submitLabelColor } : undefined}
         >
