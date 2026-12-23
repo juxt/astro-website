@@ -3,13 +3,15 @@
  * Brand text link. See /style-guide.
  *
  * Standalone by default; set `inline` for a link inside a sentence.
+ * `surface` is the background it sits on: see link-classes.ts.
  * `showHover` and `showFocus` exist only for /style-guide.
  */
 import Arrow from './Arrow.astro'
-import { linkClasses, linkColour } from './link-classes'
+import { linkClasses, linkColours, type LinkSurface } from './link-classes'
 
 type Props = {
   href: string
+  surface?: LinkSurface
   inline?: boolean
   arrow?: boolean
   showHover?: boolean
@@ -19,6 +21,7 @@ type Props = {
 }
 
 const {
+  surface = 'dark',
   inline = false,
   arrow = false,
   showHover = false,
@@ -33,13 +36,13 @@ const label = (await Astro.slots.render('default')).trim()
 
 <a
   class:list={[
-    linkClasses({ inline, hover: showHover, focus: showFocus }),
+    linkClasses({ surface, inline, hover: showHover, focus: showFocus }),
     className
   ]}
   {...attrs}
   ><Fragment set:html={label} />{
     arrow && (
-      <span class:list={['inline-flex', linkColour]}>
+      <span class:list={['inline-flex', linkColours[surface]]}>
         <Arrow />
       </span>
     )

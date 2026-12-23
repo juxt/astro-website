@@ -10,7 +10,7 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`.
+- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `TextLink`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
@@ -82,7 +82,7 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 ## Links
 
-`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Dark surfaces get the lighter blue through the `dark` class.
+`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
 
 A link goes somewhere; a button does something or is the main action of a section. Existing pages still use orange links.
 

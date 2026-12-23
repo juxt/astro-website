@@ -1,5 +1,8 @@
 ---
-/** Story wrapper: one kind of link in every state, side by side. */
+/**
+ * Story wrapper: one kind of link in every state, side by side. The canvas
+ * follows the theme switch, so the links are `themed`.
+ */
 import TextLink from './TextLink.astro'
 
 type Props = {
@@ -23,13 +26,13 @@ const states = [
         {inline ? (
           <p class='text-body brand:text-body-lg'>
             Read about{' '}
-            <TextLink href='#' inline {...props}>
+            <TextLink href='#' surface='themed' inline {...props}>
               our work
             </TextLink>{' '}
             in finance.
           </p>
         ) : (
-          <TextLink href='#' arrow={arrow} {...props}>
+          <TextLink href='#' surface='themed' arrow={arrow} {...props}>
             Explore case studies
           </TextLink>
         )}
