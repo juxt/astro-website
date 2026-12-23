@@ -5,7 +5,9 @@ import { MarkdownInstance } from 'astro'
 import Banner from '@components/Banner.astro'
 import Title from '@components/careers/Title.astro'
 import Paragraph from '@components/careers/Paragraph.astro'
-import Button from '@components/careers/Button.astro'
+import Button from '@components/brand/Button.astro'
+import { buttonClasses } from '@components/brand/button-classes'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import OutlineItem from '@components/careers/OutlineItem.astro'
 import Section from '@components/Section.astro'
 import { CareerPostProps } from '@layouts/CareerPost.astro'
@@ -36,25 +38,28 @@ const workingAtJUXT = await getImage({
 
 <Layout navbar title='Careers'>
   <Banner
+    brand
     text='Careers'
     style={{ backgroundImage: `url(${careersBannerPicture})` }}
   />
-  <Section className='bg-[#b76330] py-12 text-white'>
-    <p class='text-xl md:text-2xl font-extralight'>
+  <Section brand className='bg-[#b76330] py-[88px] brand:py-[112px] text-white'>
+    {/* Large bold text: smaller fails contrast on this orange. */}
+    <p class='text-body-lg brand:text-lead-lg font-bold brand:font-bold'>
       JUXT - a developer-first company, founded and run by developers!
     </p>
   </Section>
 
-  <Section className='py-20 bg-zinc-800'>
+  <Section brand className='py-[88px] brand:py-[112px] bg-zinc-800 text-white'>
     <div class='flex flex-col gap-10'>
-      <div class='flex justify-center'>
-        <Title id='job-openings'>Open Positions</Title>
+      {/* SectionHeading takes no id, so the wrapper holds the anchor. */}
+      <div id='job-openings' class='flex justify-center text-center scroll-mt-20'>
+        <SectionHeading>Open positions</SectionHeading>
       </div>
 
       {
         jobPostsParsed.length > 0 ? (
           <>
-            <div class='flex flex-col items-center justify-center lg:flex-row lg:flex-wrap gap-[15px]'>
+            <div class='flex flex-col items-center justify-center lg:flex-row lg:flex-wrap lg:items-stretch gap-[15px]'>
               {jobPostsParsed.map(
                 ({
                   url,
@@ -69,15 +74,15 @@ const workingAtJUXT = await getImage({
                   return (
                     <a
                       href={url}
-                      class='relative bg-white rounded-sm p-10 w-96 lg:w-[calc(33.333%_-_10px)] text-left hover:cursor-pointer group no-underline'
+                      class='flex flex-col relative bg-white text-black rounded-sm p-10 w-full max-w-sm lg:max-w-none lg:w-[calc(33.333%_-_10px)] text-left hover:cursor-pointer group no-underline'
                     >
-                      <span class='absolute top-5 right-5 uppercase text-accent text-xs'>
+                      <span class='absolute top-5 right-5 text-nav text-zinc-600'>
                         {department}
                       </span>
-                      <h2 class='text-lg font-bold pt-10'>
+                      <h3 class='text-subheading brand:text-subheading-lg pt-10'>
                         {position + (draft ? ' (draft)' : '')}
-                      </h2>
-                      <div class='pt-10'>
+                      </h3>
+                      <div class='pt-10 text-body brand:text-body-lg'>
                         <div class='flex gap-3'>
                           <AssetImage
                             alt='Map pin'
@@ -99,13 +104,12 @@ const workingAtJUXT = await getImage({
                           <p>{contract}</p>
                         </div>
                       </div>
-                      <div class='flex flex-wrap gap-4 pt-16'>
-                        <Button
-                          theme='dark'
-                          class='group-hover:bg-accent group-hover:text-white pointer-events-none'
+                      <div class='flex flex-wrap gap-4 mt-auto pt-16'>
+                        <span
+                          class={`${buttonClasses('outline')} group-hover:border-accent-dark group-hover:bg-accent-dark group-hover:text-white pointer-events-none`}
                         >
-                          Full Job Profile
-                        </Button>
+                          Full job profile
+                        </span>
                       </div>
                     </a>
                   )
@@ -114,10 +118,10 @@ const workingAtJUXT = await getImage({
             </div>
 
             <div class='flex flex-col items-center justify-center gap-4'>
-              <Title>Can&#39;t find the perfect position?</Title>
-              <a href='mailto:careers@juxt.pro?subject=OPEN APPLICATION'>
-                <Button>Contact Us Anyway</Button>
-              </a>
+              <Title class='text-center'>Can&#39;t find the perfect position?</Title>
+              <Button href='mailto:careers@juxt.pro?subject=OPEN APPLICATION'>
+                Contact us anyway
+              </Button>
             </div>
           </>
         ) : (
@@ -129,18 +133,18 @@ const workingAtJUXT = await getImage({
             <Paragraph>
               Please click below to contact us for more details.
             </Paragraph>
-            <a href='mailto:careers@juxt.pro?subject=OPEN APPLICATION'>
-              <Button>Contact Us</Button>
-            </a>
+            <Button href='mailto:careers@juxt.pro?subject=OPEN APPLICATION'>
+              Contact us
+            </Button>
           </div>
         )
       }
     </div>
   </Section>
 
-  <Section className='bg-zinc-800'>
-    <div class='py-20 flex flex-col gap-4'>
-      <Title>Why JUXT?</Title>
+  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+    <div class='flex flex-col gap-4'>
+      <SectionHeading>Why JUXT?</SectionHeading>
 
       <div class='flex gap-8 flex-col lg:flex-row'>
         <div class='lg:w-1/3 flex flex-col gap-4'>
@@ -172,14 +176,15 @@ const workingAtJUXT = await getImage({
   </Section>
 
   <Section
-    className='py-20 bg-cover bg-center'
+    brand
+    className='py-[88px] brand:py-[112px] bg-cover bg-center text-white'
     style={{
       backgroundImage: `url(${workingAtJUXT})`
     }}
   >
     <div class='grid grid-cols-1 lg:grid-cols-2'>
       <div class='lg:col-start-2 flex flex-col gap-12'>
-        <Title>Working At JUXT</Title>
+        <SectionHeading>Working at JUXT</SectionHeading>
 
         <div>
           <Title>Culture</Title>
@@ -217,11 +222,11 @@ const workingAtJUXT = await getImage({
     </div>
   </Section>
 
-  <Section className='bg-zinc-800 text-white py-20'>
-    <Title class='pb-10'>Our Hiring Process</Title>
+  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+    <SectionHeading class='pb-10'>Our hiring process</SectionHeading>
 
     <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
-      <OutlineItem title='Write to Us'>
+      <OutlineItem title='Write to us'>
         <AssetImage
           slot='image'
           alt='Pencil'
@@ -234,7 +239,7 @@ const workingAtJUXT = await getImage({
         the application process.
       </OutlineItem>
 
-      <OutlineItem title='Intro Interview'>
+      <OutlineItem title='Intro interview'>
         <AssetImage
           slot='image'
           alt='Speech Bubble'
@@ -248,7 +253,7 @@ const workingAtJUXT = await getImage({
         for you
       </OutlineItem>
 
-      <OutlineItem title='Technical Test'>
+      <OutlineItem title='Technical test'>
         <AssetImage
           slot='image'
           alt='Cornered Cube'
@@ -262,7 +267,7 @@ const workingAtJUXT = await getImage({
         your level of experience.
       </OutlineItem>
 
-      <OutlineItem title='Technical Interview'>
+      <OutlineItem title='Technical interview'>
         <AssetImage
           slot='image'
           alt='Question Mark'
@@ -274,7 +279,7 @@ const workingAtJUXT = await getImage({
         engage in pair programming, and explore your skills further.
       </OutlineItem>
 
-      <OutlineItem title='Final Interview'>
+      <OutlineItem title='Final interview'>
         <AssetImage
           slot='image'
           alt='Hot Drink'
@@ -302,9 +307,7 @@ const workingAtJUXT = await getImage({
     </div>
 
     <div class='flex justify-center pt-5'>
-      <a href='#job-openings'>
-        <Button>Open Positions</Button>
-      </a>
+      <Button href='#job-openings'>Open positions</Button>
     </div>
   </Section>
 
@@ -334,11 +337,11 @@ const workingAtJUXT = await getImage({
     </div>
   </div>
 
-  <Section className='bg-zinc-800 text-white py-20'>
-    <Title class='pb-10'>Benefits at JUXT</Title>
+  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+    <SectionHeading class='pb-10'>Benefits at JUXT</SectionHeading>
 
     <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
-      <OutlineItem title='All the Hardware You Need'>
+      <OutlineItem title='All the hardware you need'>
         <AssetImage
           slot='image'
           alt='Laptop'
@@ -352,7 +355,7 @@ const workingAtJUXT = await getImage({
         equipment tailored to your needs.
       </OutlineItem>
 
-      <OutlineItem title='Conferences & Training'>
+      <OutlineItem title='Conferences & training'>
         <AssetImage
           slot='image'
           alt='Paused Settings Cog'
@@ -366,7 +369,7 @@ const workingAtJUXT = await getImage({
         your expertise.
       </OutlineItem>
 
-      <OutlineItem title='Employee Referral Bonus'>
+      <OutlineItem title='Employee referral bonus'>
         <AssetImage
           slot='image'
           alt='Two people icons'
@@ -379,7 +382,7 @@ const workingAtJUXT = await getImage({
         employees for referring qualified candidates to join our team.
       </OutlineItem>
 
-      <OutlineItem title='Remote & Office Socials'>
+      <OutlineItem title='Remote & office socials'>
         <AssetImage
           slot='image'
           alt='Burger and Drink'
@@ -392,7 +395,7 @@ const workingAtJUXT = await getImage({
         lunches in different locations.
       </OutlineItem>
 
-      <OutlineItem title='Flexible Working Models'>
+      <OutlineItem title='Flexible working models'>
         <AssetImage
           slot='image'
           alt='Clock'
@@ -405,7 +408,7 @@ const workingAtJUXT = await getImage({
         fit your schedule.
       </OutlineItem>
 
-      <OutlineItem title='Private Health Insurance'>
+      <OutlineItem title='Private health insurance'>
         <AssetImage
           slot='image'
           alt='Heart'
@@ -421,25 +424,25 @@ const workingAtJUXT = await getImage({
     </div>
   </Section>
 
-  <Section className='py-10 bg-zinc-700 text-white'>
+  <Section brand className='py-[88px] brand:py-[112px] bg-zinc-700 text-white'>
     <div
       class='flex flex-col gap-8 lg:gap-20 md:flex-row justify-center text-center'
     >
       <div>
         <div class='flex justify-center'>
-          <h3 class='text-3xl font-light'>Head Office</h3>
+          <h2 class='text-subheading brand:text-subheading-lg'>Head office</h2>
         </div>
-        <p class='font-light'>2 Pear Tree Court</p>
-        <p class='font-light'>London, EC1R 0DS</p>
-        <p class='font-light'>United Kingdom</p>
+        <p class='text-body brand:text-body-lg'>2 Pear Tree Court</p>
+        <p class='text-body brand:text-body-lg'>London, EC1R 0DS</p>
+        <p class='text-body brand:text-body-lg'>United Kingdom</p>
       </div>
 
       <div>
         <div class='flex justify-center'>
-          <h3 class='text-3xl font-light'>Email</h3>
+          <h2 class='text-subheading brand:text-subheading-lg'>Email</h2>
         </div>
-        <p class='font-light'>For all general enquiries,</p>
-        <p class='font-light'>
+        <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
+        <p class='text-body brand:text-body-lg'>
           please email: <a href='mailto:info@juxt.pro' class='font-medium'
             >info@juxt.pro</a
           >
@@ -448,9 +451,9 @@ const workingAtJUXT = await getImage({
 
       <div>
         <div class='flex justify-center'>
-          <h3 class='text-3xl font-light'>Phone</h3>
+          <h2 class='text-subheading brand:text-subheading-lg'>Phone</h2>
         </div>
-        <p class='font-light'>
+        <p class='text-body brand:text-body-lg'>
           Call us at: <span class='whitespace-nowrap'
             >+44 (0) 333 93 98 309</span
           >
