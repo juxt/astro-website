@@ -2,12 +2,8 @@ import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
-import { inputClasses } from './field-classes'
-
-const inputProps = {
-  type: 'text',
-  className: inputClasses
-}
+import { Field } from './brand/Field'
+import { formErrorClasses } from './brand/field-classes'
 
 function Form() {
   const {
@@ -19,7 +15,7 @@ function Form() {
   const [isSubmitError, setIsSubmitError] = useState<boolean>(false)
 
   function submitContactForm(data) {
-    setIsSubmitError(false);
+    setIsSubmitError(false)
     const json = JSON.stringify(data)
 
     return fetch('https://api.web3forms.com/submit', {
@@ -38,7 +34,9 @@ function Form() {
   const hasErrors = Object.keys(errors).length > 0
 
   const isSubmittingComponent = (
-    <div className='md:px-8 text-black text-lead brand:text-lead-lg'>Sending...</div>
+    <div className='md:px-8 text-black text-lead brand:text-lead-lg'>
+      Sending...
+    </div>
   )
 
   const isSubmitSuccessfulComponent = (
@@ -59,55 +57,62 @@ function Form() {
 
   return (
     <>
-        <form
-          onSubmit={handleSubmit(submitContactForm)}
-          id='form'
-          className={ (isSubmitting || isSubmitSuccessful) ? 'hidden' : 'flex flex-col gap-4'}
+      <form
+        onSubmit={handleSubmit(submitContactForm)}
+        id='form'
+        className={
+          isSubmitting || isSubmitSuccessful ? 'hidden' : 'flex flex-col gap-4'
+        }
+      >
+        <input
+          type='hidden'
+          {...register('subject')}
+          value='New contact submission from the homepage at juxt.pro'
+        />
+        <input
+          type='hidden'
+          {...register('access_key')}
+          value='c2bf653a-2baa-466d-bbcc-390272663918'
+        />
+        <Field
+          label='Name'
+          {...register('name', { required: true })}
+          invalid={!!errors.name}
+          required
+        />
+        <Field
+          label='Email'
+          {...register('email', { required: true })}
+          invalid={!!errors.email}
+          required
+          type='email'
+        />
+        <Field
+          label='How can we help?'
+          {...register('description', { required: true })}
+          invalid={!!errors.description}
+          required
+          multiline
+          rows={4}
+        />
+        <div className='text-xs'>
+          By submitting your details you agree to JUXT’s{' '}
+          <a href='/privacy-policy' target='_blank' className='underline'>
+            Privacy Policy.
+          </a>
+        </div>
+
+        {hasErrors && (
+          <div className={formErrorClasses}>All fields are required</div>
+        )}
+
+        <button
+          type='submit'
+          className={`${buttonClasses('primary', { size: 'large' })} self-end`}
         >
-          <input
-            type='hidden'
-            {...register('subject')}
-            value='New contact submission from the homepage at juxt.pro'
-          />
-          <input
-            type='hidden'
-            {...register('access_key')}
-            value='c2bf653a-2baa-466d-bbcc-390272663918'
-          />
-          <div className='flex flex-col md:flex-row gap-4'>
-            <input
-              {...inputProps}
-              {...register('name', { required: true })}
-              placeholder='Name'
-            />
-          </div>
-          <input
-            {...inputProps}
-            {...register('email', { required: true })}
-            placeholder='Email'
-            type='email'
-          />
-          <textarea
-            rows={6}
-            {...inputProps}
-            {...register('description', { required: true })}
-            placeholder='How can we help?'
-          />
-          <div className='text-xs'>
-            By submitting your details you agree to JUXT’s{' '}
-            <a href='/privacy-policy' target='_blank' className='underline'>
-              Privacy Policy.
-            </a>
-          </div>
-
-          {hasErrors && (
-            <div className='text-red-500'>All fields are required</div>
-          )}
-
-          <button type='submit' className={`${buttonClasses()} self-end`}>
-            Send &gt;&gt;
-          </button>
-        </form>
+          Send &gt;&gt;
+        </button>
+      </form>
       {isSubmitting && isSubmittingComponent}
       {isSubmitSuccessful && !isSubmitError && isSubmitSuccessfulComponent}
       {isSubmitError && isSubmitErrorComponent}

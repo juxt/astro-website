@@ -10,7 +10,7 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 
 Build from the brand components and tokens, never from copies or raw values:
 
-- Components: `src/components/brand/` — `Button`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `Pagination`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
+- Components: `src/components/brand/` — `Button`, `Field`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `Pagination`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
 - Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
@@ -81,6 +81,20 @@ Button styling is defined once, in `buttonClasses(variant, { size })` (`src/comp
 Hover fills either variant with `accent-dark` and turns the text white (about 4.6:1, passing WCAG AA). Keyboard focus adds an `accent-dark` outline, offset from the button, visible on black, white and light greys. It doesn't show on an orange panel.
 
 `showHover`, `showFocus` and the `hover` and `focus` options exist only so the style guide can show those states; leave them off on real pages.
+
+## Form fields
+
+Forms follow the contact form in the Grid Dynamics UI Kit, in JUXT's colours. Use `<Field>` (`src/components/brand/Field.tsx`, for Astro and Preact) for every input and message area; `multiline` makes the message area.
+
+- An underlined field with no box, and a small label above it that is always visible. The label is in sentence case; a placeholder never stands in for it.
+- Required fields have `*` after the label. Pass `required` for this: it doesn't set the browser's `required` attribute, so each form keeps its own validation.
+- The label, text and line take the surrounding text colour, so the same field works on light and dark.
+- Focus thickens the line in `accent-dark`. `invalid` turns it red. The form also says what is wrong in words, in `formErrorClasses`.
+- Pair short fields with `fieldRowClasses`: two columns that stack on a phone.
+- The submit button is the primary `Button`, `size='large'` (`small` for the newsletter signup).
+- The XT event pages keep their own forms.
+
+The style guide's form demos are layouts only and send nothing.
 
 ## Pagination
 

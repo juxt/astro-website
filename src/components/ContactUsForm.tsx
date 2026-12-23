@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
-import { fieldClasses } from './field-classes'
+import { Field } from './brand/Field'
+import { fieldRowClasses, formErrorClasses } from './brand/field-classes'
 
 type ContactUsFormProps = {
   id?: string
@@ -84,14 +85,42 @@ export function ContactUsForm(props: ContactUsFormProps) {
 
   const hasErrors = Object.keys(errors).length > 0
 
+  // The XT26 (`dark`) fields, which keep the look they had.
   const baseInputClasses =
     'w-full px-4 py-3 text-sm border border-accent/40 focus:outline-none focus:border-accent transition-colors'
 
-  const inputClasses = !isDark
-    ? `${fieldClasses} px-4 py-3 border-accent/40 focus:border-accent transition-colors`
-    : transparentInputs
-      ? `${baseInputClasses} bg-transparent text-white placeholder:text-gray-400`
-      : `${baseInputClasses} bg-white text-gray-900 placeholder:text-gray-400`
+  const inputClasses = transparentInputs
+    ? `${baseInputClasses} bg-transparent text-white placeholder:text-gray-400`
+    : `${baseInputClasses} bg-white text-gray-900 placeholder:text-gray-400`
+
+  function field(
+    name: string,
+    label: string,
+    placeholder: string,
+    type?: string
+  ) {
+    const registration = register(name, { required: true })
+    return isDark ? (
+      <input
+        {...registration}
+        type={type}
+        placeholder={placeholder}
+        className={inputClasses}
+      />
+    ) : (
+      <Field
+        label={label}
+        {...registration}
+        type={type}
+        invalid={!!errors[name]}
+        required
+      />
+    )
+  }
+
+  const rowClasses = isDark
+    ? 'grid grid-cols-1 sm:grid-cols-2 gap-8'
+    : fieldRowClasses
 
   const statusTitleClasses = isDark
     ? 'text-2xl font-light mb-3'
@@ -175,7 +204,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
     <form
       onSubmit={handleSubmit(submitContactForm)}
       id={id}
-      className='space-y-8'
+      className={isDark ? 'space-y-8' : 'space-y-4'}
     >
       <input type='hidden' {...register('subject')} value={subject} />
       <input
@@ -184,56 +213,24 @@ export function ContactUsForm(props: ContactUsFormProps) {
         value='c2bf653a-2baa-466d-bbcc-390272663918'
       />
 
-      {/* Row 1: Name fields */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-8'>
-        <input
-          {...register('firstName', { required: true })}
-          placeholder='First Name'
-          className={inputClasses}
-        />
-        <input
-          {...register('lastName', { required: true })}
-          placeholder='Last Name'
-          className={inputClasses}
-        />
+      <div className={rowClasses}>
+        {field('firstName', 'First name', 'First Name')}
+        {field('lastName', 'Last name', 'Last Name')}
       </div>
 
-      {/* Row 2: Email and Company */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-8'>
-        <input
-          {...register('email', { required: true })}
-          type='email'
-          placeholder='Email Address'
-          className={inputClasses}
-        />
-        <input
-          {...register('company', { required: true })}
-          placeholder='Company'
-          className={inputClasses}
-        />
+      <div className={rowClasses}>
+        {field('email', 'Email address', 'Email Address', 'email')}
+        {field('company', 'Company', 'Company')}
       </div>
 
-      {/* Row 3: Job Title and Country */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-8'>
-        <input
-          {...register('jobTitle', { required: true })}
-          placeholder='Job Title'
-          className={inputClasses}
-        />
-        <input
-          {...register('country', { required: true })}
-          placeholder='Country'
-          className={inputClasses}
-        />
+      <div className={rowClasses}>
+        {field('jobTitle', 'Job title', 'Job Title')}
+        {field('country', 'Country', 'Country')}
       </div>
 
       {hasErrors && (
         <div
-          className={
-            isDark
-              ? 'text-red-400 text-sm pt-1'
-              : 'bg-red-50 text-red-700 text-sm px-3 py-2'
-          }
+          className={isDark ? 'text-red-400 text-sm pt-1' : formErrorClasses}
         >
           All fields are required
         </div>
@@ -247,7 +244,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
           className={
             isDark
               ? 'w-full bg-accent px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
-              : `${buttonClasses()} self-end`
+              : `${buttonClasses('primary', { size: 'large' })} self-end`
           }
           style={submitLabelColor ? { color: submitLabelColor } : undefined}
         >

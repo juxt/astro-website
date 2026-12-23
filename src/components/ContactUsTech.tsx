@@ -4,12 +4,8 @@ import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { sectionHeadingClasses } from './brand/section-heading-classes'
-import { inputClasses } from './field-classes'
-
-const inputProps = {
-  type: 'text',
-  className: inputClasses
-}
+import { Field } from './brand/Field'
+import { fieldRowClasses, formErrorClasses } from './brand/field-classes'
 
 function TickBox({ text }: { text: string }) {
   return (
@@ -103,46 +99,52 @@ function Form() {
           {...register('access_key')}
           value='c2bf653a-2baa-466d-bbcc-390272663918'
         />
-        <div className='flex flex-col md:flex-row gap-4'>
-          <input
-            {...inputProps}
+        <div className={fieldRowClasses}>
+          <Field
+            label='First name'
             {...register('firstName', { required: true })}
-            placeholder='First Name'
+            invalid={!!errors.firstName}
+            required
           />
-          <input
-            {...inputProps}
+          <Field
+            label='Last name'
             {...register('lastName', { required: true })}
-            placeholder='Last Name'
+            invalid={!!errors.lastName}
+            required
           />
         </div>
-        <input
-          {...inputProps}
+        <Field
+          label='Work email'
           {...register('email', { required: true })}
-          placeholder='Work Email'
+          invalid={!!errors.email}
+          required
           type='email'
         />
-        <div className='flex flex-col md:flex-row gap-4'>
-          <input
-            {...inputProps}
+        <div className={fieldRowClasses}>
+          <Field
+            label='Job title'
             {...register('jobTitle', { required: true })}
-            placeholder='Job Title'
+            invalid={!!errors.jobTitle}
+            required
           />
-          <input
-            {...inputProps}
+          <Field
+            label='Company name'
             {...register('companyName', { required: true })}
-            placeholder='Company Name'
+            invalid={!!errors.companyName}
+            required
           />
         </div>
-        <div className='flex flex-col md:flex-row gap-4'>
-          <input
-            {...inputProps}
+        <div className={fieldRowClasses}>
+          <Field
+            label='Phone'
             {...register('phone')}
-            placeholder='Phone (Optional)'
+            invalid={!!errors.phone}
           />
-          <input
-            {...inputProps}
+          <Field
+            label='Country'
             {...register('country', { required: true })}
-            placeholder='Country'
+            invalid={!!errors.country}
+            required
           />
         </div>
         <div className='text-xs'>
@@ -153,12 +155,15 @@ function Form() {
         </div>
 
         {hasErrors && (
-          <div className='text-red-700'>
+          <div className={formErrorClasses}>
             All fields but 'Phone' are required
           </div>
         )}
 
-        <button type='submit' className={`${buttonClasses()} self-end`}>
+        <button
+          type='submit'
+          className={`${buttonClasses('primary', { size: 'large' })} self-end`}
+        >
           Submit
         </button>
         <div className='flex flex-row gap-6 text-xs items-center max-w-[350px]'>
