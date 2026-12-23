@@ -86,7 +86,7 @@ Hover fills either variant with `accent-dark` and turns the text white (about 4.
 
 `<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
 
-A link goes somewhere; a button does something or is the main action of a section. Existing pages still use orange links.
+A link goes somewhere; a button does something or is the main action of a section. Links inside blog posts are blue too (`blogProseClasses`). Other existing pages still use orange links.
 
 ## Logo lockup
 
