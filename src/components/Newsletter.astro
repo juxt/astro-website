@@ -1,5 +1,6 @@
 ---
 import Section from './Section.astro'
+import Button from './brand/Button.astro'
 ---
 
 <Section className='py-20 text-white bg-black'>
@@ -19,7 +20,7 @@ import Section from './Section.astro'
           method='post'
           class='flex gap-2 flex-wrap -mx-2'
         >
-          <div class='grow-[9999] basis-64 mt-3'>
+          <div class='grow-[9999] basis-52 mt-3'>
             <div class='group relative'>
               <svg
                 viewBox='0 0 24 24'
@@ -46,11 +47,9 @@ import Section from './Section.astro'
               />
             </div>
           </div>
-          <div
-            class='grow flex mt-3 border ring-1 ring-accent border-accent px-4 py-1.5 w-fit hover:bg-accent transition-colors cursor-pointer hover:text-white visited:text-white active:text-white font-normal text-sm'
-          >
-            <button type='submit'>Subscribe</button>
-          </div>
+          <Button type='submit' size='small' class='grow mt-3'>
+            Subscribe
+          </Button>
         </form>
       </section>
     </header>

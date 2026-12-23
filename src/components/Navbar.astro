@@ -1,6 +1,7 @@
 ---
 import NavbarElement from './Navbar'
 import AlertBanner from '@components/AlertBanner.astro'
+import type { ButtonVariant } from './brand/button-classes'
 
 export interface Props {
   navbarNoBg: boolean
@@ -10,7 +11,7 @@ type Navigation = {
   label: string
   href: string
   target?: string
-  style?: { active: string; normal: string }
+  buttonVariant?: ButtonVariant
 }
 
 const navigation = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]
@@ -26,7 +27,7 @@ const pagesInNavbar = navbar.map((page) => ({
   label: page.label,
   href: page.href,
   target: page.target,
-  style: page.style,
+  buttonVariant: page.buttonVariant,
   active: page.href === currentPage
 }))
 ---
