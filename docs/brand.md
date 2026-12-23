@@ -17,8 +17,6 @@ Build from the brand components and tokens, never from copies or raw values:
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 - `Section` and `Banner` take a `brand` prop for this width and the main headline size. Pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
 
-Legacy name still used by unmigrated pages: `Clickable` (replaced by `Button variant='outline'`). New code uses the brand names.
-
 ## Colour roles
 
 | Token | Use for |
