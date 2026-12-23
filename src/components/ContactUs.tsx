@@ -3,11 +3,13 @@ import morganRoss from '@assets/site/morgan-ross-onthemarket.jpeg'
 import { TickIcon } from '@components/Icons'
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
+import { buttonClasses } from './brand/button-classes'
+import { sectionHeadingClasses } from './brand/section-heading-classes'
+import { fieldClasses } from './field-classes'
 
 const inputProps = {
   type: 'text',
-  className:
-    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+  className: `${fieldClasses} flex-grow-1 border-accent rounded-sm block py-2.5 px-2.5`
 }
 
 function TickBox({ text }: { text: string }) {
@@ -16,7 +18,7 @@ function TickBox({ text }: { text: string }) {
       <div className='bg-accent w-8 h-8 shrink-0 border border-white hover:shadow-lg'>
         <TickIcon className={'fill-white'} />
       </div>
-      <p className='text-lg'>{text}</p>
+      <p className='text-body brand:text-body-lg'>{text}</p>
     </div>
   )
 }
@@ -58,19 +60,19 @@ function Form() {
   const hasErrors = Object.keys(errors).length > 0
 
   const isSubmittingComponent = (
-    <div className='md:px-8 text-black text-xl md:text-2xl'>
+    <div className='md:px-8 text-black text-lead brand:text-lead-lg'>
       Submitting your form...
     </div>
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-accent'>
+    <div className='md:px-8 text-center text-lead brand:text-lead-lg'>
       Thanks for your submission! We'll be in touch shortly.
     </div>
   )
 
   const isSubmitErrorComponent = (
-    <div className='md:px-8 text-xl md:text-2xl text-red-600'>
+    <div className='md:px-8 text-lead brand:text-lead-lg text-red-700'>
       Hmm.. It seems there's a problem.. Anyways, you can directly reach out to
       Joe at <strong>joe@juxt.pro </strong>
     </div>
@@ -145,15 +147,12 @@ function Form() {
         </div>
 
         {hasErrors && (
-          <div className='text-red-500'>
+          <div className='text-red-700'>
             All fields but 'Phone' are required
           </div>
         )}
 
-        <button
-          type='submit'
-          className='bg-accent px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
-        >
+        <button type='submit' className={`${buttonClasses()} self-end`}>
           Submit
         </button>
         <div className='flex flex-row gap-6 text-xs items-center max-w-[350px]'>
@@ -172,86 +171,80 @@ function Form() {
 
 export default function ContactUs() {
   return (
-    <div className='min-h-screen flex justify-center bg-zinc-800'>
-      <div className='p-8 py-8 px-8 lg:py-14 lg:px-16 max-w-7xl'>
-        <a href='/' className='block pb-8'>
-          <img width={300} src='/images/logo.svg' alt='Juxt Logo' />
-        </a>
-        <div className='flex flex-col lg:justify-between lg:flex-row gap-8 pb-14'>
-          <div className='flex flex-col lg:justify-between lg:gap-0 lg:w-2/3 gap-8'>
-            <div className='text-3xl md:text-4xl font-bold leading-snug text-left text-white uppercase'>
-              Get started{' '}
-            </div>
-            <div className='text-medium md:text-2xl text-white leading-snug'>
-              Book a
-              <span className='text-accent'> 30-minute discovery call </span>
-              with our Chief Delivery Officer, and discover how JUXT can help
-              bring your vision to market, on time and on budget.
-            </div>
+    <>
+      <div className='flex flex-col lg:justify-between lg:flex-row gap-8 pb-14'>
+        <div className='flex flex-col lg:justify-between lg:gap-0 lg:w-2/3 gap-8'>
+          <div className='text-lead brand:text-lead-lg text-white'>
+            Book a
+            <span className='text-accent'> 30-minute discovery call </span>
+            with our Chief Delivery Officer, and discover how JUXT can help
+            bring your vision to market, on time and on budget.
           </div>
+        </div>
 
-          <div className='flex items-center lg:items-stretch flex-col gap-4'>
-            <img src={joe.src} alt='Joe' width='150' />
-            <div className='text-sm text-left font-light text-accent'>
-              Joe Littlejohn <br /> JUXT Chief Delivery Officer
-            </div>
-          </div>
-        </div>
-        <div className='flex flex-col-reverse lg:flex-row bg-zinc-800 gap-16'>
-          <div className='flex flex-col gap-10 text-left lg:w-1/2'>
-            <div className='text-lg text-white md-text-3xl font-light leading-snug'>
-              Our Chief Delivery Officer, Joe Littlejohn, has worked in software
-              development and technical advisory roles for two decades, shipping
-              systems at scale for companies ranging from global banks to
-              early-stage startups.
-            </div>
-            <div className='text-lg text-white md-text-3xl font-light leading-snug'>
-              A 30-minute conversation with Joe will allow you to benefit from
-              his experience:
-            </div>
-            <div className='flex flex-col gap-10 text-white'>
-              <TickBox text='Discuss challenges to your project, and learn about solutions that come from experience in the field' />
-              <TickBox text='Review your key milestones, and find opportunities to de-risk' />
-              <TickBox text='Learn about how JUXT uses technical and delivery expertise to ensure success' />
-            </div>
-          </div>
-          <div className='flex flex-col lg:w-1/2 bg-white py-6 px-2 md:px-0'>
-            <div className='flex flex-col items-center gap-8'>
-              <div className='text-black text-2xl md:text-3xl font-bold'>
-                Book time with Joe
-              </div>
-              <Form />
-            </div>
-          </div>
-        </div>
-        <div className='text-xl text-center text-white leading-snug py-16'>
-          For over a decade, JUXT has been a trusted partner of the world’s
-          biggest brands:
-        </div>
-        <div className='flex flex-col lg:flex-row py-6 gap-6'>
-          <div className='flex flex-wrap justify-center lg:w-1/2'>
-            {clientLogos.map((logo) => (
-              <img
-                src={`/images/client-logos/${logo}`}
-                alt={`Client logo for ${logo.split('.')[0]}`}
-                className='h-24 md:h-20'
-              />
-            ))}
-          </div>
-          <div className='flex flex-col md:flex-row gap-6 md:items-center p-6 bg-accent bg-opacity-90 shadow-xl lg:w-1/2'>
-            <img src={morganRoss.src} alt='testimonial' width='150' />
-            <div className='font-extralight text-sm'>
-              "The web applications exceeded our expectations on functionality
-              and time to market. JUXT led the development team through this
-              period of incredible achievements." <br />
-              <br />
-              Morgan Ross <br />
-              Product & Technology Director <br />
-              OnTheMarket
-            </div>
+        <div className='flex items-center lg:items-stretch flex-col gap-4'>
+          <img src={joe.src} alt='Joe' width='150' />
+          <div className='text-sm text-left text-accent'>
+            Joe Littlejohn <br /> JUXT Chief Delivery Officer
           </div>
         </div>
       </div>
-    </div>
+      <div className='flex flex-col-reverse lg:flex-row bg-zinc-800 gap-16'>
+        <div className='flex flex-col gap-10 text-left lg:w-1/2'>
+          <div className='text-body brand:text-body-lg text-white'>
+            Our Chief Delivery Officer, Joe Littlejohn, has worked in software
+            development and technical advisory roles for two decades, shipping
+            systems at scale for companies ranging from global banks to
+            early-stage startups.
+          </div>
+          <div className='text-body brand:text-body-lg text-white'>
+            A 30-minute conversation with Joe will allow you to benefit from his
+            experience:
+          </div>
+          <div className='flex flex-col gap-10 text-white'>
+            <TickBox text='Discuss challenges to your project, and learn about solutions that come from experience in the field' />
+            <TickBox text='Review your key milestones, and find opportunities to de-risk' />
+            <TickBox text='Learn about how JUXT uses technical and delivery expertise to ensure success' />
+          </div>
+        </div>
+        <div className='flex flex-col lg:w-1/2 bg-white py-6 px-2 md:px-0'>
+          <div className='flex flex-col items-center gap-8'>
+            <h2
+              className={`${sectionHeadingClasses} text-black text-center px-2`}
+            >
+              Book time with Joe
+            </h2>
+            <Form />
+          </div>
+        </div>
+      </div>
+      <div className='text-lead brand:text-lead-lg text-center text-white py-16'>
+        For over a decade, JUXT has been a trusted partner of the world’s
+        biggest brands:
+      </div>
+      <div className='flex flex-col lg:flex-row py-6 gap-6'>
+        <div className='flex flex-wrap justify-center lg:w-1/2'>
+          {clientLogos.map((logo) => (
+            <img
+              src={`/images/client-logos/${logo}`}
+              alt={`Client logo for ${logo.split('.')[0]}`}
+              className='h-24 md:h-20'
+            />
+          ))}
+        </div>
+        <div className='flex flex-col md:flex-row gap-6 md:items-center p-6 bg-accent bg-opacity-90 shadow-xl lg:w-1/2'>
+          <img src={morganRoss.src} alt='testimonial' width='150' />
+          <div className='text-body'>
+            "The web applications exceeded our expectations on functionality and
+            time to market. JUXT led the development team through this period of
+            incredible achievements." <br />
+            <br />
+            Morgan Ross <br />
+            Product & Technology Director <br />
+            OnTheMarket
+          </div>
+        </div>
+      </div>
+    </>
   )
 }

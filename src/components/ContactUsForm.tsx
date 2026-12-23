@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
+import { buttonClasses } from './brand/button-classes'
+import { fieldClasses } from './field-classes'
 
 type ContactUsFormProps = {
   id?: string
@@ -35,6 +37,8 @@ export function ContactUsForm(props: ContactUsFormProps) {
     successMessage = "We'll get back to you shortly."
   } = props
 
+  // Only the XT26 page passes `dark`, and it keeps the look it had. `light` also
+  // renders on the team page's dark background, so its text inherits its colour.
   const isDark = variant === 'dark'
 
   const {
@@ -80,26 +84,51 @@ export function ContactUsForm(props: ContactUsFormProps) {
 
   const hasErrors = Object.keys(errors).length > 0
 
-  const baseInputClasses = 'w-full px-4 py-3 text-sm border border-accent/40 focus:outline-none focus:border-accent transition-colors'
+  const baseInputClasses =
+    'w-full px-4 py-3 text-sm border border-accent/40 focus:outline-none focus:border-accent transition-colors'
 
-  const inputClasses = transparentInputs
-    ? `${baseInputClasses} bg-transparent ${isDark ? 'text-white placeholder:text-gray-400' : 'text-gray-900 placeholder:text-gray-400'}`
-    : isDark
-      ? `${baseInputClasses} bg-white text-gray-900 placeholder:text-gray-400`
-      : `${baseInputClasses} bg-gray-50 text-gray-900 placeholder:text-gray-400`
+  const inputClasses = !isDark
+    ? `${fieldClasses} px-4 py-3 border-accent/40 focus:border-accent transition-colors`
+    : transparentInputs
+      ? `${baseInputClasses} bg-transparent text-white placeholder:text-gray-400`
+      : `${baseInputClasses} bg-white text-gray-900 placeholder:text-gray-400`
+
+  const statusTitleClasses = isDark
+    ? 'text-2xl font-light mb-3'
+    : 'font-brand text-subheading brand:text-subheading-lg mb-3'
+
+  const statusTextClasses = isDark
+    ? 'font-light'
+    : 'text-body brand:text-body-lg'
 
   if (isSubmitSuccessful && !isSubmitError) {
     return (
       <div className='py-12 text-center'>
-        <div className={`w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full ${isDark ? 'bg-white/10' : 'bg-green-50'}`}>
-          <svg className={`w-8 h-8 ${isDark ? 'text-accent' : 'text-green-500'}`} fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 13l4 4L19 7' />
+        <div
+          className={`w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full ${isDark ? 'bg-white/10' : 'bg-green-50'}`}
+        >
+          <svg
+            className={`w-8 h-8 ${isDark ? 'text-accent' : 'text-green-500'}`}
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth={2}
+              d='M5 13l4 4L19 7'
+            />
           </svg>
         </div>
-        <h3 className={`text-2xl font-light mb-3 justify-center ${isDark ? 'text-white' : 'text-gray-900'}`}>
+        <h3
+          className={`${statusTitleClasses} ${isDark ? 'justify-center text-white' : ''}`}
+        >
           {successTitle}
         </h3>
-        <p className={`font-light mb-6 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+        <p
+          className={`${statusTextClasses} mb-6 ${isDark ? 'text-gray-400' : ''}`}
+        >
           {successMessage}
         </p>
       </div>
@@ -109,17 +138,32 @@ export function ContactUsForm(props: ContactUsFormProps) {
   if (isSubmitError) {
     return (
       <div className='py-12 text-center'>
-        <div className={`w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full ${isDark ? 'bg-white/10' : 'bg-red-50'}`}>
-          <svg className='w-8 h-8 text-red-500' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 18L18 6M6 6l12 12' />
+        <div
+          className={`w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full ${isDark ? 'bg-white/10' : 'bg-red-50'}`}
+        >
+          <svg
+            className='w-8 h-8 text-red-500'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth={2}
+              d='M6 18L18 6M6 6l12 12'
+            />
           </svg>
         </div>
-        <h3 className={`text-2xl font-light mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+        <h3 className={`${statusTitleClasses} ${isDark ? 'text-white' : ''}`}>
           Something went wrong
         </h3>
-        <p className={`font-light ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+        <p className={`${statusTextClasses} ${isDark ? 'text-gray-400' : ''}`}>
           Please reach us directly at{' '}
-          <a href='mailto:info@juxt.pro' className='text-accent hover:underline'>
+          <a
+            href='mailto:info@juxt.pro'
+            className={isDark ? 'text-accent hover:underline' : 'underline'}
+          >
             info@juxt.pro
           </a>
         </p>
@@ -184,7 +228,15 @@ export function ContactUsForm(props: ContactUsFormProps) {
       </div>
 
       {hasErrors && (
-        <div className='text-red-400 text-sm pt-1'>All fields are required</div>
+        <div
+          className={
+            isDark
+              ? 'text-red-400 text-sm pt-1'
+              : 'bg-red-50 text-red-700 text-sm px-3 py-2'
+          }
+        >
+          All fields are required
+        </div>
       )}
 
       {/* Footer: Submit + Privacy */}
@@ -192,17 +244,27 @@ export function ContactUsForm(props: ContactUsFormProps) {
         <button
           type='submit'
           disabled={isSubmitting}
-          className='w-full bg-accent px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+          className={
+            isDark
+              ? 'w-full bg-accent px-10 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+              : `${buttonClasses()} self-end`
+          }
           style={submitLabelColor ? { color: submitLabelColor } : undefined}
         >
           {isSubmitting ? 'Submitting...' : submitLabel}
         </button>
-        <p className={`text-xs font-light text-center ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+        <p
+          className={
+            isDark
+              ? 'text-xs font-light text-center text-gray-500'
+              : 'text-xs self-end text-right'
+          }
+        >
           By submitting you agree to our{' '}
           <a
             href='/privacy-policy'
             target='_blank'
-            className={`underline transition-colors ${isDark ? 'hover:text-gray-300' : 'hover:text-gray-600'}`}
+            className={`underline ${isDark ? 'transition-colors hover:text-gray-300' : ''}`}
           >
             Privacy Policy
           </a>

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets'
 import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 
@@ -16,15 +17,19 @@ const bannerPicture = await getImage({
 <Layout navbar title='Contact Us'>
   <main>
     <Banner
-      text='Contact Us'
+      brand
+      text='Contact us'
       style={{
         backgroundImage: `url(${bannerPicture})`
       }}
     />
-    <Section className='bg-gray-100 text-black py-12'>
-      <div class='grid grid-cols-5 gap-4'>
+    <Section
+      brand
+      className='bg-gray-100 text-black py-[88px] brand:py-[112px]'
+    >
+      <div class='grid grid-cols-5 gap-x-4 gap-y-12'>
         <div class='md:col-span-3 md:order-none order-last col-span-5'>
-          <div class='pb-4 text-3xl font-light'>Let's Talk</div>
+          <SectionHeading class='pb-4'>Let's talk</SectionHeading>
           <ContactUsForm
             client:only
             subject='New Submission from Contact Us page'
@@ -32,15 +37,19 @@ const bannerPicture = await getImage({
         </div>
         <div class='md:col-span-2 grid grid-cols-3 gap-12 col-span-5'>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <div class='text-3xl font-light'>Email</div>
-            <div class='font-light'>
+            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
+              Email
+            </h3>
+            <div class='text-body brand:text-body-lg'>
               For all general enquiries, please email
               <span class='font-medium'>info@juxt.pro</span>
             </div>
           </div>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <div class='text-3xl font-light'>Head Office</div>
-            <div class='flex flex-col gap-2 font-light leading-none'>
+            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
+              Head office
+            </h3>
+            <div class='flex flex-col text-body brand:text-body-lg'>
               <span>2 Pear Tree Court</span>
               <span>London</span>
               <span>EC1R 0DS</span>
@@ -48,8 +57,10 @@ const bannerPicture = await getImage({
             </div>
           </div>
           <div class='col-span-3 flex flex-col gap-3 text-center'>
-            <div class='text-3xl font-light'>Phone</div>
-            <div class='font-light'>
+            <h3 class='font-brand text-subheading brand:text-subheading-lg'>
+              Phone
+            </h3>
+            <div class='text-body brand:text-body-lg'>
               Call us at: <span class='whitespace-nowrap'>0333 939 8309</span>
             </div>
           </div>
