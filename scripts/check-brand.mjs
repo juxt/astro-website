@@ -2,9 +2,9 @@
 // The rules themselves are in docs/brand.md.
 import { readdirSync, readFileSync } from 'node:fs'
 
-// XT event pages keep their own design, as a record of each event.
+// Pages for past events stay as they were, apart from blog posts.
 const eventPage =
-  /^src\/(components\/XT2\d|pages\/xt2\d|components\/ContactUsFormXT2\d)/
+  /^src\/(components\/XT2\d|pages\/xt2\d|components\/ContactUsFormXT2\d|pages\/(clojure-conj|jdt-tech-roundtable)\.astro$)/
 
 const files = [
   ...readdirSync('src', { recursive: true })
@@ -31,13 +31,13 @@ const rules = [
   },
   {
     message: '`font-brand` is gone: Fira Sans is the default font',
-    pattern: /(?<![\w-])font-brand(?![\w-])/
+    pattern: /(?<![\w-])font-brand(?![\w-])/,
+    exceptEventPages: true
   },
   {
     message: 'old logo: use brand/LogoLockup',
     pattern: /images\/logo(-on-light)?\.svg/,
-    // These two form pages keep it, as the event pages do.
-    except: /^src\/pages\/(consultation|jdt-tech-roundtable)\.astro$/,
+    except: /^src\/pages\/consultation\.astro$/,
     exceptEventPages: true
   },
   {

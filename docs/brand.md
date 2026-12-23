@@ -16,7 +16,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
 - `Banner` already uses this width and the main headline size. `Section` takes a `brand` prop for this width: pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
-- `pnpm check-brand` (run in CI) rejects old brand names, raw accent hex, the old logo and uppercase headings. XT event pages may keep their own capitals, colours and logo, and the consultation and technology roundtable pages the old logo.
+- `pnpm check-brand` (run in CI) rejects old brand names, raw accent hex, the old logo and uppercase headings. Pages for past events (XT, Clojure/Conj, the technology roundtable) are left as they were, and the consultation page may keep the old logo.
 
 ## Colour roles
 
