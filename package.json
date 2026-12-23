@@ -7,7 +7,6 @@
     "tailwind": "tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./public/styles/global.css --watch",
     "build:css": "NODE_ENV=production tailwindcss --config tailwind.config.cjs -i ./public/styles/tailwind.css -o ./dist/styles/global.css -m",
     "check-blog-filenames": "node scripts/check-blog-filenames.mjs",
-    "check-brand": "node scripts/check-brand.mjs",
     "code-quality": "fallow --skip health",
     "typecheck": "astro check --minimumSeverity error",
     "lint": "eslint . --max-warnings 0",
