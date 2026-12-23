@@ -20,7 +20,7 @@ const otherExecs = allExecs.filter(c => c !== code);
 ---
 <Section className="py-[88px] brand:py-[112px] flex flex-col items-center gap-10">
   <SmallTitle className='text-center'>Meet the other leaders</SmallTitle>
-  <div class='flex flex-col items-center md:flex-row md:flex-wrap md:items-start justify-center gap-5 sm:gap-10 brand:gap-20'>
+  <div class='flex flex-col items-center md:flex-row md:flex-wrap md:items-start justify-center gap-10 brand:gap-20 max-sm:gap-5'>
     {
       otherExecs.map((code, idx) => <FeaturedSupport idx={idx} {...people[code]} />)
     }

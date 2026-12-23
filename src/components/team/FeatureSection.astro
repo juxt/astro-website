@@ -3,7 +3,7 @@ const { flip = false, shrinkMobile = true } = Astro.props
 let flipClass = flip ? "" : "md:order-first";
 let shrinkMobileClass = shrinkMobile ? "hidden md:block" : "";
 ---
-<div class="mx-auto md:max-w-page md:px-6 brand:px-12 grid grid-cols-1 md:grid-cols-2"
+<div class="mx-auto max-w-page px-6 brand:px-12 max-md:px-0 grid grid-cols-1 md:grid-cols-2"
      {...Astro.props}>
     <div class={ "md:min-h-[24rem] " + shrinkMobileClass }>
         <slot/>
