@@ -6,10 +6,10 @@ import SmallTitle from '@components/team/SmallTitle.astro'
 const {title, subtitle } = Astro.props;
 
 ---
-<Section bgColor="yellow" className="py-12" {...Astro.props}>
+<Section bgColor="yellow" className="py-[88px] brand:py-[112px]" {...Astro.props}>
   <div class="flex flex-col">
     <SmallTitle>{title}</SmallTitle>
-    {subtitle && <p class="pb-10">{subtitle}</p>}
+    {subtitle && <p class="pb-10 text-body brand:text-body-lg">{subtitle}</p>}
   </div>
   <slot/>
 </Section>

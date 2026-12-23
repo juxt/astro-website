@@ -24,6 +24,7 @@ import FeatureText from '@components/team/FeatureText.astro'
 import FeatureYouTube from '@components/team/FeatureYouTube.astro'
 import AssetImage from '@components/team/AssetImage.astro'
 import MeetOtherExecs from '@components/team/MeetOtherExecs.astro'
+import Button from '@components/brand/Button.astro'
 
 description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on open source tools and software trends. Learn about his expertise in data-intensive applications, information architecture, and database technologies."
 ---
@@ -106,12 +107,7 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
           recent advances in data and cloud infrastructure.
         </p>
         <div class='pt-10 flex flex-col items-center'>
-          <a
-            class='bg-zinc-800 hover:bg-zinc-600 px-4 py-3 text-white rounded-sm'
-            href='/jdt-tech-roundtable'
-          >
-            More Info
-          </a>
+          <Button href='/jdt-tech-roundtable'>More info</Button>
         </div>
       </SimpleColumn>
     </FeatureText>

@@ -5,6 +5,8 @@ import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
 import { Person } from '@utils/types'
 import Layout from '@layouts/Layout.astro'
+import { sectionHeadingClasses } from '@components/brand/section-heading-classes'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 import ValueItem from '@components/team/ValueItem.astro'
 import FeaturedEngineer from '@components/team/FeaturedEngineer.astro'
@@ -43,26 +45,27 @@ var people = (
 >
   <main class='bg-zinc-900'>
     <Banner
+      brand
       text='100x engineering power'
       style={{
         backgroundImage: `url(${bannerPicture})`
       }}
     />
 
-    <Section className='bg-black text-white py-16'>
-      <p class='text-xl md:text-2xl text-justify font-extralight'>
+    <Section brand className='bg-black text-white py-[88px] brand:py-[112px]'>
+      <p class='text-lead brand:text-lead-lg text-justify'>
         With 593 years of combined software engineering experience, you know
         you're getting the best team to get your project off the ground
       </p>
     </Section>
 
-    <Section className='text-white py-20'>
-      <div class='px-10 xl:px-32 flex flex-col gap-12'>
+    <Section brand className='text-white py-[88px] brand:py-[112px]'>
+      <div class='flex flex-col gap-12'>
         <div class='flex justify-center'>
-          <h2 class='text-4xl font-bold'>Engine Room</h2>
+          <SectionHeading>Engine room</SectionHeading>
         </div>
 
-        <div class='lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16'>
+        <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-16'>
           <FeaturedEngineer
             {...people['jon']}
             square={false}
@@ -174,17 +177,17 @@ var people = (
         </div>
 
         <div>
-          <p class='text-2xl text-center pb-4'>...and many more.</p>
-          <p class='text-2xl text-center hover:text-accent transition-colors'>
+          <p class='text-lead brand:text-lead-lg text-center pb-4'>...and many more.</p>
+          <p class='text-lead brand:text-lead-lg text-center hover:text-accent transition-colors'>
             <a href='#contact'>Get in touch to build your dream team.</a>
           </p>
         </div>
 
         <div class='flex justify-center pt-8'>
-          <h2 class='text-4xl font-bold'>Control Tower</h2>
+          <SectionHeading>Control tower</SectionHeading>
         </div>
 
-        <div class='px-32 grid grid-cols-1 md:grid-cols-2 gap-24'>
+        <div class='grid grid-cols-1 md:grid-cols-2 gap-24'>
           {
             ['maw', 'aby', 'emt', 'sop'].map((code, idx) => (
               <FeaturedSupport idx={idx} {...people[code]} />
@@ -194,10 +197,10 @@ var people = (
       </div>
     </Section>
 
-    <Section className='bg-black py-20 text-white'>
+    <Section brand className='bg-black py-[88px] brand:py-[112px] text-white'>
       <div class='grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
-          <h2 class='text-3xl md:text-4xl'>Simplicity Delivers Results</h2>
+          <SectionHeading>Simplicity delivers results</SectionHeading>
         </div>
         <div class='flex flex-col gap-4'>
           <ValueItem number='V' title='Vision'>
@@ -267,8 +270,8 @@ var people = (
       />
     </GallerySection>
 
-    <Section className='py-10 md:py-20 text-white'>
-      <h2 id='contact' class='pb-4 text-3xl md:text-4xl'>Let's talk</h2>
+    <Section brand className='py-[88px] brand:py-[112px] text-white'>
+      <h2 id='contact' class:list={[sectionHeadingClasses, 'pb-4']}>Let's talk</h2>
       <div class='py-10 grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
           <ContactUsForm
@@ -280,19 +283,19 @@ var people = (
         <div class='flex flex-col gap-4 text-center md:text-right'>
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Head Office</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Head office</h3>
             </div>
-            <p class='font-light'>2 Pear Tree Court</p>
-            <p class='font-light'>London, EC1R 0DS</p>
-            <p class='font-light'>United Kingdom</p>
+            <p class='text-body brand:text-body-lg'>2 Pear Tree Court</p>
+            <p class='text-body brand:text-body-lg'>London, EC1R 0DS</p>
+            <p class='text-body brand:text-body-lg'>United Kingdom</p>
           </div>
 
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Email</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Email</h3>
             </div>
-            <p class='font-light'>For all general enquiries,</p>
-            <p class='font-light'>
+            <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
+            <p class='text-body brand:text-body-lg'>
               please email: <a href='mailto:info@juxt.pro' class='font-medium'
                 >info@juxt.pro</a
               >
@@ -301,9 +304,9 @@ var people = (
 
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Phone</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Phone</h3>
             </div>
-            <p class='font-light'>
+            <p class='text-body brand:text-body-lg'>
               Call us at: <span class='whitespace-nowrap'
                 >+44 (0) 333 93 98 309</span
               >

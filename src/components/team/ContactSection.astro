@@ -8,9 +8,9 @@ import { InvertedGithubIcon, LinkedInIcon, TwitterIcon, EmailIcon, HackernewsIco
 var { email, twitter, linkedin, github, hackernews, name, fullName } = Astro.props
 twitter = twitter?.replace(/^@/, '')
 ---
-<Section className="py-10 flex flex-col md:flex-row gap-10">
+<Section className="py-[88px] brand:py-[112px] flex flex-col md:flex-row gap-10">
     <div class="basis-1 grow">
-        <h3 class="text-xl font-medium">Get in Touch</h3>
+        <h2 class="text-subheading brand:text-subheading-lg">Get in touch</h2>
 
         <div class="pt-5 flex flex-col gap-4 content-center">
             { email &&
@@ -52,7 +52,7 @@ twitter = twitter?.replace(/^@/, '')
     { /* Mobile: Horizontal line, otherwise vertical */ }
     <div class="border-t md:border-r border-slate-600"></div>
     <div class="basis-1 grow">
-        <h3 class="text-xl font-medium">Contact {name}</h3>
+        <h2 class="text-subheading brand:text-subheading-lg">Contact {name}</h2>
         <div class="pt-5">
             <ContactUsProfile
                 subject={"New contact submission from " + fullName + "'s profile page"}

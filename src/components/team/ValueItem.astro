@@ -4,11 +4,11 @@ const { number, title } = Astro.props;
 <div class="flex flex-col">
   <div class="flex">
     <div class="pr-20 w-0">
-      <h2 class='text-7xl leading-[0.95]'>{number}</h2>
+      <p class='text-headline brand:text-headline-lg'>{number}</p>
     </div>
     <div class="flex flex-col">
-      <h2 class='text-3xl uppercase'>{title}</h2>
-      <p class="text-justify font-extralight">
+      <h3 class='text-subheading brand:text-subheading-lg'>{title}</h3>
+      <p class="text-justify text-body brand:text-body-lg">
         <slot/>
       </p>
     </div>
