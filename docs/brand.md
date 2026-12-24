@@ -135,15 +135,16 @@ Markdown pages get `target='_blank'` added to web links that leave juxt.pro (`as
 
 ## Logo lockup
 
-"JUXT | [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its sizes and links. The navbar and footer use it.
+"JUXT | [Grid Dynamics logo]", replacing the old logo with "A Grid Dynamics company" drawn in (`public/images/logo.svg`). Use `LogoLockup` (`src/components/brand/`), which holds its link and tap area. The navbar and footer use it.
 
-- Full size: JUXT logo 16px high, a 1px divider as tall as it, Grid Dynamics logo 18px high; about 175px wide. In a narrower space everything shrinks in proportion.
-- Two links: the JUXT logo goes to the home page, the Grid Dynamics logo to griddynamics.com in a new tab. The divider is decoration; screen readers hear "part of" in its place.
-- On black or `surface-darker` only. The Grid Dynamics logo is a little taller so its lettering stays readable, and neither is recoloured.
+- One image, `public/images/juxt-grid-dynamics-lockup.svg`, holding both logos and the divider. Full size: JUXT logo 16px high, Grid Dynamics logo 32px high (so both sets of capitals are 16px and share a baseline), a 1px divider as tall as the JUXT letters with 12px on each side; about 262px wide. In a narrower space it shrinks in proportion.
+- The lettering, not the Grid Dynamics symbol, is what's centred: the image has padding underneath for this.
+- One link to the home page, named "JUXT, part of Grid Dynamics: home". Nothing in the lockup leaves the site.
+- On black or `surface-darker` only, and neither logo is redrawn or recoloured.
 - Keep its proportions; give it clear space of at least half the height of the JUXT logo.
 - Google job listings keep the existing square logo with "A Grid Dynamics company" (`public/images/logo-square.svg`).
 - The XT24 event pages keep the old logo in their own content, as a record of a past event; their shared footer shows the lockup. The consultation and technology roundtable pages also keep it for now.
-- The Grid Dynamics artwork is its own file, `public/images/grid-dynamics/logo-on-dark.svg`. Crop any empty margin from a replacement, or it renders smaller.
+- A new Grid Dynamics logo means rebuilding the image. Crop any empty margin from the artwork, or it renders smaller.
 
 ## Footer headings
 

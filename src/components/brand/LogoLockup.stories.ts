@@ -5,19 +5,19 @@ export default {
   component: LogoLockupStory
 }
 
-/** Full size, as wide as it gets. */
+/** Full size, about 262px wide. */
 export const FullSize = {
   args: { width: 400 },
   decorators: canvas
 }
 
-/** Narrower than full size: everything shrinks together. */
+/** As on a 320px phone: the image shrinks in proportion. */
 export const Narrow = {
-  args: { width: 150 },
+  args: { width: 236 },
   decorators: canvas
 }
 
 export const Narrowest = {
-  args: { width: 130 },
+  args: { width: 150 },
   decorators: canvas
 }

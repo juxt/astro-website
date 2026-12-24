@@ -14,7 +14,7 @@ _Avoid_: redesign, redo
 A possible future change in which JUXT takes on Grid Dynamics' brand more completely. Not in scope now. **Alignment step** choices should still hold up if it happens.
 
 **Logo lockup**:
-The JUXT logo and the Grid Dynamics logo shown together as one unit, in the form "JUXT | [Grid Dynamics logo]". The Grid Dynamics logo is secondary but should stay easy to read. It reads as one unit, but each logo links to its own company's site.
+The JUXT logo and the Grid Dynamics logo shown together as one unit, in the form "JUXT | [Grid Dynamics logo]". The lettering of both logos is the same size. It is one link, to the JUXT home page.
 _Avoid_: double logo, co-brand
 
 **Endorsement line**:
