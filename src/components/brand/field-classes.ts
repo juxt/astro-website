@@ -1,5 +1,4 @@
-// No `gap`: password managers insert elements beside an input, and each one
-// would add a gap, so fields would move as the extension's icon does.
+// No `gap`: password manager extensions insert elements that would each add one.
 export const fieldLabelClasses = 'flex flex-col min-w-0 text-xs text-left'
 
 export const fieldStackClasses = 'grid gap-y-8'
