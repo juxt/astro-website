@@ -1,0 +1,322 @@
+path,wcag_rules_failed,best_practice_rules,dark_mode_contrast_elements,overflow_320px_px
+/ai-engineering/,,region,0,0
+/,,region,0,0
+/ai-radar/languages-frameworks/,color-contrast,region,1,0
+/ai-radar/platforms/,,region,0,0
+/ai-radar/techniques/,color-contrast,region,1,0
+/ai-radar/tools/,color-contrast,region,1,0
+/blog/4gldreams-by-jeremy-taylor/,color-contrast,region,0,32
+/blog/360-dashboards/,color-contrast,region,0,32
+/blog/15-years-of-jooq-with-lukas-eder/,color-contrast link-name,region,0,32
+/blog/2017-year-review/,color-contrast,region,0,32
+/blog/,,landmark-one-main region,0,32
+/blog/a-database-never-forgets/,color-contrast,region,0,32
+/blog/a-bug-on-the-dark-side-of-the-moon/,color-contrast link-name scrollable-region-focusable,region,4,32
+/blog/a-loop-needs-a-ground-truth/,color-contrast,region,0,32
+/blog/a-bitemporal-tale/,color-contrast link-name,region,69,32
+/blog/abstract-clojure/,color-contrast,region,7,32
+/blog/advanced-clerk-usage/,color-contrast,region,0,32
+/blog/advanced-martian/,color-contrast,region,0,32
+/blog/aero-with-kms/,color-contrast link-name,region,0,32
+/blog/aesthetics/,color-contrast,region,0,32
+/blog/aero/,color-contrast link-name,region,0,32
+/blog/ai-agents-in-banking-operations/,color-contrast link-name,region,2,32
+/blog/alan-kay/,color-contrast link-name,region,0,32
+/blog/angel-interceptor/,color-contrast,region,0,32
+/blog/artificial-intelligence/,color-contrast,region,0,32
+/blog/atomic-architecture-webinar/,color-contrast,region,0,256
+/blog/atomic-architecture/,color-contrast,region,0,32
+/blog/autonomy-mastery-purpose/,color-contrast link-name,region,0,32
+/blog/babashka/,color-contrast,region,0,163
+/blog/beanstalk/,color-contrast link-name,region,0,32
+/blog/bitemporal-christmas/,color-contrast,region,6,32
+/blog/bitemporal-view-event-stream/,color-contrast,empty-heading region,0,32
+/blog/bitemporal-traderx/,color-contrast,region,0,32
+/blog/bitemporal-traderx-part2/,color-contrast,region,0,32
+/blog/bitemporal-webinar-q-and-a/,color-contrast,region,0,32
+/blog/bitemporality-more-than-a-design-pattern/,color-contrast link-name,region,0,34
+/blog/bitemporality-and-the-art-of-maintaining-accurate-databases/,color-contrast link-name,region,0,32
+/blog/boot-parity/,color-contrast link-name,region,34,32
+/blog/building-meridian/,color-contrast link-name,region,0,32
+/blog/capability-hyperinflation/,color-contrast link-name,region,0,32
+/blog/bridging-the-blockchain/,color-contrast,region,3,32
+/blog/carve/,color-contrast link-name,region,2,32
+/blog/chasing-races-by-james-henderson/,color-contrast,region,0,32
+/blog/cljs-apps/,color-contrast,region,4,32
+/blog/clojure-curve/,color-contrast,region,0,32
+/blog/clojure-conj-10-years/,color-contrast,region,0,32
+/blog/cljs-for-js-devs/,color-contrast,region,0,32
+/blog/clojure-ds/,color-contrast,region,9,32
+/blog/clojure-in-akvo/,,region,0,24
+/blog/clojure-in-aviso/,,region,0,24
+/blog/clojure-in-bandsquare/,,region,0,24
+/blog/clojure-in-baresquare/,,region,0,24
+/blog/clojure-in-appsflyer/,,region,0,24
+/blog/clojure-in-crossref/,,region,0,24
+/blog/clojure-in-docker/,,region,0,24
+/blog/clojure-in-entrepreneur-first/,,region,0,24
+/blog/clojure-in-fundingcircle/,,region,0,24
+/blog/clojure-in-exoscale/,,region,0,24
+/blog/clojure-in-george-town/,,region,0,24
+/blog/clojure-in-gower-street/,,region,0,24
+/blog/clojure-in-griffin/,,region,0,24
+/blog/clojure-in-gresham/,,region,0,24
+/blog/clojure-in-health-unlocked/,,region,0,24
+/blog/clojure-in-kpow/,,region,0,24
+/blog/clojure-in-metail/,,region,0,24
+/blog/clojure-in-motiva-ai/,,region,0,24
+/blog/clojure-in-puppet/,,region,0,24
+/blog/clojure-in-revisited-signal/,,region,0,24
+/blog/clojure-in-red-pineapple-media/,,region,0,24
+/blog/clojure-in-seattle-world-singles-networks/,,region,0,24
+/blog/clojure-in-signal/,,region,0,24
+/blog/clojure-in-skroutz/,,region,0,24
+/blog/clojure-in-social-superstore/,,region,0,24
+/blog/clojure-in-swirrl/,,region,0,24
+/blog/clojure-in-telenor/,,region,0,24
+/blog/clojure-in-sky-bet/,,region,0,24
+/blog/clojure-in-university-health-network/,,region,0,24
+/blog/clojure-in-treasury-prime/,link-name,region,0,24
+/blog/clojure-in-uswitch/,,region,0,24
+/blog/clojure-in-yapster/,,region,0,24
+/blog/clojure-in-vouch/,,region,0,24
+/blog/clojure-in-whimsical/,,region,0,24
+/blog/clojure-in/,,region,0,24
+/blog/clojure-in-zalando/,,region,0,24
+/blog/clojure-job-market/,color-contrast link-name,region,0,32
+/blog/clojutre-2016/,color-contrast,region,0,32
+/blog/clojurescript-form-library/,color-contrast image-alt label link-name select-name,region,9,32
+/blog/clojutre-2019/,color-contrast,region,0,32
+/blog/clojurescript-app-performance/,color-contrast,region,9,32
+/blog/clojurescript-native-apps-2021/,color-contrast link-name,region,3,32
+/blog/clojutre/,color-contrast,region,0,32
+/blog/coercing/,color-contrast link-name,region,0,32
+/blog/columnar-webinar/,color-contrast,region,0,32
+/blog/common-lisp-in-modern-world/,color-contrast,region,0,32
+/blog/component-meet-schema/,color-contrast link-name,region,0,32
+/blog/communicating-software/,color-contrast,region,0,32
+/blog/composition-at-a-distance/,color-contrast link-name,region,0,32
+/blog/condas/,color-contrast link-name,region,0,32
+/blog/conductors-baton/,color-contrast link-name,region,0,32
+/blog/course-notes-lisbon/,color-contrast,region,0,32
+/blog/course-notes/,color-contrast,region,2,32
+/blog/course-notes-2/,color-contrast,region,0,32
+/blog/data-macros/,color-contrast,region,0,32
+/blog/crux-kotlin/,color-contrast,region,24,32
+/blog/datomic-packer-terraform/,color-contrast link-name,region,0,32
+/blog/datascript-dom/,color-contrast link-name,region,12,32
+/blog/deep-learning/,color-contrast,region,0,32
+/blog/dev-not-just-a-dev/,color-contrast,region,0,32
+/blog/designing-3d-printable-objects-with-clojure/,color-contrast,region,0,32
+/blog/distributed-consistency-podcast/,color-contrast link-name,region,0,32
+/blog/dl-conf/,color-contrast,region,0,32
+/blog/dora-the-exploder/,color-contrast,region,0,32
+/blog/dynamic-vs-static-with-jake-howard/,color-contrast link-name,region,0,32
+/blog/edge/,color-contrast,region,0,32
+/blog/embracing-imperfection/,color-contrast link-name,region,0,32
+/blog/edging-forward/,color-contrast link-name,region,0,32
+/blog/evals-are-not-tests/,color-contrast link-name,region,1,32
+/blog/eventing/,color-contrast,region,0,32
+/blog/event-driven-architecture/,color-contrast,region,0,32
+/blog/from-mac-to-arch/,color-contrast,region,0,32
+/blog/flattening-cpp-api-rust-integration/,color-contrast,region,25,32
+/blog/funcmk-report/,color-contrast,empty-heading region,0,32
+/blog/from-specification-to-stress-test/,color-contrast link-name scrollable-region-focusable,region,22,32
+/blog/gene-kim-podcast/,color-contrast link-name,region,0,32
+/blog/generative-ui-clojure-spec/,color-contrast,region,0,32
+/blog/gt18/,color-contrast,region,0,32
+/blog/git-plumbing/,color-contrast link-name,region,0,32
+/blog/hellops-by-ernesto-garcia-garcia/,color-contrast,region,0,32
+/blog/highly-effective-teams/,color-contrast link-name,region,0,32
+/blog/idiomatic-integration/,color-contrast,region,1,32
+/blog/http-and-lambda/,color-contrast,region,4,62
+/blog/intro-to-prompt-engineering-and-chatgpt/,color-contrast,region,0,32
+/blog/introducing-crux/,color-contrast,region,0,32
+/blog/introducing-the-juxt-cast/,color-contrast link-name,empty-heading region,0,32
+/blog/introducing-xt20/,color-contrast,empty-heading region,0,32
+/blog/iota/,color-contrast link-name,region,0,32
+/blog/javadoc/,color-contrast link-name,region,0,32
+/blog/journal-2019-05-3/,color-contrast link-name,empty-heading region,0,32
+/blog/journal-2019-06-14/,color-contrast,empty-heading region,0,32
+/blog/json-in-clojure/,color-contrast link-name,region,19,32
+/blog/juxt-moves-to-new-office/,color-contrast link-name,region,0,32
+/blog/juxtcast-ai-radar/,color-contrast,region,0,32
+/blog/juxt-10-year-party/,color-contrast,region,0,32
+/blog/juxtcast-bb-conf-2023/,color-contrast,region,0,32
+/blog/juxtcast-all-work-is-risk-management-with-rob-moffat/,color-contrast,region,0,32
+/blog/juxtcast-horizon/,color-contrast,region,0,32
+/blog/juxtcast-data-sovereignty/,color-contrast,region,0,32
+/blog/juxtcast-model-risk-and-trust-paradox-with-david-kelly/,color-contrast,region,0,32
+/blog/juxtcast-post-conj-roundup/,color-contrast,region,0,32
+/blog/juxtcast-rama-clojure-api/,color-contrast,region,0,32
+/blog/juxtcast-xt25/,color-contrast,region,0,32
+/blog/kent-beck-podcast/,color-contrast link-name,region,0,32
+/blog/live-programming-websites/,color-contrast,region,0,32
+/blog/load-testing-gatling-clojure/,color-contrast,region,0,32
+/blog/local-first-software-development/,color-contrast,region,0,32
+/blog/logic-primer/,color-contrast,region,0,32
+/blog/logging/,color-contrast,region,7,32
+/blog/mailonline/,color-contrast,region,0,32
+/blog/machine-learning-with-clojure/,color-contrast,region,0,32
+/blog/malcolm-is-going-to-clojured/,color-contrast,region,0,32
+/blog/martian/,color-contrast,region,8,32
+/blog/maven-central/,color-contrast link-name,region,2,32
+/blog/meet-up-sam-aaron/,color-contrast,region,0,32
+/blog/mk-hiring/,color-contrast,region,0,32
+/blog/missing-insights-and-the-sre-big-picture-with-niall-murphy/,color-contrast link-name,region,0,32
+/blog/modern-java-for-clojure-devs/,color-contrast,region,0,32
+/blog/multithreading-transducers/,color-contrast link-name,region,0,104
+/blog/mutable-deftypes/,color-contrast,region,16,127
+/blog/native/,color-contrast,region,0,32
+/blog/nbb-lambda/,color-contrast link-name,region,2,32
+/blog/neural-network/,color-contrast,region,0,32
+/blog/new-clojure-iteration/,color-contrast link-name,region,76,32
+/blog/new-medley-partition-fns/,color-contrast,region,17,32
+/blog/new-vocabulary-for-an-old-problem/,color-contrast link-name,region,0,32
+/blog/nrepl/,color-contrast,empty-heading region,12,32
+/blog/on-co-specs-and-tri-checks/,color-contrast link-name,region,0,32
+/blog/ontheflycollections-with-reducible/,color-contrast link-name,region,0,32
+/blog/opensensors/,color-contrast link-name,region,0,32
+/blog/pack-maven/,color-contrast link-name,empty-heading region,0,32
+/blog/otm/,color-contrast,region,0,32
+/blog/parallel-kaocha/,color-contrast,region,0,32
+/blog/parsing-routes-clojure-spec/,color-contrast link-name,region,7,32
+/blog/parsing-with-clojure-spec/,color-contrast link-name,region,1,32
+/blog/pedestal-api/,color-contrast,region,0,32
+/blog/plain-clojure-lambda/,color-contrast,region,0,32
+/blog/point-of-consultancies/,color-contrast link-name,region,0,32
+/blog/platform-engineering-internal-developer-platforms/,color-contrast,region,0,32
+/blog/prefer-mit/,color-contrast,region,0,32
+/blog/practical-ai-webinar/,color-contrast,region,0,32
+/blog/promise-theory-with-mark-burgess/,color-contrast link-name,region,0,32
+/blog/radar-2021/,color-contrast link-name,region,0,32
+/blog/radar/,color-contrast link-name,region,0,32
+/blog/re-learn/,color-contrast,region,0,32
+/blog/reasons-for-a-stack/,color-contrast,region,0,32
+/blog/react-hooks-raw/,color-contrast link-name,region,1,32
+/blog/reduce-your-risk-hold-more-capital/,color-contrast link-name,region,1,32
+/blog/reconciliation-risk-ml-and-use-cases-for-bitemporal-systems/,color-contrast,region,0,32
+/blog/regulatory-compliance-xtdb-webinar/,color-contrast,region,0,32
+/blog/repl-driven-minecraft/,color-contrast,region,0,32
+/blog/rideon/,color-contrast,region,0,32
+/blog/rust-for-clj-devs/,color-contrast,region,0,32
+/blog/ryan-robitaille-podcast/,color-contrast link-name,region,0,32
+/blog/safari-doom-emacs/,color-contrast,region,0,32
+/blog/safari-relic/,color-contrast,region,0,32
+/blog/securing-your-clojurescript-app/,color-contrast link-name,region,0,32
+/blog/sane-query-languages-podcast/,color-contrast link-name,region,0,32
+/blog/selling-clojure/,color-contrast link-name,region,0,32
+/blog/sequence-mapcat/,color-contrast,region,5,32
+/blog/simulant-01-why/,color-contrast link-name,region,0,32
+/blog/softwares-second-heroic-age/,color-contrast link-name,region,0,32
+/blog/site-safari/,color-contrast,region,0,32
+/blog/superlifter/,color-contrast,region,2,32
+/blog/technical-121s/,color-contrast link-name,region,0,32
+/blog/tech-adoption/,color-contrast,region,0,32
+/blog/tactical-ddd/,color-contrast,empty-table-header region,9,32
+/blog/the-big-acquisition/,color-contrast,region,0,32
+/blog/testingwithxtdb/,color-contrast link-name,region,3,32
+/blog/the-cost-of-being-helpful/,color-contrast link-name scrollable-region-focusable,region,5,32
+/blog/the-fun-factor/,color-contrast,region,0,32
+/blog/the-gradient-of-interesting-by-henry-garner/,color-contrast,region,0,32
+/blog/the-ground-truth-made-executable/,color-contrast link-name,region,3,32
+/blog/the-slow-cook/,color-contrast link-name,region,1,32
+/blog/the-jdk-contradicts-its-own-documentation/,color-contrast link-name,region,3,32
+/blog/the-softer-side-of-software-by-jason-field/,color-contrast,region,0,32
+/blog/three-paradoxes/,color-contrast link-name,region,0,32
+/blog/through-the-looking-graph/,color-contrast,region,0,32
+/blog/toronto-hiring/,color-contrast,empty-heading region,0,32
+/blog/training-launch/,color-contrast,region,0,32
+/blog/training/,color-contrast,region,0,32
+/blog/typed-clojure/,color-contrast link-name,region,0,32
+/blog/upcoming-skills-matter-talks/,color-contrast,region,0,32
+/blog/value-and-cost-of-a-test/,color-contrast,region,0,32
+/blog/uri-templates/,color-contrast,region,1,223
+/blog/using-clerk-for-aoc/,color-contrast,region,8,32
+/blog/value-of-bitemporality/,color-contrast,region,0,32
+/blog/vim-1/,color-contrast link-name,region,0,32
+/blog/visual-testing/,color-contrast,region,1,32
+/blog/welcome/,color-contrast,region,0,32
+/blog/waste/,color-contrast,region,0,32
+/blog/what-outlasts-the-code/,color-contrast link-name,region,0,32
+/blog/we-need-to-talk-about-json/,color-contrast,region,0,32
+/blog/what-we-learned-from-34-clojure-interviews/,color-contrast link-name,region,0,32
+/blog/why-clojurescript-matters/,color-contrast link-name,region,0,32
+/blog/working-at-juxt/,color-contrast,region,0,32
+/blog/xpath-in-transducers/,color-contrast link-name,region,0,32
+/blog/xt16-2-weeks/,color-contrast,region,0,32
+/blog/wisdom-of-the-crowd-by-oliver-marshall/,color-contrast,region,0,32
+/blog/xt16-after/,color-contrast,region,0,32
+/blog/xt16-frankie-sardo/,color-contrast,region,0,32
+/blog/xt16-hakan-raberg-the-search-for-simplicity/,color-contrast,region,0,32
+/blog/xt16-kris-jenkins-adventures-in-user-interfaces/,color-contrast,region,0,32
+/blog/xt16-karsten-schmidt/,color-contrast,region,0,32
+/blog/xt16-james-lewis-from-the-bazaar-to-the-bizarre/,color-contrast,region,0,32
+/blog/xt16-martin-trojer-looking-beyond-clojure/,color-contrast,region,0,32
+/blog/xt16-meetup-toxi/,color-contrast,region,0,32
+/blog/xt16-programme/,color-contrast,region,0,32
+/blog/xt16-portia-tung/,color-contrast,region,0,32
+/blog/xt16-sam-aaron-communicative-programming/,color-contrast,region,0,32
+/blog/xt16-tommy-hall/,color-contrast,region,0,32
+/blog/xt16-videos/,color-contrast,region,0,32
+/blog/xt16/,color-contrast,region,0,32
+/blog/xt24-allen-rohner/,color-contrast,region,0,32
+/blog/xt24-fintech-conf-review/,color-contrast,region,0,32
+/blog/xt24-fintech-conf/,color-contrast,region,0,32
+/blog/xt24-fran-bennett/,color-contrast,region,0,32
+/blog/xt24-oliver-hine/,color-contrast,region,0,32
+/blog/xt24/,color-contrast link-name,region,0,32
+/blog/xt25-fintech-ai-powered-regulatory-intelligence/,color-contrast,region,0,32
+/blog/xt25-fintech-becoming-a-digital-retail-bank/,color-contrast,region,0,32
+/blog/xt25-fintech-pragmatic-solutions-to-current-challenges/,color-contrast,region,0,32
+/blog/xt25-fintech-risk-factors-and-data-lineage-in-derivative-pricing/,color-contrast,region,0,32
+/blog/xt25-fintech-risk-first-software-development/,color-contrast,region,0,32
+/blog/xt25-fintech-taking-control-of-your-trading-system/,color-contrast,region,0,32
+/blog/xt25-fintech-taming-complexity-in-distributed-systems/,color-contrast,region,0,32
+/blog/xt26-abby-bangser-joel-king-platform-as-a-product/,color-contrast,region,0,32
+/blog/xt26-henry-garner-measuring-legacy-code-with-ai/,color-contrast,region,0,32
+/blog/xt26-martin-trojer-claudepocalypse/,color-contrast,region,0,32
+/blog/xt26-expert-panel-accelerate-with-ai/,color-contrast,region,0,32
+/blog/xt26-nik-tkachev-coding-agents-productivity/,color-contrast,region,0,32
+/blog/xt26-simone-steel-data-cartography/,color-contrast,region,0,32
+/careers/,color-contrast,landmark-one-main region,1,0
+/blog/xt26-tom-dellmann-low-latency-development/,color-contrast,region,0,32
+/blog/xt26-river-keefer-reliable-software-llm-code/,color-contrast,region,0,32
+/blog/xt26-sam-newman-architecting-for-ai/,color-contrast,region,0,32
+/careers/delivery-manager/,link-name,region,0,0
+/careers/full-stack/,link-name,region,0,0
+/careers/go-engineer/,link-name,region,0,0
+/careers/java-engineer-low-latency/,link-name,region,0,0
+/careers/java-engineer/,link-name,region,0,0
+/careers/kotlin-engineer/,link-name,region,0,0
+/careers/python-engineer/,link-name,region,0,0
+/careers/rust-engineer/,link-name,region,0,0
+/clojure-conj/,,region,0,0
+/case-studies/,,region,0,0
+/consultation/,,,0,0
+/contact/,,region,0,0
+/clojure-in/,,region,0,0
+/delivery/,,region,0,0
+/get-started/,,region,0,0
+/financial/,,region,0,0
+/jdt-tech-roundtable/,,,0,0
+/meridian/,,region,0,13
+/methodology/,,region,0,0
+/privacy-policy/,link-name,region,0,0
+/qr/,,region,0,0
+/radar/,,region,0,11
+/team/,,region,0,0
+/team/hga/,color-contrast,region,9,0
+/team/jdt/,color-contrast,region,8,0
+/team/jon/,color-contrast,landmark-one-main region,1,0
+/team/joe/,color-contrast,landmark-no-duplicate-contentinfo landmark-unique region,10,0
+/terms-of-use/,link-name,region,0,0
+/tnc2023/,link-name,region,0,0
+/xt24-agenda/,,landmark-one-main region,0,0
+/xt24-mk/,color-contrast,landmark-one-main region,1,0
+/xt24/,color-contrast,landmark-one-main region,1,0
+/xt24-guide/,color-contrast document-title html-has-lang link-name target-size,empty-heading landmark-one-main page-has-heading-one region,3,0
+/xt25-gs/,color-contrast,landmark-one-main region,1,0
+/xt25/,color-contrast,landmark-one-main region,1,0
+/xt26/,color-contrast,region,14,0
+/ai-radar/,link-name,region,0,0
