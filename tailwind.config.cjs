@@ -42,6 +42,7 @@ module.exports = {
         'surface-dark': '#000000',
         'surface-darker': '#111827',
         'surface-mid': '#4B5563',
+        'surface-light': '#e4e4e7',
         muted: '#A1A1AA'
       },
       borderRadius: {

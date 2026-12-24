@@ -28,10 +28,11 @@ Build from the brand components and tokens, never from copies or raw values:
 | `surface-dark` | Page background. |
 | `surface-darker` | Alternate sections and panels on black. |
 | `surface-mid` | Borders, dividers, secondary surfaces. |
-| `ink` | Raised panels and cards on black. |
+| `surface-light` | Light grey blocks on a dark page, such as those on the profile pages. |
+| `ink` | Raised panels and cards on black. Text on `surface-light`. |
 | `muted` | Secondary text: captions, labels. |
 
-Body text on dark surfaces is `text-white`.
+Body text on dark surfaces is `text-white`, and on `surface-light` `text-ink`. Links on `surface-light` are [light-surface links](#links).
 
 ## Light and dark
 
