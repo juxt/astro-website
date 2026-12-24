@@ -42,7 +42,6 @@ const bannerPicture = await getImage({
       }}
     />
     <Section
-      brand
       className='bg-gray-900 py-[88px] brand:py-[112px] text-white'
     >
       <p class='text-lead brand:text-lead-lg'>
@@ -75,7 +74,6 @@ const bannerPicture = await getImage({
 
           return (
             <Section
-              brand
               id={`${idx}`}
               className={`${isDark ? 'bg-black text-white' : ''} py-[88px] brand:py-[112px]`}
             >
@@ -98,7 +96,7 @@ const bannerPicture = await getImage({
         })
       }
     </div>
-    <Section brand className='py-[88px] brand:py-[112px]'>
+    <Section className='py-[88px] brand:py-[112px]'>
       <ContactUsMini />
     </Section>
   </main>

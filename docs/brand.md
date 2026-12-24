@@ -15,7 +15,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
-- `Banner` already uses this width and the main headline size. `Section` takes a `brand` prop for this width: pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
+- `Banner` already uses this width and the main headline size. So does `Section`: put the padding on it through `className`.
 
 ## Colour roles
 
@@ -120,9 +120,9 @@ The style guide's form demos are layouts only and send nothing.
 
 ## Links
 
-`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
+`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme. On a coloured background where neither blue can be read, such as the dark blue sections of `/radar`, use `inherit`: the link takes the text colour, stays underlined, and the underline thickens on hover.
 
-Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does. Blog posts follow this; some other pages still have orange or unstyled links.
+Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does.
 
 ### New tab or same tab
 
@@ -131,7 +131,7 @@ Links inside running text are blue on every page, including articles, job posts 
 - `mailto:` and `tel:`: same tab.
 - The privacy policy link inside a form: new tab, so that typed text isn't lost.
 
-Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.config.ts`); for now that also catches their `mailto:` and `tel:` links. In `.astro` and `.tsx` files, add it yourself.
+Markdown pages get `target='_blank'` added to web links that leave juxt.pro (`astro.config.ts`). In `.astro` and `.tsx` files, add it yourself.
 
 ## Logo lockup
 

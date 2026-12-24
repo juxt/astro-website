@@ -1,12 +1,14 @@
 ---
 import TextLink from './TextLink.astro'
+import type { LinkSurface } from './link-classes'
 
 type Props = {
   inline?: boolean
   arrow?: boolean
+  surface?: LinkSurface
 }
 
-const { inline = false, arrow = false } = Astro.props
+const { inline = false, arrow = false, surface = 'themed' } = Astro.props
 
 const states = [
   { name: 'Rest', props: {} },
@@ -22,13 +24,13 @@ const states = [
         {inline ? (
           <p class='text-body brand:text-body-lg'>
             Read about{' '}
-            <TextLink href='#' surface='themed' inline {...props}>
+            <TextLink href='#' surface={surface} inline {...props}>
               our work
             </TextLink>{' '}
             in finance.
           </p>
         ) : (
-          <TextLink href='#' surface='themed' arrow={arrow} {...props}>
+          <TextLink href='#' surface={surface} arrow={arrow} {...props}>
             Explore case studies
           </TextLink>
         )}

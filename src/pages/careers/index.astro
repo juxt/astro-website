@@ -8,6 +8,7 @@ import Paragraph from '@components/careers/Paragraph.astro'
 import Button from '@components/brand/Button.astro'
 import { buttonClasses } from '@components/brand/button-classes'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import OutlineItem from '@components/careers/OutlineItem.astro'
 import Section from '@components/Section.astro'
 import { CareerPostProps } from '@layouts/CareerPost.astro'
@@ -41,14 +42,14 @@ const workingAtJUXT = await getImage({
     text='Careers'
     style={{ backgroundImage: `url(${careersBannerPicture})` }}
   />
-  <Section brand className='bg-[#b76330] py-[88px] brand:py-[112px] text-white'>
+  <Section className='bg-[#b76330] py-[88px] brand:py-[112px] text-white'>
     {/* Large bold text: smaller fails contrast on this orange. */}
     <p class='text-body-lg brand:text-lead-lg font-bold brand:font-bold'>
       JUXT - a developer-first company, founded and run by developers!
     </p>
   </Section>
 
-  <Section brand className='py-[88px] brand:py-[112px] bg-zinc-800 text-white'>
+  <Section className='py-[88px] brand:py-[112px] bg-zinc-800 text-white'>
     <div class='flex flex-col gap-10'>
       {/* SectionHeading takes no id, so the wrapper holds the anchor. */}
       <div id='job-openings' class='flex justify-center text-center scroll-mt-20'>
@@ -141,7 +142,7 @@ const workingAtJUXT = await getImage({
     </div>
   </Section>
 
-  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+  <Section className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
     <div class='flex flex-col gap-4'>
       <SectionHeading>Why JUXT?</SectionHeading>
 
@@ -175,7 +176,6 @@ const workingAtJUXT = await getImage({
   </Section>
 
   <Section
-    brand
     className='py-[88px] brand:py-[112px] bg-cover bg-center text-white'
     style={{
       backgroundImage: `url(${workingAtJUXT})`
@@ -221,7 +221,7 @@ const workingAtJUXT = await getImage({
     </div>
   </Section>
 
-  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+  <Section className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
     <SectionHeading class='pb-10'>Our hiring process</SectionHeading>
 
     <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
@@ -336,7 +336,7 @@ const workingAtJUXT = await getImage({
     </div>
   </div>
 
-  <Section brand className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
+  <Section className='bg-zinc-800 text-white py-[88px] brand:py-[112px]'>
     <SectionHeading class='pb-10'>Benefits at JUXT</SectionHeading>
 
     <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
@@ -423,7 +423,7 @@ const workingAtJUXT = await getImage({
     </div>
   </Section>
 
-  <Section brand className='py-[88px] brand:py-[112px] bg-zinc-700 text-white'>
+  <Section className='py-[88px] brand:py-[112px] bg-zinc-700 text-white'>
     <div
       class='flex flex-col gap-8 lg:gap-20 md:flex-row justify-center text-center'
     >
@@ -442,8 +442,8 @@ const workingAtJUXT = await getImage({
         </div>
         <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
         <p class='text-body brand:text-body-lg'>
-          please email: <a href='mailto:info@juxt.pro' class='font-medium'
-            >info@juxt.pro</a
+          please email: <TextLink href='mailto:info@juxt.pro' class='font-medium' inline
+            >info@juxt.pro</TextLink
           >
         </p>
       </div>

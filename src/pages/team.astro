@@ -6,6 +6,7 @@ import Section from '@components/Section.astro'
 import { Person } from '@utils/types'
 import Layout from '@layouts/Layout.astro'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 import ValueItem from '@components/team/ValueItem.astro'
 import FeaturedEngineer from '@components/team/FeaturedEngineer.astro'
@@ -50,14 +51,14 @@ var people = (
       }}
     />
 
-    <Section brand className='bg-black text-white py-[88px] brand:py-[112px]'>
+    <Section className='bg-black text-white py-[88px] brand:py-[112px]'>
       <p class='text-lead brand:text-lead-lg text-justify'>
         With 593 years of combined software engineering experience, you know
         you're getting the best team to get your project off the ground
       </p>
     </Section>
 
-    <Section brand className='text-white py-[88px] brand:py-[112px]'>
+    <Section className='text-white py-[88px] brand:py-[112px]'>
       <div class='flex flex-col gap-12'>
         <div class='flex justify-center'>
           <SectionHeading>Engine room</SectionHeading>
@@ -176,8 +177,10 @@ var people = (
 
         <div>
           <p class='text-lead brand:text-lead-lg text-center pb-4'>...and many more.</p>
-          <p class='text-lead brand:text-lead-lg text-center hover:text-accent transition-colors'>
-            <a href='#contact'>Get in touch to build your dream team.</a>
+          <p class='text-lead brand:text-lead-lg text-center'>
+            <TextLink href='#contact' inline>
+              Get in touch to build your dream team.
+            </TextLink>
           </p>
         </div>
 
@@ -195,7 +198,7 @@ var people = (
       </div>
     </Section>
 
-    <Section brand className='bg-black py-[88px] brand:py-[112px] text-white'>
+    <Section className='bg-black py-[88px] brand:py-[112px] text-white'>
       <div class='grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
           <SectionHeading>Simplicity delivers results</SectionHeading>
@@ -268,7 +271,7 @@ var people = (
       />
     </GallerySection>
 
-    <Section brand className='py-[88px] brand:py-[112px] text-white'>
+    <Section className='py-[88px] brand:py-[112px] text-white'>
       <div id='contact'>
         <SectionHeading class='pb-4'>Let's talk</SectionHeading>
       </div>
@@ -277,6 +280,7 @@ var people = (
           <ContactUsForm
             client:only='preact'
             subject='New contact submission from about us page.'
+            linkSurface='dark'
           />
         </div>
 
@@ -296,9 +300,9 @@ var people = (
             </div>
             <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
             <p class='text-body brand:text-body-lg'>
-              please email: <a href='mailto:info@juxt.pro' class='font-medium'
-                >info@juxt.pro</a
-              >
+              please email: <TextLink href='mailto:info@juxt.pro' class='font-medium' inline
+              >info@juxt.pro</TextLink
+            >
             </p>
           </div>
 

@@ -4,6 +4,7 @@ import { MarkdownInstance } from 'astro'
 import '../blog.css'
 import { blogProseClasses } from '@components/blog-prose-classes'
 import Button from '@components/brand/Button.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import SectionHeading from '@components/brand/SectionHeading.astro'
 import DraftBanner from '@components/DraftBanner'
 import SocialShare from '../components/SocialShare.astro'
@@ -222,7 +223,7 @@ const clojureInPicture = await getImage({
     </div>
   </div>
   <div class='bg-gradient-to-b from-black to-blue-950 pb-2 flex justify-center'>
-    <div class='flex flex-col w-2/3 pt-8 gap-2 text-body brand:text-body-lg'>
+    <div class='flex flex-col w-2/3 pt-8 gap-2 text-body brand:text-body-lg text-white'>
       <div class='text-white text-lead brand:text-lead-lg'>
         {quote}
       </div>
@@ -232,9 +233,9 @@ const clojureInPicture = await getImage({
         shareIconStyle={shareIconStyle}
         containerClass='flex gap-2'
       />
-      <a href='mailto:info@juxt.pro' class='text-white underline'>
+      <TextLink href='mailto:info@juxt.pro' inline>
         Contact us to share your story
-      </a>
+      </TextLink>
     </div>
   </div>
 
@@ -264,7 +265,6 @@ const clojureInPicture = await getImage({
     </div>
 
     <Section
-      brand
       className='bg-gradient-to-b from-black to-slate-900 py-[88px] brand:py-[112px]'
     >
       <div>

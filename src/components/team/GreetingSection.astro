@@ -2,6 +2,7 @@
 import AssetImage from '@components/team/AssetImage.astro'
 import Section from '@components/team/Section.astro'
 import IconCircle from '@components/team/IconCircle.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import {
   InvertedGithubIcon,
   LinkedInIcon,
@@ -75,28 +76,43 @@ const {
       <div class='flex w-full gap-5'>
         {
           email && (
-            <IconCircle href={'mailto:' + email}>
+            <IconCircle
+              href={'mailto:' + email}
+              aria-label={`Email ${fullName}`}
+            >
               <EmailIcon className='w-6' />
             </IconCircle>
           )
         }
         {
           twitter && (
-            <IconCircle href={'https://twitter.com/' + twitter}>
+            <IconCircle
+              href={'https://twitter.com/' + twitter}
+              target='_blank'
+              aria-label={`${fullName} on X`}
+            >
               <TwitterIcon className='w-5' />
             </IconCircle>
           )
         }
         {
           linkedin && (
-            <IconCircle href={'https://linkedin.com/in/' + linkedin + '/'}>
+            <IconCircle
+              href={'https://linkedin.com/in/' + linkedin + '/'}
+              target='_blank'
+              aria-label={`${fullName} on LinkedIn`}
+            >
               <LinkedInIcon className='w-5' />
             </IconCircle>
           )
         }
         {
           github && (
-            <IconCircle href={'https://github.com/' + github}>
+            <IconCircle
+              href={'https://github.com/' + github}
+              target='_blank'
+              aria-label={`${fullName} on GitHub`}
+            >
               <InvertedGithubIcon className='w-8 absolute -bottom-0.5' />
             </IconCircle>
           )
@@ -105,6 +121,8 @@ const {
           hackernews && (
             <IconCircle
               href={'https://news.ycombinator.com/user?id=' + hackernews}
+              target='_blank'
+              aria-label={`${fullName} on Hacker News`}
             >
               <HackernewsIcon className='w-7' />
             </IconCircle>
@@ -115,9 +133,9 @@ const {
         calendarLink && (
           <p class='text-body brand:text-body-lg'>
             Want to talk?{' '}
-            <a class='underline hover:text-accent' href={calendarLink}>
+            <TextLink href={calendarLink} target='_blank' inline>
               Book time in my calendar
-            </a>
+            </TextLink>
           </p>
         )
       }

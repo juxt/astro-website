@@ -5,6 +5,7 @@ import '../blog.css'
 import { BlogCard } from '@components/BlogCard'
 import { blogProseClasses } from '@components/blog-prose-classes'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import DraftBanner from '@components/DraftBanner'
 import { TagIcon } from '@components/Icons'
 import { Blog, BlogSummary, Person } from '@utils/types'
@@ -203,17 +204,18 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
         <div
           class='flex text-center max-w-xl mx-auto lg:text-left lg:max-w-none lg:w-1/2 lg:mx-0 flex-col lg:justify-center items-center lg:items-start'
         >
-          <div class='w-full flex gap-1 pb-1 items-center'>
+          <div class='w-full flex gap-1 pb-1 items-center text-black dark:text-white'>
             <TagIcon className='w-4 h-4 stroke-accent dark:stroke-slate-300' />
-            <a
+            <TextLink
               href={categoryHref}
-              class='text-accent hover:underline text-body brand:text-body-lg font-medium brand:font-medium dark:text-zinc-300'
+              surface='themed'
+              class='brand:font-medium'
               data-category={category}
               data-pagefind-meta='category[data-category]'
               data-pagefind-filter='category[data-category]'
             >
               {categoryLabel(category)}
-            </a>
+            </TextLink>
             <div class='grow'></div>
             <div
               class='text-accent text-body brand:text-body-lg font-medium brand:font-medium dark:text-zinc-300'

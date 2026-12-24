@@ -4,6 +4,7 @@ import { Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
 import SectionHeading from '../components/brand/SectionHeading.astro'
 import Section from '../components/Section.astro'
+import TextLink from '../components/brand/TextLink.astro'
 import { Blog, Person } from '../components/utils/types'
 import Layout from '../layouts/Layout.astro'
 
@@ -115,23 +116,22 @@ const finalResources = await Promise.all(
     </div>
   </div>
 
-  <Section brand className='bg-white py-[88px] brand:py-[112px] text-gray-600'>
+  <Section className='bg-white py-[88px] brand:py-[112px] text-gray-600'>
     <SectionHeading class='pb-4'>Meet the JUXT team!</SectionHeading>
     <p class='text-lead brand:text-lead-lg'>
-      <a href='mailto:info@juxt.pro' class='text-accent underline'> Contact us</a>
+      <TextLink href='mailto:info@juxt.pro' surface='light' inline>Contact us</TextLink>
        if you would like to secure an onsite meeting with our co-founders. <br
       />
        Alternatively, stop by our sponsor table to get your limited-edition Conj
-      tee and say hello. Get your Conj ticket <a
+      tee and say hello. Get your Conj ticket <TextLink
         href='https://ti.to/cognitect/clojureconj-2023'
         target='_blank'
-        class='text-accent underline'
-        >here
-      </a>.
+        surface='light'
+        inline>here</TextLink
+      >.
     </p>
   </Section>
   <Section
-    brand
     className='sm:bg-fixed relative py-[88px] brand:py-[112px] bg-cover bg-top bg-no-repeat before:absolute before:w-full before:top-0 before:left-0 before:h-full before:bg-white/80'
     style={{
       backgroundImage: `url(${juxtPicture})`
@@ -172,7 +172,7 @@ const finalResources = await Promise.all(
     </div>
   </Section>
 
-  <Section brand className='bg-orange-100 text-black py-[88px] brand:py-[112px]'>
+  <Section className='bg-orange-100 text-black py-[88px] brand:py-[112px]'>
     <SectionHeading class='text-gray-600 pb-8'>
       Clojure blog posts by JUXT
     </SectionHeading>
@@ -184,7 +184,6 @@ const finalResources = await Promise.all(
           return (
             <a
               href={`/blog/${blog.href}`}
-              target='_blank'
               class='bg-white p-4 flex flex-col gap-2 justify-between text-gray-600'
             >
               <div class='text-lead brand:text-lead-lg'>{blog.title}</div>
@@ -210,25 +209,11 @@ const finalResources = await Promise.all(
         })
       }
     </div>
-    <a
-      href='/blog/?category=clojure'
-      class='text-gray-600 text-body brand:text-body-lg hover:underline flex justify-end items-center gap-2 pb-10'
-    >
-      To all Clojure blog posts
-      <svg
-        xmlns='http://www.w3.org/2000/svg'
-        fill='none'
-        viewBox='0 0 24 24'
-        stroke-width='1.5'
-        stroke='currentColor'
-        class='w-6 h-6'
-      >
-        <path
-          stroke-linecap='round'
-          stroke-linejoin='round'
-          d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-      </svg>
-    </a>
+    <div class='flex justify-end pb-10'>
+      <TextLink href='/blog/?category=clojure' surface='light' arrow>
+        To all Clojure blog posts
+      </TextLink>
+    </div>
   </Section>
   </main>
 </Layout>

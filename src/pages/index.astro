@@ -71,7 +71,7 @@ const phaseImages = [
         ))
       }
     </div>
-    <Section brand className='bg-gray-900 py-[88px] brand:py-[112px] text-white'>
+    <Section className='bg-gray-900 py-[88px] brand:py-[112px] text-white'>
       <SectionHeading class='pb-10'>
         <strong>AI-assisted engineering</strong> that unlocks your organization's
         potential
@@ -109,7 +109,6 @@ const phaseImages = [
 
           return (
             <Section
-              brand
               id={`phase-${idx}`}
               className={`${isDark ? 'bg-black text-white' : ''} py-[88px] brand:py-[112px]`}
             >
@@ -145,7 +144,6 @@ const phaseImages = [
     </div>
 
     <Section
-      brand
       className={'bg-gient-to-b from-black to bg-gray-600 bg-[length:0px_0px] md:bg-no-repeat md:bg-right md:bg-contain py-[88px] brand:py-[112px] text-white'}
     >
       <div class='flex justify-center pb-10'>
@@ -326,7 +324,7 @@ const phaseImages = [
       </div>
     </Section>
 
-    <Section brand className='text-black py-[88px] brand:py-[112px] bg-gray-100'>
+    <Section className='text-black py-[88px] brand:py-[112px] bg-gray-100'>
       <ContactUsMini client:only='preact' />
     </Section>
   </main>

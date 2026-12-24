@@ -1,5 +1,4 @@
 ---
-import Section from '@components/Section.astro'
 import { CloseIcon } from '@components/Icons'
 
 // Set to true to enable/false to disable the banner
@@ -15,11 +14,13 @@ const updateId = 'finos-jeremy-webinar'
       class='hidden fixed w-full top-0 left-0'
       data-update-id={updateId}
     >
-      <Section
-        className='w-full z-[60] text-black p-5'
-        style={`background-color: #F27918;`}
+      <div
+        class='w-full z-[60] text-black p-5'
+        style='background-color: #F27918;'
       >
-        <div class='flex flex-row justify-between items-center'>
+        <div
+          class='mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl flex flex-row justify-between items-center'
+        >
           <span class='flex-grow text-center'>
             <strong>SAVE THE DATE</strong> XT25 Fintech Conference | City of
             London | June 12 |
@@ -31,7 +32,7 @@ const updateId = 'finos-jeremy-webinar'
             <CloseIcon />
           </button>
         </div>
-      </Section>
+      </div>
     </alert-banner>
   )
 }
