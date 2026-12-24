@@ -7,7 +7,8 @@ const colours = [
   { token: 'surface-dark', hex: '#000000', swatch: 'bg-surface-dark', use: 'Page background.' },
   { token: 'surface-darker', hex: '#111827', swatch: 'bg-surface-darker', use: 'Alternate sections and panels on black.' },
   { token: 'surface-mid', hex: '#4B5563', swatch: 'bg-surface-mid', use: 'Borders, dividers and secondary surfaces.' },
-  { token: 'ink', hex: '#1A1A1A', swatch: 'bg-ink', use: 'Raised panels and cards on black.' },
+  { token: 'surface-light', hex: '#e4e4e7', swatch: 'bg-surface-light', use: 'Light grey blocks on a dark page.' },
+  { token: 'ink', hex: '#1A1A1A', swatch: 'bg-ink', use: 'Raised panels and cards on black. Text on surface-light.' },
   { token: 'muted', hex: '#A1A1AA', swatch: 'bg-muted', use: 'Secondary text: captions and labels.' }
 ]
 ---
@@ -27,5 +28,5 @@ const colours = [
   }
 </div>
 <p class='mt-6 text-[15px] text-muted'>
-  Body text is white.
+  Body text is white, or ink on surface-light.
 </p>

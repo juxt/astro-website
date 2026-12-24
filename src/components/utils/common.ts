@@ -134,10 +134,6 @@ export function formatDate(ISO8601String: string) {
 }
 
 export function bgColorClass(color: string) {
-  if (color == 'orange') {
-    return 'bg-[#b76330]'
-  } else if (color == 'yellow') {
-    return 'bg-[#ca8a04]'
-  }
-  return null
+  // The text colour comes with it: profile pages set white text.
+  return color == 'light' ? 'bg-surface-light text-ink' : null
 }
