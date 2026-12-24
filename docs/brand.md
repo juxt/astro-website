@@ -54,6 +54,8 @@ Sizes come in pairs: the small size by default, the large size above 1000px wide
 | Body | `text-body brand:text-body-lg` |
 | Nav link | `text-nav` |
 
+Weights and smoothing are a deliberate exception to following Grid Dynamics' type: the headline, sub-heading and button sizes are 700, not their 800, and every page uses antialiased font smoothing. 800 reads as heavy here, above all white on black.
+
 Each size sets its own weight. Inside rendered Markdown (`prose`), headings are laid out as a flex row for their anchor icon; see `public/styles/tailwind.css`.
 
 ## Casing
