@@ -19,3 +19,8 @@ export const Inline = {
   args: { inline: true },
   decorators: themedCanvas
 }
+
+export const InlineOnColour = {
+  args: { inline: true, surface: 'inherit' },
+  decorators: themedCanvas
+}

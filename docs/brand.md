@@ -120,7 +120,7 @@ The style guide's form demos are layouts only and send nothing.
 
 ## Links
 
-`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
+`<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme. On a coloured background where neither blue can be read, such as the dark blue sections of `/radar`, use `inherit`: the link takes the text colour, stays underlined, and the underline thickens on hover.
 
 Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does.
 
