@@ -1,4 +1,5 @@
-export const fieldLabelClasses = 'flex flex-col gap-1 min-w-0 text-xs text-left'
+// No `gap`: password manager extensions insert elements that would each add one.
+export const fieldLabelClasses = 'flex flex-col min-w-0 text-xs text-left'
 
 export const fieldStackClasses = 'grid gap-y-8'
 
