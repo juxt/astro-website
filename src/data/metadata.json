@@ -17,7 +17,7 @@
     { "label": "Team", "href": "/team" },
     { "label": "Financial", "href": "/financial" },
     { "label": "Delivery", "href": "/delivery" },
-    { "label": "Get Started", "href": "/get-started" },
+    { "label": "Get started", "href": "/get-started" },
     { "label": "Careers", "href": "/careers" },
     { "label": "Blog", "href": "/blog" },
     { "label": "XTDB", "href": "https://xtdb.com/", "target": "_blank" },
@@ -25,10 +25,7 @@
     {
       "label": "Get in touch",
       "href": "/contact",
-      "style": {
-        "normal": "bg-juxt hover:text-white text-black px-2 py-1 rounded",
-        "active:": "text-black"
-      }
+      "buttonVariant": "primary"
     }
   ],
 
@@ -36,14 +33,14 @@
     {
       "groupLabel": "Work with us",
       "items": [
-        { "label": "Financial Services", "href": "/financial" },
-        { "label": "Delivery Experts", "href": "/delivery" },
-        { "label": "Getting Started", "href": "/get-started" },
+        { "label": "Financial services", "href": "/financial" },
+        { "label": "Delivery experts", "href": "/delivery" },
+        { "label": "Getting started", "href": "/get-started" },
         {
-          "label": "Discovery Call",
+          "label": "Discovery call",
           "href": "/consultation",
           "target": "_blank",
-          "className": "bg-slate-700 px-2 py-1 rounded"
+          "buttonVariant": "outline"
         }
       ]
     },
@@ -57,10 +54,10 @@
         { "label": "Clojure Radar", "href": "/radar" },
         { "label": "AI Radar", "href": "/ai-radar" },
         {
-          "label": "Tech Roundtable",
+          "label": "Tech roundtable",
           "href": "/jdt-tech-roundtable",
           "target": "_blank",
-          "className": "bg-slate-700 px-2 py-1 rounded"
+          "buttonVariant": "outline"
         }
       ]
     },
@@ -69,12 +66,12 @@
       "items": [
         { "label": "Team", "href": "/team" },
         { "label": "Careers", "href": "/careers" },
-        { "label": "Open Positions", "href": "/careers#job-openings" },
+        { "label": "Open positions", "href": "/careers#job-openings" },
         {
           "label": "Get in touch",
           "href": "/contact",
           "target": "_blank",
-          "className": "bg-slate-700 px-2 py-1 rounded"
+          "buttonVariant": "outline"
         }
       ]
     },
@@ -97,10 +94,10 @@
           "href": "https://discuss.xtdb.com/"
         },
         {
-          "label": "Email XT Team",
+          "label": "Email XT team",
           "href": "mailto:hello@xtdb.com",
           "target": "_blank",
-          "className": "bg-slate-700 px-2 py-1 rounded"
+          "buttonVariant": "outline"
         }
       ]
     }

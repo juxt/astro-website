@@ -3,11 +3,14 @@ import { Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
 import '../blog.css'
 import { BlogCard } from '@components/BlogCard'
+import { blogProseClasses } from '@components/blog-prose-classes'
+import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import DraftBanner from '@components/DraftBanner'
 import { TagIcon } from '@components/Icons'
 import { Blog, BlogSummary, Person } from '@utils/types'
 import { blogSummaries } from '@utils/blogFrontmatter'
-import { parseBlogs, formatDate } from '@utils/common'
+import { categoryLabel, parseBlogs, formatDate } from '@utils/common'
 import Layout from './Layout.astro'
 import { getImage } from 'astro:assets'
 import SocialShare from '../components/SocialShare.astro'
@@ -131,7 +134,7 @@ const isExpert = (expert && !expertDraft) || (isDev && expert)
 
 const blogHref = Astro.url.href
 const shareIconStyle =
-  'fill-zinc-800 dark:fill-zinc-300 hover:fill-juxt dark:hover:fill-juxt transition-colors'
+  'fill-zinc-800 dark:fill-zinc-300 hover:fill-accent dark:hover:fill-accent transition-colors'
 
 const heroImageFilename = `${heroImage.split('.').slice(0, -1)}`
 const personImageFilename = image.split('.').slice(0, -1)
@@ -201,30 +204,32 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
         <div
           class='flex text-center max-w-xl mx-auto lg:text-left lg:max-w-none lg:w-1/2 lg:mx-0 flex-col lg:justify-center items-center lg:items-start'
         >
-          <div class='w-full flex gap-1 pb-1 items-center'>
-            <TagIcon className='w-4 h-4 stroke-juxt dark:stroke-slate-300' />
-            <a
+          <div class='w-full flex gap-1 pb-1 items-center text-black dark:text-white'>
+            <TagIcon className='w-4 h-4 stroke-accent dark:stroke-slate-300' />
+            <TextLink
               href={categoryHref}
-              class='text-juxt hover:underline font-medium font-mono dark:text-zinc-300 uppercase text-sm'
-              data-pagefind-meta='category'
-              data-pagefind-filter='category'
+              surface='themed'
+              class='brand:font-medium'
+              data-category={category}
+              data-pagefind-meta='category[data-category]'
+              data-pagefind-filter='category[data-category]'
             >
-              {category}
-            </a>
+              {categoryLabel(category)}
+            </TextLink>
             <div class='grow'></div>
             <div
-              class='text-juxt font-medium font-mono dark:text-zinc-300 uppercase text-sm'
+              class='text-accent text-body brand:text-body-lg font-medium brand:font-medium dark:text-zinc-300'
             >
               {formatDate(publishedDate)}
             </div>
           </div>
           <h1
-            class='text-black text-4xl dark:text-white font-semibold leading-tight pb-4'
+            class='text-black dark:text-white text-headline brand:text-headline-lg pb-4'
           >
             {title}
           </h1>
           <h2
-            class='text-lg text-zinc-600 dark:text-zinc-300'
+            class='text-lead brand:text-lead-lg text-zinc-600 dark:text-zinc-300'
             data-pagefind-meta='description'
           >
             {description}
@@ -260,7 +265,7 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
                 name && lastName && (
                   <div
                     class:list={[
-                      'text-lg font-bold text-black dark:text-zinc-100 underline-offset-2',
+                      'text-body brand:text-body-lg font-bold brand:font-bold text-black dark:text-zinc-100 underline-offset-2',
                       { 'group-hover:underline': isExpert }
                     ]}
                   >
@@ -270,7 +275,7 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
               }
               {
                 jobTitle && (
-                  <div class='text-zinc-700 leading-snug w-36 dark:text-zinc-300'>
+                  <div class='text-body brand:text-body-lg text-zinc-700 w-44 dark:text-zinc-300'>
                     {jobTitle}
                   </div>
                 )
@@ -296,16 +301,14 @@ const categoryHref = `/blog?category=${encodeURIComponent(category)}`
     </div>
 
     <article
-      class='px-4 pb-20 lg:px-0 mx-auto prose prose-a:text-juxt hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
+      class:list={['px-4 pb-20 lg:px-0', blogProseClasses]}
       data-pagefind-body={isDraftPreview ? undefined : true}
     >
       <slot />
     </article>
-    <div
-      class='text-4xl text-zinc-600 dark:text-zinc-300 text-center font-bold pb-14'
-    >
-      Recommended Resources
-    </div>
+    <SectionHeading class='px-4 text-zinc-600 dark:text-zinc-300 text-center pb-14'>
+      Recommended resources
+    </SectionHeading>
     <div
       class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(3,_24rem)] justify-center gap-10 pb-24'
     >

@@ -1,10 +1,12 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import Banner from '@components/Banner.astro'
-import Clickable from '@components/Clickable.astro'
 import ContactUsMini from '@components/ContactUsMini'
 import Section from '@components/Section.astro'
+import Button from '@components/brand/Button.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 
 type ServicesProps = {
@@ -12,16 +14,15 @@ type ServicesProps = {
   image: string
   direction?: 'left' | 'right' | 'center'
   weight: number
-  content: string
 }
 
-const services = Object.values(import.meta.glob<ServicesProps>('../data/get-started/*.md', { eager: true }))
+const services = Object.values(import.meta.glob<MarkdownInstance<ServicesProps>>('../data/get-started/*.md', { eager: true }))
 
 const servicesParsed = services
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((services) => ({
     ...services.frontmatter,
-    content: services.compiledContent()
+    Content: services.Content
   }))
 
 const servicesBannerPicture = await getImage({
@@ -35,32 +36,29 @@ const servicesBannerPicture = await getImage({
 <Layout navbar title='Get Started'>
   <main>
     <Banner
-      text='Get Started'
+      text='Get started'
       style={{
         backgroundPosition: 'center',
         backgroundImage: `url(${servicesBannerPicture})`
       }}
     />
-    <Section className='bg-gray-900 py-12 text-white'>
-      <h2 class='text-xl md:text-2xl font-extralight'>
+    <Section
+      className='bg-gray-900 py-[88px] brand:py-[112px] text-white'
+    >
+      <p class='text-lead brand:text-lead-lg'>
         When we approach a new project, whether it’s joining an existing
         software team to get a project over the line, or designing and building
         an ambitious new system from scratch, we work with our clients through
         the following stages:
-      </h2>
+      </p>
       <div
         class='pt-16 flex flex-col items-center sm:items-start sm:flex-row flex-wrap gap-6'
       >
         {
           servicesParsed.map((service, idx) => (
-            <Clickable>
-              <a
-                href={`#${idx}`}
-                class='capitalize block py-1.5 px-1.5 text-2xl'
-              >
-                {service.title}
-              </a>
-            </Clickable>
+            <Button variant='outline' href={`#${idx}`}>
+              {service.title}
+            </Button>
           ))
         }
       </div>
@@ -75,15 +73,15 @@ const servicesBannerPicture = await getImage({
           const sectionStyle = isLeft
             ? 'flex-col-reverse xl:flex-row-reverse'
             : isCenter
-            ? 'flex-col flex-col-reverse'
-            : 'flex-col-reverse xl:flex-row'
+              ? 'flex-col flex-col-reverse'
+              : 'flex-col-reverse xl:flex-row'
 
           const bannerNoExtension = service.image.split('.')[0]
 
           return (
             <Section
               id={`${idx}`}
-              className={`${isDark ? 'bg-black text-white' : ''} py-28`}
+              className={`${isDark ? 'bg-black text-white' : ''} py-[88px] brand:py-[112px]`}
             >
               <div
                 class={`flex items-center xl:items-start gap-16 ${sectionStyle}`}
@@ -98,14 +96,13 @@ const servicesBannerPicture = await getImage({
                   src={import(`../assets/get-started/${bannerNoExtension}.jpg`)}
                 />
                 <div class={isCenter ? 'm-auto md:w-2/3' : 'md:w-2/3 xl:w-1/2'}>
-                  <h2 class='text-5xl font-light pb-8'>{service.title}</h2>
+                  <SectionHeading class='pb-8'>{service.title}</SectionHeading>
                   <div class='flex flex-col gap-8'>
                     <div
-                      class='flex [&_li]:list-disc flex-col gap-6 text-lg font-extralight'
-                      {
-                      /* eslint-disable-next-line */ }
-                      set:html={service.content}
-                    />
+                      class='flex [&_li]:list-disc flex-col gap-6 text-body brand:text-body-lg'
+                    >
+                      <service.Content />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -114,7 +111,7 @@ const servicesBannerPicture = await getImage({
         })
       }
     </div>
-    <Section className='pt-28'>
+    <Section className='py-[88px] brand:py-[112px]'>
       <ContactUsMini />
     </Section>
   </main>

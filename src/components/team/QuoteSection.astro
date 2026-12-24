@@ -1,5 +1,5 @@
 ---
-import { getImage, Image } from 'astro:assets'
+import { getImage } from 'astro:assets'
 import Section from '@components/team/Section.astro'
 
 const {author} = Astro.props;
@@ -8,16 +8,16 @@ const quoteBg = await getImage({src: import("../../assets/team/quote-bg.png")})
 ---
 <Section bgStyle={`background-image: url('${quoteBg.src}');`}
   bgClass="bg-no-repeat bg-center bg-cover"
-  className="py-24 sm:py-40 max-w-4xl"
+  className="py-[88px] brand:py-[112px]"
   {...Astro.props}>
   <blockquote>
-    <p class="text-xl sm:text-2xl font-medium text-center">
+    <p class="text-lead brand:text-lead-lg text-center">
       "<slot/>"
     </p>
   </blockquote>
   {
     author &&
-    <p class="pt-10 text-md font-medium text-center">
+    <p class="pt-10 text-body brand:text-body-lg text-center">
       —{author}
     </p>
   }

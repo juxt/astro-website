@@ -1,6 +1,9 @@
 // TODO: convert to using content collections when/if we migrate
+import type { MarkdownInstance } from 'astro'
+import type { Blog } from './types'
+
 export function sortedPosts() {
-    const postImportResult = import.meta.glob('../../pages/blog/{*.mdx,*.md}', { eager: true }); 
+    const postImportResult = import.meta.glob<MarkdownInstance<Blog>>('../../pages/blog/{*.mdx,*.md}', { eager: true }); 
     const posts = Object.values(postImportResult);
     return posts
         .sort((a, b) => {

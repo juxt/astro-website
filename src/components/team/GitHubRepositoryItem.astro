@@ -10,18 +10,18 @@ if (response.status == 403) { console.warn(data) }
 
 ---
 <a href={url} target="_blank">
-  <div class="bg-zinc-800 p-5 transition-colors cursor-pointer hover:bg-juxt h-full rounded-sm">
+  <div class="bg-zinc-800 text-white p-5 transition-colors cursor-pointer hover:bg-accent h-full rounded-sm">
     <div class="flex gap-2">
-      <div class="text-xl font-normal">
+      <div class="text-lead brand:text-lead-lg">
         {name}
       </div>
       {data.stargazers_count
-       ? <div class="font-normal">
+       ? <div class="text-body brand:text-body-lg">
            {`(${data.stargazers_count} stars)`}
          </div>
        : null }
     </div>
-    <p>
+    <p class="text-body brand:text-body-lg">
       {description}
     </p>
   </div>

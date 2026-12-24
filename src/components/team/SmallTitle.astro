@@ -1,6 +1,8 @@
 ---
+import SectionHeading from '@components/brand/SectionHeading.astro'
+
 const { className } = Astro.props
 ---
-<h2 class={"text-2xl font-medium " + className}>
+<SectionHeading class={className}>
     <slot/>
-</h2>
+</SectionHeading>

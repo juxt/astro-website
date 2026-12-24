@@ -2,8 +2,8 @@
 const {author} = Astro.props;
 ---
 <blockquote {...Astro.props} class="m-1 text-left">
-  <span class="italic text-xs md:text-sm">
+  <span class="italic text-body brand:text-body-lg">
     <slot/>
   </span>
-  <footer class="text-right w-full text-xs">—{author}</footer>
+  <footer class="text-right w-full text-body brand:text-body-lg">—{author}</footer>
 </blockquote>

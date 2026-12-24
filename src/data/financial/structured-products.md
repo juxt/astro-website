@@ -1,5 +1,5 @@
 ---
-title: 'Structured Products'
+title: 'Structured products'
 tech:
   - 'Java'
   - 'Elasticsearch'

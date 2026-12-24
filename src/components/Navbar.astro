@@ -6,13 +6,6 @@ export interface Props {
   navbarNoBg: boolean
 }
 
-type Navigation = {
-  label: string
-  href: string
-  target?: string
-  style?: { active: string; normal: string }
-}
-
 const navigation = Object.values(import.meta.glob('../data/metadata.json', { eager: true })) as any[]
 
 const [{ navbar }] = navigation
@@ -26,7 +19,7 @@ const pagesInNavbar = navbar.map((page) => ({
   label: page.label,
   href: page.href,
   target: page.target,
-  style: page.style,
+  buttonVariant: page.buttonVariant,
   active: page.href === currentPage
 }))
 ---

@@ -13,34 +13,36 @@ module.exports = {
         xs: '0.8rem',
         // Brand type scale. Each size has a small (default) and a large
         // (`brand:`, above 1000px) step, e.g. `text-headline brand:text-headline-lg`.
-        headline: ['32px', { lineHeight: '1.2', fontWeight: '800' }],
-        'headline-lg': ['64px', { lineHeight: '1.2', fontWeight: '800' }],
+        headline: ['32px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-lg': ['64px', { lineHeight: '1.2', fontWeight: '700' }],
         section: ['30px', { lineHeight: '1.2', fontWeight: '300' }],
         'section-lg': ['42px', { lineHeight: '1.2', fontWeight: '300' }],
-        subheading: ['26px', { lineHeight: '1.2', fontWeight: '800' }],
-        'subheading-lg': ['32px', { lineHeight: '1.2', fontWeight: '800' }],
+        subheading: ['26px', { lineHeight: '1.2', fontWeight: '700' }],
+        'subheading-lg': ['32px', { lineHeight: '1.2', fontWeight: '700' }],
         lead: ['17px', { lineHeight: '1.5', fontWeight: '400' }],
         'lead-lg': ['24px', { lineHeight: '1.5', fontWeight: '400' }],
         body: ['16px', { lineHeight: '1.6', fontWeight: '400' }],
         'body-lg': ['19px', { lineHeight: '1.6', fontWeight: '400' }],
         nav: ['15px', { lineHeight: '1.5', fontWeight: '400' }],
-        button: ['14px', { lineHeight: '1.2', fontWeight: '800', letterSpacing: '0.8px' }],
+        button: ['14px', { lineHeight: '1.2', fontWeight: '700', letterSpacing: '0.8px' }],
+        'button-lg': ['16px', { lineHeight: '1.2', fontWeight: '700', letterSpacing: '0.8px' }],
         'footer-heading': ['13px', { lineHeight: '1.4', fontWeight: '700' }]
       },
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        // Brand font. Used only by /style-guide until the site switches over.
-        brand: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
+        sans: ['"Fira Sans"', ...defaultTheme.fontFamily.sans]
       },
       colors: {
-        juxt: '#f4901d',
         moonlight: '#0b0e14',
         // Brand colour roles. Named by use, not by value.
         accent: '#F4901D',
+        'accent-dark': '#AD6310',
+        link: '#0069B3',
+        'link-on-dark': '#4DA3E8',
         ink: '#1A1A1A',
         'surface-dark': '#000000',
         'surface-darker': '#111827',
         'surface-mid': '#4B5563',
+        'surface-light': '#e4e4e7',
         muted: '#A1A1AA'
       },
       borderRadius: {

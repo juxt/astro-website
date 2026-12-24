@@ -7,14 +7,14 @@ The public website for JUXT, a Grid Dynamics company. This glossary covers the l
 ### Brand
 
 **Alignment step**:
-The current, small piece of design work that brings the JUXT site visually closer to Grid Dynamics without redesigning it. JUXT keeps its dark look and its orange, and takes on Grid Dynamics' font, casing and button style. It is the first move towards the **Full rebrand**.
+The current, small piece of design work that brings the JUXT site visually closer to Grid Dynamics without redesigning it. JUXT keeps its look and its orange, and takes on Grid Dynamics' font, casing and button style. It is the first move towards the **Full rebrand**.
 _Avoid_: redesign, redo
 
 **Full rebrand**:
 A possible future change in which JUXT takes on Grid Dynamics' brand more completely. Not in scope now. **Alignment step** choices should still hold up if it happens.
 
 **Logo lockup**:
-The JUXT logo and the Grid Dynamics logo shown together as one unit, in the form "JUXT · part of [Grid Dynamics logo]". The Grid Dynamics logo is secondary but should stay easy to read.
+The JUXT logo and the Grid Dynamics logo shown together as one unit, in the form "JUXT | [Grid Dynamics logo]". The lettering of both logos is the same size. It is one link, to the JUXT home page.
 _Avoid_: double logo, co-brand
 
 **Endorsement line**:
@@ -29,8 +29,12 @@ _Avoid_: brand colour, primary colour
 A name for a colour that says what it is for (the **Accent**, a surface, text), not what it looks like. Pages refer to roles, so a value can change without renaming.
 _Avoid_: colour name, palette entry
 
+**Text link**:
+A blue, underlined link that takes the reader somewhere, on its own line or inside a sentence. Not a button.
+_Avoid_: blue link, CTA link
+
 **Style guide**:
-The internal page that shows the brand's colours, type, casing rules and shared pieces as they really render. It is the reference for anyone building pages, and runs only on a developer's machine, never on the public site.
+The page that shows the brand's colours, type, casing rules and shared pieces as they really render. It is the reference for anyone building pages. It is public but unlisted: anyone with the address can open it, but the site doesn't link to it and search engines are asked to skip it.
 _Avoid_: design system page, brand page, kitchen sink
 
 **Section heading**:
@@ -42,9 +46,9 @@ The small uppercase label over a group of footer links, underlined in the **Acce
 ## Relationships
 
 - The **Alignment step** is defined by the **Style guide**; pages follow the **Style guide**.
-- The **Logo lockup** is used wherever the JUXT logo appears. The **Endorsement line** is not used.
+- The **Logo lockup** is used wherever the JUXT logo appears on the site, except the content of past event pages and, for now, the consultation and technology roundtable pages. Those keep the older logo with its **Endorsement line**, and so do job listings on Google.
 - Buttons and **Footer headings** are uppercase; every other heading, nav link and title is sentence case.
 
 ## Flagged ambiguities
 
-- "Light theme" can mean the site-wide light/dark switch or a light page design. Neither is part of the brand now: the brand is dark only. Light sections on existing pages are deviations to correct, not a second theme.
+- "Light theme" can mean the light/dark switch on the blog and AI Radar or a light page design. The site is mostly dark; existing light pages and sections stay light, and only the blog and AI Radar have two themes.

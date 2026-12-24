@@ -1,0 +1,46 @@
+---
+// `showHover` and `showFocus` are for /style-guide only.
+import Arrow from './Arrow.astro'
+import { linkClasses, linkColours, type LinkSurface } from './link-classes'
+
+type Props = {
+  href: string
+  surface?: LinkSurface
+  inline?: boolean
+  arrow?: boolean
+  showHover?: boolean
+  showFocus?: boolean
+  class?: string
+  [attr: string]: unknown
+}
+
+const {
+  surface = 'dark',
+  inline = false,
+  arrow = false,
+  showHover = false,
+  showFocus = false,
+  class: className,
+  ...attrs
+} = Astro.props
+
+// Trimmed, so the underline doesn't run into the spaces around the label.
+const label = (await Astro.slots.render('default')).trim()
+---
+
+<a
+  class:list={[
+    linkClasses({ surface, inline, hover: showHover, focus: showFocus }),
+    className
+  ]}
+  {...attrs}
+  >{
+    /* eslint-disable-next-line astro/no-set-html-directive -- our own rendered slot */
+  }<Fragment set:html={label} />{
+    arrow && (
+      <span class:list={['inline-flex', linkColours[surface]]}>
+        <Arrow />
+      </span>
+    )
+  }</a
+>

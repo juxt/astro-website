@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    @apply antialiased;
+  }
+}
+
 /* shiki-theme */
 :root,
 :root.light {
@@ -13,7 +19,7 @@
   --astro-code-token-comment: theme(colors.gray.400);
   --astro-code-token-keyword: theme(colors.red.900);
   --astro-code-token-function: theme(colors.amber.600);
-  --astro-code-token-string-expression: theme(colors.juxt);
+  --astro-code-token-string-expression: theme(colors.accent);
   --astro-code-token-punctuation: theme(colors.gray.500);
   --astro-code-token-link: theme(colors.red.500);
 }
@@ -24,15 +30,17 @@
   --astro-code-token-parameter: theme(colors.gray.50);
   --astro-code-token-string: theme(colors.gray.200);
   --astro-code-token-comment: theme(colors.gray.500);
-  --astro-code-token-keyword: theme(colors.juxt);
+  --astro-code-token-keyword: theme(colors.accent);
   --astro-code-token-function: theme(colors.amber.400);
   --astro-code-token-string-expression: theme(colors.amber.200);
   --astro-code-token-punctuation: theme(colors.gray.400);
   --astro-code-token-link: theme(colors.red.200);
 }
 
+/* Lays out the anchor icon that Markdown headings get. `:where` keeps the
+   specificity low enough for utility classes on a heading to override it. */
 @layer components {
-  *:is(h1, h2, h3, h4, h5, h6) {
+  :where(.prose) :is(h1, h2, h3, h4, h5, h6) {
     @apply flex items-center gap-2;
   }
 }

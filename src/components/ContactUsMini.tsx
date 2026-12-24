@@ -1,11 +1,9 @@
 import { useState } from 'preact/hooks'
 import { useForm } from 'react-hook-form'
-
-const inputProps = {
-  type: 'text',
-  className:
-    'flex-grow-1 bg-gray-50 border border-juxt text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
-}
+import { buttonClasses } from './brand/button-classes'
+import { sectionHeadingClasses } from './brand/section-heading-classes'
+import { Field } from './brand/Field'
+import { fieldStackClasses, formErrorClasses } from './brand/field-classes'
 
 function Form() {
   const {
@@ -17,7 +15,7 @@ function Form() {
   const [isSubmitError, setIsSubmitError] = useState<boolean>(false)
 
   function submitContactForm(data) {
-    setIsSubmitError(false);
+    setIsSubmitError(false)
     const json = JSON.stringify(data)
 
     return fetch('https://api.web3forms.com/submit', {
@@ -36,11 +34,13 @@ function Form() {
   const hasErrors = Object.keys(errors).length > 0
 
   const isSubmittingComponent = (
-    <div className='md:px-8 text-black text-xl md:text-2xl'>Sending...</div>
+    <div className='md:px-8 text-black text-lead brand:text-lead-lg'>
+      Sending...
+    </div>
   )
 
   const isSubmitSuccessfulComponent = (
-    <div className='md:px-8 text-center text-xl md:text-2xl text-juxt'>
+    <div className='md:px-8 text-center text-lead brand:text-lead-lg'>
       Thanks for leaving your details.
       <br />
       We'll be in touch very soon.
@@ -48,7 +48,7 @@ function Form() {
   )
 
   const isSubmitErrorComponent = (
-    <div className='md:px-8 text-xl md:text-2xl text-red-600'>
+    <div className='md:px-8 text-lead brand:text-lead-lg text-red-600'>
       Hmm... It seems there's a problem.
       <br />
       Please reach out to us at <strong>info@juxt.pro</strong>
@@ -57,58 +57,61 @@ function Form() {
 
   return (
     <>
-        <form
-          onSubmit={handleSubmit(submitContactForm)}
-          id='form'
-          className={ (isSubmitting || isSubmitSuccessful) ? 'hidden' : 'flex flex-col gap-4'}
-        >
-          <input
-            type='hidden'
-            {...register('subject')}
-            value='New contact submission from the homepage at juxt.pro'
+      <form
+        onSubmit={handleSubmit(submitContactForm)}
+        id='form'
+        className={
+          isSubmitting || isSubmitSuccessful ? 'hidden' : 'flex flex-col gap-4'
+        }
+      >
+        <input
+          type='hidden'
+          {...register('subject')}
+          value='New contact submission from the homepage at juxt.pro'
+        />
+        <input
+          type='hidden'
+          {...register('access_key')}
+          value='c2bf653a-2baa-466d-bbcc-390272663918'
+        />
+        <div className={fieldStackClasses}>
+          <Field
+            label='Name'
+            {...register('name', { required: true })}
+            invalid={!!errors.name}
+            required
           />
-          <input
-            type='hidden'
-            {...register('access_key')}
-            value='c2bf653a-2baa-466d-bbcc-390272663918'
-          />
-          <div className='flex flex-col md:flex-row gap-4'>
-            <input
-              {...inputProps}
-              {...register('name', { required: true })}
-              placeholder='Name'
-            />
-          </div>
-          <input
-            {...inputProps}
+          <Field
+            label='Email'
             {...register('email', { required: true })}
-            placeholder='Email'
+            invalid={!!errors.email}
+            required
             type='email'
           />
-          <textarea
-            rows={6}
-            {...inputProps}
+          <Field
+            label='How can we help?'
             {...register('description', { required: true })}
-            placeholder='How can we help?'
+            invalid={!!errors.description}
+            required
+            multiline
+            rows={4}
           />
-          <div className='text-xs'>
-            By submitting your details you agree to JUXT’s{' '}
-            <a href='/privacy-policy' target='_blank' className='underline'>
-              Privacy Policy.
-            </a>
-          </div>
+        </div>
+        <div className='text-xs'>
+          By submitting your details you agree to JUXT’s{' '}
+          <a href='/privacy-policy' target='_blank' className='underline'>
+            Privacy Policy.
+          </a>
+        </div>
 
-          {hasErrors && (
-            <div className='text-red-500'>All fields are required</div>
-          )}
+        {hasErrors && (
+          <div className={formErrorClasses}>All fields are required</div>
+        )}
 
-          <button
-            type='submit'
-            className='bg-juxt px-4 py-3 text-white hover:text-zinc-800 font-bold hover:shadow-lg visited:text-white active:text-white text-md rounded-sm'
-          >
-            Send &gt;&gt;
-          </button>
-        </form>
+        <button type='submit' className={`${buttonClasses()} self-end`}>
+          Send &gt;&gt;
+        </button>
+      </form>
       {isSubmitting && isSubmittingComponent}
       {isSubmitSuccessful && !isSubmitError && isSubmitSuccessfulComponent}
       {isSubmitError && isSubmitErrorComponent}
@@ -121,12 +124,12 @@ export default function ContactUsMini() {
     <div class='flex justify-center gap-10 text-black'>
       <div>
         <div>
-          <div class='text-4xl md:text-5xl font-bold'>Contact Us</div>
+          <h2 class={sectionHeadingClasses}>Contact us</h2>
         </div>
         <div className='flex flex-col-reverse lg:flex-row gap-10 p-12 lg:pb-0'>
           <div>
-            <div class='text-2xl md:text-3xl font-light'>info@juxt.pro</div>
-            <div class='text-2xl md:text-3xl font-light'>
+            <div class='text-lead brand:text-lead-lg'>info@juxt.pro</div>
+            <div class='text-lead brand:text-lead-lg'>
               +44 (0) 333 93 98 309
             </div>
           </div>
@@ -137,7 +140,7 @@ export default function ContactUsMini() {
             alt='contact us'
           />
         </div>
-        <div class='text-2xl md:text-3xl font-bold'>Or</div>
+        <div class='text-subheading brand:text-subheading-lg'>Or</div>
         <div class='p-12'>
           <Form />
         </div>

@@ -1,5 +1,5 @@
 ---
-title: 'Major Telecommunications Provider'
+title: 'Major telecommunications provider'
 subtitle: 'To build the back-end of a rewards and loyalty programme for all UK mobile customers.'
 outcome:
   - 'Highly scalable platform, delivered into production in 8 months, on time and on budget.'

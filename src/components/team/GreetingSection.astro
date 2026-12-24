@@ -2,7 +2,7 @@
 import AssetImage from '@components/team/AssetImage.astro'
 import Section from '@components/team/Section.astro'
 import IconCircle from '@components/team/IconCircle.astro'
-import ContactItem from '@components/team/ContactItem.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import {
   InvertedGithubIcon,
   LinkedInIcon,
@@ -27,24 +27,26 @@ const {
 ---
 
 <Section
-  className='pl-10 pr-0 py-10 grid grid-cols-1 md:grid-cols-2 gap-4'
+  className='py-[88px] brand:py-[112px] grid grid-cols-1 md:grid-cols-2 gap-4'
   {...Astro.props}
 >
-  <div class='md:pt-10 pr-10'>
+  <div class='md:pt-10'>
     <h1 class='flex flex-col items-start'>
-      <span class='text-5xl font-bold'>
+      <span class='text-headline brand:text-headline-lg'>
         Hello<span class='text-orange-400'>.</span>
       </span>
-      <span class='text-3xl font-bold'>
+      <span class='text-subheading brand:text-subheading-lg'>
         <span class='text-orange-400'>—</span> I'm {fullName}
       </span>
-      <span class='text-3xl font-medium'>{jobTitle}</span>
+      <span class='text-subheading brand:text-subheading-lg'>{jobTitle}</span>
     </h1>
   </div>
 
-  <div class='my-auto ml-auto md:col-start-2 md:row-start-1 md:row-span-2'>
+  <div
+    class='my-auto ml-auto w-full max-w-[30rem] md:col-start-2 md:row-start-1 md:row-span-2'
+  >
     {/* TODO: Make a component, or just bake into the images 😅 */}
-    <div class='relative w-[30rem] h-[30rem]'>
+    <div class='relative w-full max-w-[30rem] aspect-square'>
       {/* Tall */}
       <div
         class='absolute bottom-0 right-0 bg-amber-300 rounded-full w-1/2 h-full'
@@ -74,28 +76,43 @@ const {
       <div class='flex w-full gap-5'>
         {
           email && (
-            <IconCircle href={'mailto:' + email}>
+            <IconCircle
+              href={'mailto:' + email}
+              aria-label={`Email ${fullName}`}
+            >
               <EmailIcon className='w-6' />
             </IconCircle>
           )
         }
         {
           twitter && (
-            <IconCircle href={'https://twitter.com/' + twitter}>
+            <IconCircle
+              href={'https://twitter.com/' + twitter}
+              target='_blank'
+              aria-label={`${fullName} on X`}
+            >
               <TwitterIcon className='w-5' />
             </IconCircle>
           )
         }
         {
           linkedin && (
-            <IconCircle href={'https://linkedin.com/in/' + linkedin + '/'}>
+            <IconCircle
+              href={'https://linkedin.com/in/' + linkedin + '/'}
+              target='_blank'
+              aria-label={`${fullName} on LinkedIn`}
+            >
               <LinkedInIcon className='w-5' />
             </IconCircle>
           )
         }
         {
           github && (
-            <IconCircle href={'https://github.com/' + github}>
+            <IconCircle
+              href={'https://github.com/' + github}
+              target='_blank'
+              aria-label={`${fullName} on GitHub`}
+            >
               <InvertedGithubIcon className='w-8 absolute -bottom-0.5' />
             </IconCircle>
           )
@@ -104,6 +121,8 @@ const {
           hackernews && (
             <IconCircle
               href={'https://news.ycombinator.com/user?id=' + hackernews}
+              target='_blank'
+              aria-label={`${fullName} on Hacker News`}
             >
               <HackernewsIcon className='w-7' />
             </IconCircle>
@@ -112,11 +131,11 @@ const {
       </div>
       {
         calendarLink && (
-          <p class='text-base'>
+          <p class='text-body brand:text-body-lg'>
             Want to talk?{' '}
-            <a class='underline hover:text-juxt' href={calendarLink}>
+            <TextLink href={calendarLink} target='_blank' inline>
               Book time in my calendar
-            </a>
+            </TextLink>
           </p>
         )
       }
@@ -125,12 +144,12 @@ const {
 
   <div class='lg:col-start-1'>
     <div class='flex flex-col gap-3'>
-      <h2 class='text-2xl font-medium'>Expert In</h2>
-      <ul class='list-disc list-inside text-base lg:text-md'>
+      <h2 class='text-subheading brand:text-subheading-lg'>Expert in</h2>
+      <ul class='list-disc list-inside text-body brand:text-body-lg'>
         <slot name='expert-in' />
       </ul>
-      <h2 class='pt-2 text-2xl font-medium'>Bio</h2>
-      <p class='text-base lg:text-md'>
+      <h2 class='pt-2 text-subheading brand:text-subheading-lg'>Bio</h2>
+      <p class='text-body brand:text-body-lg'>
         <slot name='bio' />
       </p>
     </div>

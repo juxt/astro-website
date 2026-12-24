@@ -2,7 +2,9 @@
 import { getImage } from 'astro:assets'
 import { Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
+import SectionHeading from '../components/brand/SectionHeading.astro'
 import Section from '../components/Section.astro'
+import TextLink from '../components/brand/TextLink.astro'
 import { Blog, Person } from '../components/utils/types'
 import Layout from '../layouts/Layout.astro'
 
@@ -97,6 +99,7 @@ const finalResources = await Promise.all(
 ---
 
 <Layout navbar title='Clojure/Conj 2023'>
+  <main>
   <div
     style={{
       backgroundImage: `url(${bannerPicture})`
@@ -104,32 +107,32 @@ const finalResources = await Promise.all(
     class='w-full h-[65vh] bg-cover bg-center'
   >
     <div
-      class='flex flex-col gap-6 sm:flex-row sm:gap-0 max-w-7xl mx-auto items-center h-full justify-center sm:justify-between'
+      class='flex flex-col gap-6 sm:flex-row sm:gap-0 max-w-page px-6 brand:px-12 mx-auto items-center h-full justify-center sm:justify-between'
     >
       <img src={bannerLogo} alt='' class='w-96' />
-      <h2 class='text-2xl md:text-3xl text-white px-10'>
+      <h1 class='font-brand text-headline brand:text-headline-lg text-white'>
         April 27-28 <br /> Durham, NC <br /> USA
-      </h2>
+      </h1>
     </div>
   </div>
 
-  <Section className='bg-white py-8 text-gray-600'>
-    <h2 class='pb-4 text-2xl md:text-3xl'>Meet the JUXT team!</h2>
-    <p class='text-lg md:text-xl font-extralight'>
-      <a href='mailto:info@juxt.pro' class='text-juxt underline'> Contact us</a>
+  <Section className='bg-white py-[88px] brand:py-[112px] text-gray-600'>
+    <SectionHeading class='pb-4'>Meet the JUXT team!</SectionHeading>
+    <p class='text-lead brand:text-lead-lg'>
+      <TextLink href='mailto:info@juxt.pro' surface='light' inline>Contact us</TextLink>
        if you would like to secure an onsite meeting with our co-founders. <br
       />
        Alternatively, stop by our sponsor table to get your limited-edition Conj
-      tee and say hello. Get your Conj ticket <a
+      tee and say hello. Get your Conj ticket <TextLink
         href='https://ti.to/cognitect/clojureconj-2023'
         target='_blank'
-        class='text-juxt underline'
-        >here
-      </a>.
+        surface='light'
+        inline>here</TextLink
+      >.
     </p>
   </Section>
   <Section
-    className='sm:bg-fixed relative py-20 bg-cover bg-top bg-no-repeat before:absolute before:w-full before:top-0 before:left-0 before:h-full before:bg-white/80'
+    className='sm:bg-fixed relative py-[88px] brand:py-[112px] bg-cover bg-top bg-no-repeat before:absolute before:w-full before:top-0 before:left-0 before:h-full before:bg-white/80'
     style={{
       backgroundImage: `url(${juxtPicture})`
     }}
@@ -137,14 +140,14 @@ const finalResources = await Promise.all(
     <div class='relative flex flex-col lg:flex-row gap-12 items-center'>
       <div class='flex flex-col gap-6 lg:w-2/3'>
         <div class='flex flex-col gap-2'>
-          <h2 class='text-gray-600 text-2xl md:text-3xl font-bold'>
+          <SectionHeading class='text-gray-600'>
             "State of XTDB"
-          </h2>
-          <h3 class='text-gray-600 text-xl md:text-2xl'>
+          </SectionHeading>
+          <h3 class='text-gray-600 font-brand text-subheading brand:text-subheading-lg'>
             JUXT CEO and Co-founder will be speaking at Clojure/Conj 2023
           </h3>
         </div>
-        <p class='text-gray-600 text-lg md:text-xl font-light'>
+        <p class='text-gray-600 text-body brand:text-body-lg'>
           XTDB is an immutable database implemented in Clojure. Launched almost
           5 years ago, it's bitemporal and document-based, built with the
           'database inside-out' mantra of exposing internal components as
@@ -162,31 +165,30 @@ const finalResources = await Promise.all(
       <div class='w-2/3 sm:w-1/3'>
         <Image alt='jon profile' src={import('../assets/people/jon.jpg')} />
 
-        <div class='text-gray-600 font-extralight'>
+        <div class='text-gray-600 text-body brand:text-body-lg'>
           Jon Pither <br />CEO and Co-founder <br />JUXT
         </div>
       </div>
     </div>
   </Section>
 
-  <Section className='bg-orange-100 text-black py-12'>
-    <h2 class='text-gray-600 text-2xl md:text-3xl font-medium py-6'>
-      Clojure Blog Posts by JUXT
-    </h2>
+  <Section className='bg-orange-100 text-black py-[88px] brand:py-[112px]'>
+    <SectionHeading class='text-gray-600 pb-8'>
+      Clojure blog posts by JUXT
+    </SectionHeading>
     <div
-      class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
+      class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
     >
       {
         finalResources.map((blog) => {
           return (
             <a
               href={`/blog/${blog.href}`}
-              target='_blank'
               class='bg-white p-4 flex flex-col gap-2 justify-between text-gray-600'
             >
-              <div class='text-xl'>{blog.title}</div>
-              <div class='font-light'>{blog.description}</div>
-              <div class='font-extralight'>{blog.publishedDate}</div>
+              <div class='text-lead brand:text-lead-lg'>{blog.title}</div>
+              <div class='text-body brand:text-body-lg'>{blog.description}</div>
+              <div class='text-body brand:text-body-lg'>{blog.publishedDate}</div>
               <div class='flex gap-4 items-end'>
                 <img
                   class='w-20 h-20 object-cover'
@@ -207,24 +209,11 @@ const finalResources = await Promise.all(
         })
       }
     </div>
-    <a
-      href='/blog/?category=clojure'
-      class='text-gray-600 text-lg hover:underline flex justify-end items-center gap-2 pb-10'
-    >
-      To all Clojure blog posts
-      <svg
-        xmlns='http://www.w3.org/2000/svg'
-        fill='none'
-        viewBox='0 0 24 24'
-        stroke-width='1.5'
-        stroke='currentColor'
-        class='w-6 h-6'
-      >
-        <path
-          stroke-linecap='round'
-          stroke-linejoin='round'
-          d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-      </svg>
-    </a>
+    <div class='flex justify-end pb-10'>
+      <TextLink href='/blog/?category=clojure' surface='light' arrow>
+        To all Clojure blog posts
+      </TextLink>
+    </div>
   </Section>
+  </main>
 </Layout>

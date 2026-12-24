@@ -4,12 +4,12 @@ layout: '../layouts/PolicyTerms.astro'
 description: 'JUXT Privacy Policy - Learn how we collect, use, and protect your personal data when you use our websites.'
 ---
 
-<h1>Privacy Policy</h1>
+<h1>Privacy policy</h1>
 
 This privacy policy will explain how our organization uses the personal data we collect from you when you use our websites.
 By using this website you consent to the collection and use of your information in accordance with this privacy policy. The privacy policy is incorporated into and subject to the [Terms of Use](/terms-of-use).
 
-## **Topics:**
+## Topics:
 
 - What data do we collect?
 - How do we collect your data?
@@ -26,7 +26,7 @@ By using this website you consent to the collection and use of your information 
 - How to contact us
 - How to contact the appropriate authorities
 
-## **What data do we collect?**
+## What data do we collect?
 
 JUXT collects the following data and demographic/ firmographic information:
 
@@ -57,7 +57,7 @@ This information might be used to generate aggregated statistics about website t
 
 If you submit your email address in any one of our online forms, you will be saved in our systems as a "contact". We will link your activity on our sites to that entity. If you register using your company email address, we may add publicly-available information about the company in that contact entity.
 
-## **How do we collect your data?**
+## How do we collect your data?
 
 You directly provide JUXT with most of the data we collect. We collect data and process data when you:
 
@@ -66,7 +66,7 @@ You directly provide JUXT with most of the data we collect. We collect data and 
 - Sign up for a webinar or a live event, subscribe to a newsletter, agree to receive marketing materials, or download content such as whitepapers, e-books and research
 - Use or view our website, via Matomo Analytics
 
-## **How will we use your data?**
+## How will we use your data?
 
 Typically the personal information we gather will only be utilized for its intended purpose, as well as for compatible purposes, as mandated or permitted by law, to fulfil our contractual responsibilities, and as otherwise set out in this privacy policy. We may also utilize your personal information in the following ways, so that we can:
 
@@ -87,12 +87,12 @@ Typically the personal information we gather will only be utilized for its inten
 
 JUXT will **not** share your data with partner companies.
 
-## **How do we store your data?**
+## How do we store your data?
 
 JUXT stores your data on servers running Matomo Analytics and third party services, including Google Workspace and Salesforce.
 JUXT will delete your data if you submit a Right to Erasure Request. You do not need to live in the EU or have EU citizenship to make such a request.
 
-## **Marketing**
+## Marketing
 
 JUXT would like to send you information about products and services of ours that we think you might like.
 Even if at any point in time, you have agreed to receive marketing communications from us, you can opt out at a later date.
@@ -100,7 +100,7 @@ You have the right at any time to stop JUXT from contacting you for marketing pu
 If you no longer wish to be contacted for marketing purposes, please contact us at info@juxt.pro, or hit "unsubscribe" on our marketing emails.
 Emails could be sent on our behalf via third party companies, such as MailChimp, GoTo, Salesforce, and others.
 
-## **What are your data protection rights?**
+## What are your data protection rights?
 
 JUXT would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:
 
@@ -123,38 +123,38 @@ Silbury Blvd,
 Milton Keynes MK9 2AH
 United Kingdom
 
-## **Cookies**
+## Cookies
 
 Cookies are text files placed on your computer to collect standard Internet log information and visitor behaviour information. When you visit our websites, we may collect information from you automatically through cookies or similar technology.
 
 For further information, visit <a href='https://allaboutcookies.org' target='_blank'> allaboutcookies.org. </a>
 
-## **How do we use cookies?**
+## How do we use cookies?
 
 JUXT uses cookies in a range of ways to improve your experience on our website, including:
 
 - Keeping you signed in
 - Understanding how you use our website
 
-## **What types of cookies do we use?**
+## What types of cookies do we use?
 
 There are a number of different types of cookies, however, our website only uses:
 
 \*Functionality Cookies – JUXT uses these cookies so that we recognize you on our website and remember your previously selected preferences.
 
-## **How to manage cookies**
+## How to manage cookies
 
 You can set your browser not to accept cookies, and the above website tells you how to remove cookies from your browser. However, in a few cases, some of our website features may not function as a result.
 
-## **Privacy policies of other websites**
+## Privacy policies of other websites
 
 The JUXT website contains links to other websites. Our privacy policy applies only to our websites, so if you click on a link to another website, you should read their privacy policy.
 
-## **Changes to our privacy policy**
+## Changes to our privacy policy
 
 JUXT keeps its privacy policy under regular review and places any updates on this web page. This privacy policy was last updated on 9 February 2023. A log of previous privacy policies will be kept under this heading if and when changes are made.
 
-## **How to contact us**
+## How to contact us
 
 If you have any questions about JUXT's privacy policy, the data we hold on you, or you would like to exercise one of your data protection rights, please do not hesitate to contact us.
 
@@ -170,6 +170,6 @@ Silbury Blvd,
 Milton Keynes MK9 2AH
 United Kingdom
 
-## **How to contact the appropriate authority**
+## How to contact the appropriate authority
 
 Should you wish to report a complaint or if you feel that JUXT has not addressed your concern in a satisfactory manner, you may contact the Information Commissioner's Office. Visit <a href='https://ico.org.uk/' target='_blank'> ico.org.uk/ </a> for more information.

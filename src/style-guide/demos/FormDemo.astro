@@ -1,0 +1,17 @@
+---
+import ContactDemo from './ContactDemo.astro'
+import MessageDemo from './MessageDemo.astro'
+import NewsletterDemo from './NewsletterDemo.astro'
+
+const demos = {
+  contact: ContactDemo,
+  message: MessageDemo,
+  newsletter: NewsletterDemo
+}
+
+type Props = { demo: keyof typeof demos }
+
+const Demo = demos[Astro.props.demo]
+---
+
+<Demo />

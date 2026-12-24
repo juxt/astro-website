@@ -5,13 +5,13 @@ import { AtIcon } from '@components/Icons'
 const {href} = Astro.props;
 ---
 <div class="flex gap-8 items-center">
-    <a href={href} target="_blank">
+    <a href={href} target={/^(mailto|tel):/.test(href) ? undefined : "_blank"}>
         <IconCircle>
             <slot name="icon">
                 <AtIcon className="w-7" />
             </slot>
         </IconCircle>
-        <div class="float-left p-3">
+        <div class="float-left p-3 text-body brand:text-body-lg">
           <slot name="default"/>
         </div>
     </a>

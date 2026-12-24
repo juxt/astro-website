@@ -1,5 +1,5 @@
 ---
-title: 'Earth Science AI startup'
+title: 'Earth science AI startup'
 subtitle: 'Helping to improve crop yields in the face of climate change'
 outcome:
   - 'JUXT developed the front-end user interface for a demanding range of mobile devices.'

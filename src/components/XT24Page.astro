@@ -30,7 +30,7 @@ const { contactSubject } = Astro.props
         <div>
           <div class='grid grid-cols-1 md:grid-cols-2 gap-1'>
             <img src='/images/XT24.png' alt='XT24 Logo' />
-            <h1 class='text-juxt text-4xl md:text-6xl font-bold uppercase'>
+            <h1 class='text-accent text-4xl md:text-6xl font-bold uppercase'>
               FinTech <br /> Conference
             </h1>
           </div>
@@ -39,15 +39,15 @@ const { contactSubject } = Astro.props
           </p>
 
           <div class='w-full pt-5 flex flex-row gap-3'>
-            <span class='sm:hidden uppercase underline text-juxt'
+            <span class='sm:hidden uppercase underline text-accent'
               ><a href='#register'>Register</a></span
             >
             <p class='sm:hidden'>|</p>
-            <span class='uppercase underline text-juxt'
+            <span class='uppercase underline text-accent'
               ><a href='#speakers'>Speakers</a></span
             >
             <p>|</p>
-            <span class='uppercase underline text-juxt'
+            <span class='uppercase underline text-accent'
               ><a href='#agenda'>Agenda</a></span
             >
           </div>
@@ -67,7 +67,7 @@ const { contactSubject } = Astro.props
         </p>
 
         <!-- Details -->
-        <h2 class='uppercase text-juxt font-semibold sm:font-normal sm:text-xl'>
+        <h2 class='uppercase text-accent font-semibold sm:font-normal sm:text-xl'>
           9 may 2024 | Unity Place | Milton Keynes
         </h2>
 
@@ -104,7 +104,7 @@ const { contactSubject } = Astro.props
           class='row-span-4 flex flex-col gap-4 bg-white p-10 text-black'
         >
           <span
-            class='text-juxt text-2xl font-semibold uppercase self-center text-center'
+            class='text-accent text-2xl font-semibold uppercase self-center text-center'
           >
             This Event is Invite-Only and Free for Attendees
           </span>
@@ -114,7 +114,7 @@ const { contactSubject } = Astro.props
              Leave us your details, and we'll get back to you.
           </p>
           <ContactUsFormXT24
-            client:only
+            client:only='preact'
             subject={contactSubject || 'XT24 RFI'}
           />
         </div>
@@ -125,7 +125,7 @@ const { contactSubject } = Astro.props
         id='speakers'
         class='flex flex-col px-5 sm:px-10 pt-5 sm:pt-10 gap-6 items-center sm:items-start'
       >
-        <h2 class='uppercase text-juxt font-semibold sm:font-normal sm:text-xl'>
+        <h2 class='uppercase text-accent font-semibold sm:font-normal sm:text-xl'>
           Speakers
         </h2>
         <div class='flex flex-wrap lg:px-10 gap-4 justify-center'>
@@ -161,7 +161,7 @@ const { contactSubject } = Astro.props
         id='agenda'
         class='flex flex-col px-5 sm:px-10 pt-10 sm:pt-20 items-center sm:items-start'
       >
-        <h2 class='uppercase text-juxt font-semibold sm:font-normal sm:text-xl'>
+        <h2 class='uppercase text-accent font-semibold sm:font-normal sm:text-xl'>
           Agenda
         </h2>
       </div>

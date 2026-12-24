@@ -1,0 +1,41 @@
+---
+import TextLink from './TextLink.astro'
+import type { LinkSurface } from './link-classes'
+
+type Props = {
+  inline?: boolean
+  arrow?: boolean
+  surface?: LinkSurface
+}
+
+const { inline = false, arrow = false, surface = 'themed' } = Astro.props
+
+const states = [
+  { name: 'Rest', props: {} },
+  { name: 'Hover', props: { showHover: true } },
+  { name: 'Keyboard focus', props: { showFocus: true } }
+]
+---
+
+<div class='flex flex-wrap gap-8'>
+  {
+    states.map(({ name, props }) => (
+      <div class='grid justify-items-start gap-2'>
+        {inline ? (
+          <p class='text-body brand:text-body-lg'>
+            Read about{' '}
+            <TextLink href='#' surface={surface} inline {...props}>
+              our work
+            </TextLink>{' '}
+            in finance.
+          </p>
+        ) : (
+          <TextLink href='#' surface={surface} arrow={arrow} {...props}>
+            Explore case studies
+          </TextLink>
+        )}
+        <span class='text-body brand:text-body-lg'>{name}</span>
+      </div>
+    ))
+  }
+</div>

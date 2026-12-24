@@ -1,4 +1,6 @@
 import { useOutsideClick } from '@utils/preactUtils'
+import LogoLockup from './brand/LogoLockup'
+import { buttonClasses, type ButtonVariant } from './brand/button-classes'
 import classNames from 'classnames'
 import { useEffect, useState } from 'preact/hooks'
 import 'preact/jsx-runtime'
@@ -8,25 +10,23 @@ type NavLinkProp = {
   label: string
   target?: string
   active?: boolean
-  style?: { normal: string; active: string }
+  buttonVariant?: ButtonVariant
 }
 
-function NavLink({ label, href, target, active, style }: NavLinkProp) {
+function NavLink({ label, href, target, active, buttonVariant }: NavLinkProp) {
   const targetProp = target ? { target } : {}
 
   return (
     <a
       {...targetProp}
-      className={classNames(
-        'transition-colors first-of-type:pt-4 xl:first-of-type:pt-0',
-        style
-          ? active
-            ? style?.active
-            : style?.normal
-          : active
-          ? 'text-juxt'
-          : 'text-white hover:text-juxt'
-      )}
+      className={
+        buttonVariant
+          ? buttonClasses(buttonVariant, { size: 'small' })
+          : classNames(
+              'transition-colors first-of-type:pt-4 xl:first-of-type:pt-0',
+              active ? 'text-accent' : 'text-white hover:text-accent'
+            )
+      }
       href={href}
     >
       {label}
@@ -37,7 +37,7 @@ function NavLink({ label, href, target, active, style }: NavLinkProp) {
 export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp[], navbarNoBg: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const ref = useOutsideClick(() => setIsMenuOpen(false))
-  const linkClasses = 'items-center gap-8 uppercase tracking-widest text-xs'
+  const menuClasses = 'items-center gap-8 text-nav'
 
   useEffect(() => {
     function updateNavBg() {
@@ -56,15 +56,15 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
 
   return (
     <nav
-      className={classNames('w-full fixed transition-all z-50 xl:py-4 h-14', {
+      className={classNames('w-full fixed transition-all z-50 h-14', {
         'bg-black': !navbarNoBg
       })}
       ref={ref}
     >
       <div className='container mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl flex flex-wrap items-center justify-between h-full'>
-        <a href='/' class='flex items-center w-40 z-10'>
-          <img src='/images/logo.svg' alt='Juxt Logo' />
-        </a>
+        <div className='z-10 flex-1 min-w-0 xl:flex-none'>
+          <LogoLockup />
+        </div>
         <button
           data-collapse-toggle='navbar-default'
           type='button'
@@ -90,14 +90,14 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
           </svg>
         </button>
         {/* desktop */}
-        <div className={classNames('hidden xl:flex', linkClasses)}>
+        <div className={classNames('hidden xl:flex', menuClasses)}>
           {navLinks.map((page) => (
             <NavLink
               href={page.href}
               label={page.label}
               target={page.target}
               active={page.active}
-              style={page.style}
+              buttonVariant={page.buttonVariant}
             />
           ))}
         </div>
@@ -106,7 +106,7 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
         <div
           className={classNames(
             'absolute left-0 flex bg-black w-full flex-col xl:hidden overflow-hidden transition-all',
-            linkClasses,
+            menuClasses,
             {
               'top-0': navbarNoBg,
               'top-14': !navbarNoBg,
@@ -122,7 +122,7 @@ export default function Navbar({ navLinks, navbarNoBg }: { navLinks: NavLinkProp
               label={page.label}
               target={page.target}
               active={page.active}
-              style={page.style}
+              buttonVariant={page.buttonVariant}
             />
           ))}
         </div>

@@ -4,26 +4,21 @@ import * as myData from '../../data/people/jdt.md'
 
 // 2. Extract the fields you are planning to use in your profile page.
 // NOTE: This won't error if properties are missing
-const { code, jobTitle, fullName } = myData.frontmatter
+const { jobTitle, fullName } = myData.frontmatter
 
 // 3. Import any components you need
-import { getImage, Image } from 'astro:assets'
 import ProfilePage from '@components/team/ProfilePage.astro'
 
-import TwoColumnSection from '@components/team/TwoColumnSection.astro'
 import GreetingSection from '@components/team/GreetingSection.astro'
-import QuoteSection from '@components/team/QuoteSection.astro'
 import LatestBlogsSection from '@components/team/LatestBlogsSection.astro'
-import ResourceCollectionSection from '@components/team/ResourceCollectionSection.astro'
 import ContactSection from '@components/team/ContactSection.astro'
-import ResourceItem from '@components/team/ResourceItem.astro'
-import SmallTitle from '@components/team/SmallTitle.astro'
 import SimpleColumn from '@components/team/SimpleColumn.astro'
 import FeatureSection from '@components/team/FeatureSection.astro'
 import FeatureText from '@components/team/FeatureText.astro'
 import FeatureYouTube from '@components/team/FeatureYouTube.astro'
 import AssetImage from '@components/team/AssetImage.astro'
 import MeetOtherExecs from '@components/team/MeetOtherExecs.astro'
+import Button from '@components/brand/Button.astro'
 
 description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on open source tools and software trends. Learn about his expertise in data-intensive applications, information architecture, and database technologies."
 ---
@@ -48,7 +43,7 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
     <FeatureText
       title='UPDATE Considered Harmful'
       subtitle="Jeremy's talk at JUXT 10-year party, May 2023"
-      bgColor='yellow'
+      bgColor='light'
     >
       <SimpleColumn>
         <p>
@@ -73,7 +68,7 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
     <FeatureText
       title='Columnar Data — The Future of Efficient Data Analytics'
       subtitle="Jeremy's on-demand webinar, October 2023"
-      bgColor='yellow'
+      bgColor='light'
     >
       <SimpleColumn>
         <p>
@@ -95,7 +90,7 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
   </FeatureSection>
 
   <FeatureSection flip={true} shrinkMobile={false}>
-    <FeatureText title='Technology Roundtable with Jeremy' bgColor='yellow'>
+    <FeatureText title='Technology roundtable with Jeremy' bgColor='light'>
       <SimpleColumn>
         <p>
           Looking to explore new tech with your team? Let Jeremy take you on a
@@ -106,12 +101,7 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
           recent advances in data and cloud infrastructure.
         </p>
         <div class='pt-10 flex flex-col items-center'>
-          <a
-            class='bg-zinc-800 hover:bg-zinc-600 px-4 py-3 text-white rounded-sm'
-            href='/jdt-tech-roundtable'
-          >
-            More Info
-          </a>
+          <Button href='/jdt-tech-roundtable'>More info</Button>
         </div>
       </SimpleColumn>
     </FeatureText>
@@ -172,8 +162,8 @@ description: "Meet Jeremy Taylor, JUXT's product expert and trusted advisor on o
 -->
 
   <LatestBlogsSection
-    bgColor='orange'
-    title="Jeremy's Recent Content"
+    bgColor='light'
+    title="Jeremy's recent content"
     {...myData.frontmatter}
   />
 

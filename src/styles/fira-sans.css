@@ -1,0 +1,16 @@
+/*
+ * The site's font. Layout.astro loads it for every page and astro.config.ts
+ * loads it for the style guide, so the weights are listed only here.
+ * 200 is for `font-extralight` (and `font-thin`, which falls back to it) on
+ * pages not yet moved to the brand type scale.
+ */
+@import '@fontsource/fira-sans/200.css';
+@import '@fontsource/fira-sans/300.css';
+@import '@fontsource/fira-sans/300-italic.css';
+@import '@fontsource/fira-sans/400.css';
+@import '@fontsource/fira-sans/400-italic.css';
+@import '@fontsource/fira-sans/500.css';
+@import '@fontsource/fira-sans/600.css';
+@import '@fontsource/fira-sans/700.css';
+@import '@fontsource/fira-sans/700-italic.css';
+@import '@fontsource/fira-sans/800.css';

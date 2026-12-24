@@ -4,7 +4,9 @@ import { Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
 import podcastImage from '../assets/site/podcast-clojure-in.jpg'
 import { ClojureInBlogs } from '@components/ClojureInBlogs'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Section from '@components/Section.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import { Blog, Person } from '@utils/types'
 import { parseBlogs } from '@utils/common'
 import Layout from '@layouts/Layout.astro'
@@ -110,26 +112,26 @@ const finalResources = await parseBlogs({
       style={{ backgroundImage: `url(${clojureInPicture})` }}
     >
       <div
-        class='flex justify-center md:justify-start text-center md:text-left items-end md:items-end h-full mx-auto px-4 sm:px-12 2xl:px-0 max-w-7xl pb-10'
+        class='flex justify-center md:justify-start text-center md:text-left items-end md:items-end h-full mx-auto max-w-page px-6 brand:px-12 pb-10'
       >
         <h1
-          class='text-white drop-shadow-lg shadow-black tracking-widest leading-snug font-sans text-4xl md:text-6xl lg:text-8xl'
+          class='text-white drop-shadow-lg shadow-black text-headline brand:text-headline-lg'
         >
           Clojure In
         </h1>
       </div>
     </div>
 
-    <Section className='py-4'>
+    <Section className='py-[88px] brand:py-[112px]'>
       <div class='flex flex-col gap-10 text-white lg:w-2/3'>
-        <h1 class='text-lg font-semibold'>
+        <p class='text-lead brand:text-lead-lg font-semibold brand:font-semibold'>
           Innovative companies across the world - from global enterprises to
           disruptive startups - are using Clojure for two separate, but equally
           important, reasons: to elegantly design products, and to ship them
           faster. These are their stories.
-        </h1>
+        </p>
         <div>
-          <div class='text-lg font-extralight'>
+          <div class='text-body brand:text-body-lg'>
             In these interviews, CTOs and Tech Leads give us a unique
             inside-view into development processes across a wide range of
             industries, as they share the challenges, issues, benefits and
@@ -145,21 +147,21 @@ const finalResources = await parseBlogs({
       </div>
     </Section>
 
-    <Section className='py-4'>
+    <Section className='pb-[88px] brand:pb-[112px]'>
       <ClojureInBlogs
-        client:only
+        client:only='preact'
         sortedBlogs={sortedBlogs}
         industries={industryValues}
       />
     </Section>
-    <Section>
-      <h2 class='font-medium text-3xl text-white py-8'>
-        Additional Resources:
-      </h2>
+    <Section className='py-[88px] brand:py-[112px]'>
+      <SectionHeading class='text-white pb-8'>
+        Additional resources:
+      </SectionHeading>
       <div class='flex flex-col gap-10'>
-        <h5 class='font-extralight text-2xl text-white'>Podcast</h5>
+        <h3 class='text-subheading brand:text-subheading-lg text-white'>Podcast</h3>
         <div
-          class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10 text-white'
+          class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10 text-white'
         >
           {
             podcasts.map((podcast) => {
@@ -169,7 +171,7 @@ const finalResources = await parseBlogs({
                   target='_blank'
                   class='flex flex-col justify-between gap-3 hover:underline'
                 >
-                  <div class='text-lg'> {podcast.title}</div>
+                  <div class='text-body brand:text-body-lg'> {podcast.title}</div>
                   <Image
                     alt='image'
                     width={600}
@@ -182,40 +184,24 @@ const finalResources = await parseBlogs({
             })
           }
         </div>
-        <a
-          href='https://pod.link/juxtcast'
-          target='_blank'
-          class='text-white text-lg hover:underline flex justify-end items-center gap-2 pb-10'
-        >
-          To all JUXT Cast episodes
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke-width='1.5'
-            stroke='currentColor'
-            class='w-6 h-6'
-          >
-            <path
-              stroke-linecap='round'
-              stroke-linejoin='round'
-              d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-          </svg>
-        </a>
-        <h5 class='font-extralight text-2xl text-white'>Blog Posts</h5>
+        <div class='flex justify-end pb-10 text-white'>
+          <TextLink href='https://pod.link/juxtcast' target='_blank' arrow>
+            To all JUXT Cast episodes
+          </TextLink>
+        </div>
+        <h3 class='text-subheading brand:text-subheading-lg text-white'>Blog posts</h3>
         <div
-          class='grid md:grid-cols-[repeat(2,_24rem)] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
+          class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
         >
           {
             finalResources.map((blog) => {
               return (
                 <a
                   href={`/blog/${blog.href}`}
-                  target='_blank'
                   class='bg-white p-4 flex flex-col gap-4 justify-between text-black'
                 >
-                  <div class='text-xl'>{blog.title}</div>
-                  <div class='font-light'>{blog.description}</div>
+                  <div class='text-lead brand:text-lead-lg'>{blog.title}</div>
+                  <div class='text-body brand:text-body-lg'>{blog.description}</div>
                   <div class='flex gap-4 items-end'>
                     <img
                       class='w-20 h-20 object-cover'
@@ -237,25 +223,11 @@ const finalResources = await parseBlogs({
           }
         </div>
 
-        <a
-          href='/blog/?category=clojure'
-          class='text-white text-lg hover:underline flex justify-end items-center gap-2 pb-10'
-        >
-          To all Clojure blog posts
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke-width='1.5'
-            stroke='currentColor'
-            class='w-6 h-6'
-          >
-            <path
-              stroke-linecap='round'
-              stroke-linejoin='round'
-              d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-          </svg>
-        </a>
+        <div class='flex justify-end pb-10 text-white'>
+          <TextLink href='/blog/?category=clojure' arrow>
+            To all Clojure blog posts
+          </TextLink>
+        </div>
       </div>
     </Section>
   </main>

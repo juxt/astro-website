@@ -1,5 +1,5 @@
 ---
-title: 'Major US Investment Bank'
+title: 'Major US investment bank'
 subtitle: 'Bitemporal queries on a K/V store'
 outcome:
   - 'JUXT was brought in to help solve the problem of adding complex queries on an existing K/V store containing billions of assets and positions.'

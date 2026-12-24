@@ -5,6 +5,8 @@ import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
 import { Person } from '@utils/types'
 import Layout from '@layouts/Layout.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 import ValueItem from '@components/team/ValueItem.astro'
 import FeaturedEngineer from '@components/team/FeaturedEngineer.astro'
@@ -49,20 +51,20 @@ var people = (
       }}
     />
 
-    <Section className='bg-black text-white py-16'>
-      <p class='text-xl md:text-2xl text-justify font-extralight'>
+    <Section className='bg-black text-white py-[88px] brand:py-[112px]'>
+      <p class='text-lead brand:text-lead-lg text-justify'>
         With 593 years of combined software engineering experience, you know
         you're getting the best team to get your project off the ground
       </p>
     </Section>
 
-    <Section className='text-white py-20'>
-      <div class='px-10 xl:px-32 flex flex-col gap-12'>
+    <Section className='text-white py-[88px] brand:py-[112px]'>
+      <div class='flex flex-col gap-12'>
         <div class='flex justify-center'>
-          <h2 class='text-4xl font-bold'>Engine Room</h2>
+          <SectionHeading>Engine room</SectionHeading>
         </div>
 
-        <div class='lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16'>
+        <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-16'>
           <FeaturedEngineer
             {...people['jon']}
             square={false}
@@ -174,17 +176,19 @@ var people = (
         </div>
 
         <div>
-          <p class='text-2xl text-center pb-4'>...and many more.</p>
-          <p class='text-2xl text-center hover:text-juxt transition-colors'>
-            <a href='#contact'>Get in touch to build your dream team.</a>
+          <p class='text-lead brand:text-lead-lg text-center pb-4'>...and many more.</p>
+          <p class='text-lead brand:text-lead-lg text-center'>
+            <TextLink href='#contact' inline>
+              Get in touch to build your dream team.
+            </TextLink>
           </p>
         </div>
 
         <div class='flex justify-center pt-8'>
-          <h2 class='text-4xl font-bold'>Control Tower</h2>
+          <SectionHeading>Control tower</SectionHeading>
         </div>
 
-        <div class='px-32 grid grid-cols-1 md:grid-cols-2 gap-24'>
+        <div class='grid grid-cols-1 md:grid-cols-2 gap-24'>
           {
             ['maw', 'aby', 'emt', 'sop'].map((code, idx) => (
               <FeaturedSupport idx={idx} {...people[code]} />
@@ -194,10 +198,10 @@ var people = (
       </div>
     </Section>
 
-    <Section className='bg-black py-20 text-white'>
+    <Section className='bg-black py-[88px] brand:py-[112px] text-white'>
       <div class='grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
-          <h2 class='text-3xl md:text-4xl'>Simplicity Delivers Results</h2>
+          <SectionHeading>Simplicity delivers results</SectionHeading>
         </div>
         <div class='flex flex-col gap-4'>
           <ValueItem number='V' title='Vision'>
@@ -205,41 +209,41 @@ var people = (
             fashions. But we prefer to make conservative decisions that optimize
             the longer-term.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
 
           <ValueItem number='A' title='Authenticity'>
             We are honest. We have in-depth knowledge and understanding of the
             systems we build and support. We are self-reliant and able to speak
             from the facts.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
 
           <ValueItem number='L' title='Leverage'>
             Rather than picking "the best tool for the job", we choose to master
             a small number of powerful and composable tools, applicable in a
             broad range of situations.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
 
           <ValueItem number='U' title='Understanding'>
             We take time to understand a problem or domain in depth, rather than
             jumping to quick fixes and rushing to a temporary solution.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
 
           <ValueItem number='E' title='Excellence'>
             We strive to meet the highest standards in ourselves and our
             creations. We meet deadlines, respect budgets, communicate clearly,
             and deliver the highest-quality software.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
 
           <ValueItem number='S' title='Simplicity'>
             We take time to untangle separate concerns. We erect defenses
             against the creeping complexity that starves projects of their
             agility. Simplicity underpins all the values above.
           </ValueItem>
-          <hr class='border-b-0 border-[#b76330]' />
+          <hr class='border-b-0 border-accent' />
         </div>
       </div>
     </Section>
@@ -267,43 +271,46 @@ var people = (
       />
     </GallerySection>
 
-    <Section className='py-10 md:py-20 text-white'>
-      <h2 id='contact' class='pb-4 text-3xl md:text-4xl'>Let's talk</h2>
+    <Section className='py-[88px] brand:py-[112px] text-white'>
+      <div id='contact'>
+        <SectionHeading class='pb-4'>Let's talk</SectionHeading>
+      </div>
       <div class='py-10 grid grid-cols-1 md:grid-cols-2 gap-10'>
         <div>
           <ContactUsForm
-            client:only
+            client:only='preact'
             subject='New contact submission from about us page.'
+            linkSurface='dark'
           />
         </div>
 
         <div class='flex flex-col gap-4 text-center md:text-right'>
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Head Office</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Head office</h3>
             </div>
-            <p class='font-light'>2 Pear Tree Court</p>
-            <p class='font-light'>London, EC1R 0DS</p>
-            <p class='font-light'>United Kingdom</p>
+            <p class='text-body brand:text-body-lg'>2 Pear Tree Court</p>
+            <p class='text-body brand:text-body-lg'>London, EC1R 0DS</p>
+            <p class='text-body brand:text-body-lg'>United Kingdom</p>
           </div>
 
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Email</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Email</h3>
             </div>
-            <p class='font-light'>For all general enquiries,</p>
-            <p class='font-light'>
-              please email: <a href='mailto:info@juxt.pro' class='font-medium'
-                >info@juxt.pro</a
-              >
+            <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
+            <p class='text-body brand:text-body-lg'>
+              please email: <TextLink href='mailto:info@juxt.pro' class='font-medium' inline
+              >info@juxt.pro</TextLink
+            >
             </p>
           </div>
 
           <div>
             <div class='flex justify-center md:justify-end'>
-              <h3 class='text-3xl font-light'>Phone</h3>
+              <h3 class='text-subheading brand:text-subheading-lg'>Phone</h3>
             </div>
-            <p class='font-light'>
+            <p class='text-body brand:text-body-lg'>
               Call us at: <span class='whitespace-nowrap'
                 >+44 (0) 333 93 98 309</span
               >

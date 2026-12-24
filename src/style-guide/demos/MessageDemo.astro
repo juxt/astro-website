@@ -1,0 +1,16 @@
+---
+import Button from '../../components/brand/Button.astro'
+import SectionHeading from '../../components/brand/SectionHeading.astro'
+import { Field } from '../../components/brand/Field'
+import { fieldStackClasses } from '../../components/brand/field-classes'
+---
+
+<div class='grid gap-4 max-w-md'>
+  <SectionHeading>Contact us</SectionHeading>
+  <div class={fieldStackClasses}>
+    <Field label='Name' required />
+    <Field label='Email' type='email' required />
+    <Field label='How can we help?' multiline rows={4} required />
+  </div>
+  <Button class='justify-self-end'>Send</Button>
+</div>

@@ -27,6 +27,7 @@ export type Blog = {
   author: string
   person: Person
   category: string
+  tags?: string[]
   slug: string
   href: string
   heroImage: string

@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 const inputProps = {
   type: 'text',
   className:
-    'flex-grow-1 bg-gray-50 border border-juxt text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
+    'flex-grow-1 bg-gray-50 border border-accent text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full py-2.5 px-2.5'
 }
 
 export default function ContactUsFormXT24(props) {
@@ -145,7 +145,7 @@ export default function ContactUsFormXT24(props) {
               type='submit'
               value='Submit'
               disabled={isSubmitting}
-              className='bg-black px-4 py-2 text-white hover:bg-orange-100 hover:text-juxt font-bold shadow rounded-full cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-sm w-full'
+              className='bg-black px-4 py-2 text-white hover:bg-orange-100 hover:text-accent font-bold shadow rounded-full cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-sm w-full'
             />
           </div>
           <div class='flex-grow' style='min-height: 10px;'></div>

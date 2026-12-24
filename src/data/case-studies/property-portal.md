@@ -1,5 +1,5 @@
 ---
-title: 'Leading Property Portal'
+title: 'Leading property portal'
 subtitle: 'To deliver a viable competitor to the UK’s property portal duopoly in just 9 months'
 outcome:
   - 'JUXT led development of the OnTheMarket.com platform which was launched in 2015, on time and on budget.'

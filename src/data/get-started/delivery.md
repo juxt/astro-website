@@ -1,5 +1,5 @@
 ---
-title: 'Delivery Process and Methodology at JUXT'
+title: 'Delivery process and methodology at JUXT'
 image: 'services-delivery.jpg'
 weight: 3
 direction: 'right'

@@ -1,5 +1,5 @@
 ---
-title: 'Commodity Trading'
+title: 'Commodity trading'
 tech:
   - 'Cloud'
   - 'AG Grid'

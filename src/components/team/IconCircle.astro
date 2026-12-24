@@ -1,5 +1,12 @@
 ---
+const { href, ...attrs } = Astro.props
+const Tag = href ? 'a' : 'div'
 ---
-<div class="rounded-full bg-amber-500 w-8 h-8 flex place-content-center relative float-left" {...Astro.props}>
-    <slot />
-</div>
+
+<Tag
+  href={href}
+  class='rounded-full bg-amber-500 w-8 h-8 flex place-content-center relative float-left'
+  {...attrs}
+>
+  <slot />
+</Tag>

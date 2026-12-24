@@ -59,7 +59,10 @@ function rehypeExternalLinks() {
         if (typeof href === 'string' && !href.startsWith('#')) {
           try {
             const url = new URL(href, PRODUCTION_SITE_URL)
-            if (url.host !== 'juxt.pro') {
+            if (
+              /^https?:$/.test(url.protocol) &&
+              !['juxt.pro', 'www.juxt.pro'].includes(url.host)
+            ) {
               node.properties.target = '_blank'
               node.properties.rel = 'noopener noreferrer'
             }
@@ -72,9 +75,23 @@ function rehypeExternalLinks() {
   }
 }
 
-const FIRA_SANS = ['300', '300-italic', '400', '400-italic', '500', '600', '700', '700-italic', '800'].map(
-  (weight) => `@fontsource/fira-sans/${weight}.css`
-)
+// An AI radar page's banner holds its h1, so the Markdown headings move down a
+// level here: the Markdown can't change, being also the source of the PDF. The
+// overview has only its `#` title to move.
+function rehypeDemoteRadarHeadings() {
+  return (tree, file) => {
+    const [, page] = file.path?.split('/src/pages/ai-radar/') ?? []
+    if (!page) return
+    const levels = page === 'index.mdx' ? /^h1$/ : /^h[1-5]$/
+    function visit(node) {
+      if (node.type === 'element' && levels.test(node.tagName)) {
+        node.tagName = `h${Number(node.tagName[1]) + 1}`
+      }
+      if (node.children) node.children.forEach(visit)
+    }
+    visit(tree)
+  }
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -90,7 +107,7 @@ export default defineConfig({
       title: 'JUXT style guide',
       head: './src/style-guide/Head.astro',
       home: './src/style-guide/Home.astro',
-      css: FIRA_SANS
+      css: ['./src/styles/fira-sans.css']
     }),
     sitemap({
       filter: (page) => {
@@ -156,7 +173,8 @@ export default defineConfig({
             ]
           }
         ],
-        rehypeExternalLinks
+        rehypeExternalLinks,
+        rehypeDemoteRadarHeadings
       ]
     })
   },

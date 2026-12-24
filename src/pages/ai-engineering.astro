@@ -1,9 +1,11 @@
 ---
+import type { MarkdownInstance } from 'astro'
 import { getImage } from 'astro:assets'
 import Banner from '@components/Banner.astro'
-import Clickable from '@components/Clickable.astro'
 import ContactUsMini from '@components/ContactUsMini'
 import Section from '@components/Section.astro'
+import Button from '@components/brand/Button.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import Layout from '@layouts/Layout.astro'
 
 type PhaseProps = {
@@ -11,16 +13,15 @@ type PhaseProps = {
   image: string
   direction?: 'left' | 'right' | 'center'
   weight: number
-  content: string
 }
 
-const phases = Object.values(import.meta.glob<PhaseProps>('../data/ai-engineering/*.md', { eager: true }))
+const phases = Object.values(import.meta.glob<MarkdownInstance<PhaseProps>>('../data/ai-engineering/*.md', { eager: true }))
 
 const phasesParsed = phases
   .sort((a, b) => a.frontmatter.weight - b.frontmatter.weight)
   .map((phase) => ({
     ...phase.frontmatter,
-    content: phase.compiledContent()
+    Content: phase.Content
   }))
 
 const bannerPicture = await getImage({
@@ -34,31 +35,29 @@ const bannerPicture = await getImage({
 <Layout navbar title='AI Engineering'>
   <main>
     <Banner
-      text='AI Engineering'
+      text='AI engineering'
       style={{
         backgroundPosition: 'center',
         backgroundImage: `url(${bannerPicture})`
       }}
     />
-    <Section className='bg-gray-900 py-12 text-white'>
-      <h2 class='text-xl md:text-2xl font-extralight'>
+    <Section
+      className='bg-gray-900 py-[88px] brand:py-[112px] text-white'
+    >
+      <p class='text-lead brand:text-lead-lg'>
         AI-assisted development is moving from experimentation to enterprise
-        adoption. We help engineering teams introduce it with rigour, measure its
-        impact with credible metrics, and scale it to deliver concrete outcomes.
-      </h2>
+        adoption. We help engineering teams introduce it with rigour, measure
+        its impact with credible metrics, and scale it to deliver concrete
+        outcomes.
+      </p>
       <div
         class='pt-16 flex flex-col items-center sm:items-start sm:flex-row flex-wrap gap-6'
       >
         {
           phasesParsed.map((phase, idx) => (
-            <Clickable>
-              <a
-                href={`#${idx}`}
-                class='capitalize block py-1.5 px-1.5 text-2xl'
-              >
-                {phase.title}
-              </a>
-            </Clickable>
+            <Button variant='outline' href={`#${idx}`}>
+              {phase.title}
+            </Button>
           ))
         }
       </div>
@@ -76,19 +75,19 @@ const bannerPicture = await getImage({
           return (
             <Section
               id={`${idx}`}
-              className={`${isDark ? 'bg-black text-white' : ''} py-28`}
+              className={`${isDark ? 'bg-black text-white' : ''} py-[88px] brand:py-[112px]`}
             >
               <div
                 class={`flex items-center xl:items-start gap-16 ${sectionStyle}`}
               >
                 <div class='md:w-2/3 xl:w-1/2'>
-                  <h2 class='text-5xl font-light pb-8'>{phase.title}</h2>
+                  <SectionHeading class='pb-8'>{phase.title}</SectionHeading>
                   <div class='flex flex-col gap-8'>
                     <div
-                      class='flex [&_li]:list-disc flex-col gap-6 text-lg font-extralight'
-                      {/* eslint-disable-next-line */}
-                      set:html={phase.content}
-                    />
+                      class='flex [&_li]:list-disc flex-col gap-6 text-body brand:text-body-lg'
+                    >
+                      <phase.Content />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -97,7 +96,7 @@ const bannerPicture = await getImage({
         })
       }
     </div>
-    <Section className='pt-28'>
+    <Section className='py-[88px] brand:py-[112px]'>
       <ContactUsMini />
     </Section>
   </main>

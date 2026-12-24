@@ -7,6 +7,8 @@
  *
  * Key words are bolded only here, never in titles. See /style-guide.
  */
+import { sectionHeadingClasses } from './section-heading-classes'
+
 type Props = {
   as?: 'h1' | 'h2' | 'h3'
   class?: string
@@ -16,12 +18,7 @@ const { as: Tag = 'h2', class: className } = Astro.props
 ---
 
 <Tag
-  class:list={[
-    // `block` overrides the site-wide `display: flex` on headings in
-    // public/styles/tailwind.css, which would split the bold words apart.
-    'block font-brand text-section brand:text-section-lg [&_strong]:font-bold [&_b]:font-bold',
-    className
-  ]}
+  class:list={[sectionHeadingClasses, className]}
 >
   <slot />
 </Tag>

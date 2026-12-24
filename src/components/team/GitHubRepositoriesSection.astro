@@ -1,12 +1,12 @@
 ---
-import { getImage, Image } from 'astro:assets'
 import Section from '@components/team/Section.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 
-const { name, title } = Astro.props;
+const { title } = Astro.props;
 ---
-<Section bgColor="yellow" className="py-20" {...Astro.props}>
+<Section bgColor="light" className="py-[88px] brand:py-[112px]" {...Astro.props}>
   <div class="flex flex-col pb-7">
-    <h3 class="text-2xl font-medium">{ title || "GitHub Repositories"}</h3>
+    <SectionHeading>{ title || "GitHub repositories"}</SectionHeading>
   </div>
   <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
     <slot/>

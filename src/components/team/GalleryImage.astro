@@ -1,6 +1,13 @@
 ---
 import AssetImage from '@components/team/AssetImage.astro'
 
+import type { ComponentProps } from 'astro/types'
+
+type Props = ComponentProps<typeof AssetImage> & {
+  imgClass?: string
+  className?: string
+}
+
 const { imgClass, className } = Astro.props;
 ---
 <div class={"flex flex-1 justify-center items-center " + className}>

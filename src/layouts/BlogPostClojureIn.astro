@@ -2,6 +2,10 @@
 import { getImage, Image } from 'astro:assets'
 import { MarkdownInstance } from 'astro'
 import '../blog.css'
+import { blogProseClasses } from '@components/blog-prose-classes'
+import Button from '@components/brand/Button.astro'
+import TextLink from '@components/brand/TextLink.astro'
+import SectionHeading from '@components/brand/SectionHeading.astro'
 import DraftBanner from '@components/DraftBanner'
 import SocialShare from '../components/SocialShare.astro'
 import { Blog, BlogSummary, Person } from '@utils/types'
@@ -120,7 +124,7 @@ const enrichedFinalBlogs = await parseBlogs({
 })
 
 const blogHref = Astro.url.href
-const shareIconStyle = 'fill-white hover:fill-juxt transition-colors'
+const shareIconStyle = 'fill-white hover:fill-accent transition-colors'
 
 const heroImageFilename = `${heroImage.split('.').slice(0, -1)}`
 
@@ -202,25 +206,25 @@ const clojureInPicture = await getImage({
     <div class='relative z-10 flex justify-center w-full'>
       <div class='flex flex-col gap-2 w-2/3'>
         <h1
-          class='text-white font-extrabold drop-shadow-lg shadow-black tracking-widest font-sans text-4xl md:text-5xl xl:text-6xl'
+          class='text-headline brand:text-headline-lg text-white drop-shadow-lg shadow-black'
         >
           {title}
         </h1>
         <h2
-          class='text-white drop-shadow-lg shadow-black tracking-widest font-sans text-2xl md:text-3xl lg:text-4xl'
+          class='text-lead brand:text-lead-lg text-white drop-shadow-lg shadow-black'
           data-pagefind-meta='description'
         >
           {description}
         </h2>
-        <div class='text-white font-thin'>
+        <div class='text-body brand:text-body-lg text-white'>
           {formatDate(publishedDate)}
         </div>
       </div>
     </div>
   </div>
   <div class='bg-gradient-to-b from-black to-blue-950 pb-2 flex justify-center'>
-    <div class='flex flex-col w-2/3 pt-8 gap-2'>
-      <div class='text-white uppercase'>
+    <div class='flex flex-col w-2/3 pt-8 gap-2 text-body brand:text-body-lg text-white'>
+      <div class='text-white text-lead brand:text-lead-lg'>
         {quote}
       </div>
       <SocialShare
@@ -229,9 +233,9 @@ const clojureInPicture = await getImage({
         shareIconStyle={shareIconStyle}
         containerClass='flex gap-2'
       />
-      <a href='mailto:info@juxt.pro' class='text-white underline'>
+      <TextLink href='mailto:info@juxt.pro' inline>
         Contact us to share your story
-      </a>
+      </TextLink>
     </div>
   </div>
 
@@ -248,31 +252,25 @@ const clojureInPicture = await getImage({
   <DraftBanner draft={draft} pageName='Blog' />
   <main class='transition-colors dark:bg-gray-900'>
     <article
-      class='px-4 py-20 lg:px-0 mx-auto prose prose-a:text-juxt hover:prose-a:text-black prose-a:transition-colors dark:prose-invert dark:hover:prose-a:text-white'
+      class:list={['px-4 py-20 lg:px-0', blogProseClasses]}
       data-pagefind-body
     >
       <slot />
     </article>
     <div class='flex flex-col items-center bg-slate-800 w-full gap-4 py-10'>
-      <div class='text-3xl text-white text-center font-bold'>
-        Feeling inspired?
-      </div>
-      <div class='text-3xl text-white text-center font-bold pb-4'>
-        Share your Clojure story with us!
-      </div>
-      <a
-        href='mailto:info@juxt.pro'
-        class='bg-white py-3 px-28 text-slate-800 font-semibold'
-      >
-        Contact Us
-      </a>
+      <SectionHeading class='px-4 text-white text-center pb-4'>
+        Feeling inspired?<br />Share your Clojure story with us!
+      </SectionHeading>
+      <Button href='mailto:info@juxt.pro'>Contact us</Button>
     </div>
 
-    <Section className='bg-gradient-to-b from-black to-slate-900'>
-      <div class='py-10'>
+    <Section
+      className='bg-gradient-to-b from-black to-slate-900 py-[88px] brand:py-[112px]'
+    >
+      <div>
         <div class='mx-auto flex flex-col gap-10' style='max-width: 80ch;'>
-          <div class='text-5xl text-white font-bold'>Further Reading</div>
-          <div class='text-xl text-white font-light pb-4'>
+          <SectionHeading class='text-white'>Further reading</SectionHeading>
+          <div class='text-lead brand:text-lead-lg text-white pb-4'>
             If you enjoyed this article, here are two more Clojure success
             stories
           </div>
@@ -290,14 +288,14 @@ const clojureInPicture = await getImage({
                       class='group cursor-pointer justify-end flex flex-col gap-4'
                     >
                       <div class='text-white flex flex-col justify-between'>
-                        <h3 class='text-lg font-semibold'>
+                        <h3 class='text-lead brand:text-lead-lg font-semibold brand:font-semibold'>
                           {location}: <br />
                           {title}
                         </h3>
-                        <h5 class='font-extralight'>{blog.description}</h5>
+                        <p class='text-body brand:text-body-lg'>{blog.description}</p>
                       </div>
                       <img class='' alt='blog' src={blog.heroImage} />
-                      <div class='text-white font-semibold flex gap-2 items-center '>
+                      <div class='text-white text-body brand:text-body-lg font-semibold brand:font-semibold flex gap-2 items-center'>
                         Read more
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
@@ -322,13 +320,10 @@ const clojureInPicture = await getImage({
             }
           </div>
         </div>
-        <div class='py-6 flex justify-center'>
-          <a
-            href='/clojure-in/'
-            class='bg-white py-3 px-28 text-slate-800 font-semibold text-center'
-          >
-            Back to Clojure In Homepage
-          </a>
+        <div class='py-6 flex justify-center text-white'>
+          <Button variant='outline' href='/clojure-in/'>
+            Back to Clojure In homepage
+          </Button>
         </div>
       </div>
     </Section>
