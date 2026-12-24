@@ -205,24 +205,24 @@ const clojureInPicture = await getImage({
     <div class='relative z-10 flex justify-center w-full'>
       <div class='flex flex-col gap-2 w-2/3'>
         <h1
-          class='font-brand text-headline brand:text-headline-lg text-white drop-shadow-lg shadow-black'
+          class='text-headline brand:text-headline-lg text-white drop-shadow-lg shadow-black'
         >
           {title}
         </h1>
         <h2
-          class='font-brand text-lead brand:text-lead-lg text-white drop-shadow-lg shadow-black'
+          class='text-lead brand:text-lead-lg text-white drop-shadow-lg shadow-black'
           data-pagefind-meta='description'
         >
           {description}
         </h2>
-        <div class='font-brand text-body brand:text-body-lg text-white'>
+        <div class='text-body brand:text-body-lg text-white'>
           {formatDate(publishedDate)}
         </div>
       </div>
     </div>
   </div>
   <div class='bg-gradient-to-b from-black to-blue-950 pb-2 flex justify-center'>
-    <div class='flex flex-col w-2/3 pt-8 gap-2 font-brand text-body brand:text-body-lg'>
+    <div class='flex flex-col w-2/3 pt-8 gap-2 text-body brand:text-body-lg'>
       <div class='text-white text-lead brand:text-lead-lg'>
         {quote}
       </div>
@@ -249,7 +249,7 @@ const clojureInPicture = await getImage({
   />
 
   <DraftBanner draft={draft} pageName='Blog' />
-  <main class='font-brand transition-colors dark:bg-gray-900'>
+  <main class='transition-colors dark:bg-gray-900'>
     <article
       class:list={['px-4 py-20 lg:px-0', blogProseClasses]}
       data-pagefind-body

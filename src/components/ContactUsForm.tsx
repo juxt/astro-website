@@ -123,7 +123,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
 
   const statusTitleClasses = isDark
     ? 'text-2xl font-light mb-3'
-    : 'font-brand text-subheading brand:text-subheading-lg mb-3'
+    : 'text-subheading brand:text-subheading-lg mb-3'
 
   const statusTextClasses = isDark
     ? 'font-light'

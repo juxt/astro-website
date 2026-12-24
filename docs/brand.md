@@ -11,11 +11,11 @@ Each brand component has its story next to it: `Button.astro` → `Button.storie
 Build from the brand components and tokens, never from copies or raw values:
 
 - Components: `src/components/brand/` — `Button`, `Field`, `SectionHeading`, `FooterHeading`, `LogoLockup`, `Pagination`, `TextLink`. Preact can't render the Astro ones, so it takes their classes from `buttonClasses()`, `linkClasses()` and `sectionHeadingClasses`.
-- Tokens: `tailwind.config.cjs` holds the colour roles, `font-brand`, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
-- The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white font-brand`.
+- Tokens: `tailwind.config.cjs` holds the colour roles, the font, the type sizes and the `brand:` variant. Values live there; this file says when to use each.
+- The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
-- `Section` and `Banner` take a `brand` prop for this width and the main headline size. Pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
+- `Banner` already uses this width and the main headline size. `Section` takes a `brand` prop for this width: pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
 
 ## Colour roles
 
@@ -41,7 +41,7 @@ The blog and the AI Radar pages have two themes, with a switch that remembers th
 
 ## Type
 
-Font: Fira Sans, loaded on every page and the default; brand components name it with `font-brand`.
+Font: Fira Sans, loaded on every page and the default.
 
 Sizes come in pairs: the small size by default, the large size above 1000px wide through the `brand:` variant. Always write both. The sizes and the single jump at 1000px are copied from Grid Dynamics' live site; if theirs change, follow them rather than tuning ours.
 

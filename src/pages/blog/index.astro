@@ -38,11 +38,10 @@ const blogBannerPicture = await getImage({
 <Layout navbar title='Blog'>
   <div class='bg-gray-900 mt-10 flex flex-col items-center relative'>
     <Banner
-      brand
       text='Blog'
       style={{ backgroundImage: `url(${blogBannerPicture})` }}
     />
-    <div class="my-10 flex flex-col items-center gap-10 font-brand">
+    <div class="my-10 flex flex-col items-center gap-10">
       { import.meta.env.PROD && <BlogIndex client:only='preact' /> }
       {
         // The reason for this is that pagefind requires the fully built, static site to build it's indexes

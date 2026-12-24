@@ -1,5 +1,4 @@
-export const fieldLabelClasses =
-  'flex flex-col gap-1 min-w-0 font-brand text-xs text-left'
+export const fieldLabelClasses = 'flex flex-col gap-1 min-w-0 text-xs text-left'
 
 export const fieldStackClasses = 'grid gap-y-8'
 
