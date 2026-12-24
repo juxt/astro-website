@@ -1,4 +1,6 @@
-export const fieldLabelClasses = 'flex flex-col gap-1 min-w-0 text-xs text-left'
+// No `gap`: password managers insert elements beside an input, and each one
+// would add a gap, so fields would move as the extension's icon does.
+export const fieldLabelClasses = 'flex flex-col min-w-0 text-xs text-left'
 
 export const fieldStackClasses = 'grid gap-y-8'
 

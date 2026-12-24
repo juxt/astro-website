@@ -29,7 +29,7 @@ export const Field = forwardRef(function Field(
 
   return (
     <label className={`${fieldLabelClasses} ${className}`}>
-      <span>
+      <span className='mb-1'>
         {label}
         {required && <span aria-hidden='true'>*</span>}
       </span>
