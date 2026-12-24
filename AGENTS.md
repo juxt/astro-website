@@ -12,21 +12,31 @@ Comment only what the code can't say: a reason, a constraint or a trap. Don't re
 
 ## Screenshots
 
+A visual change gets before and after screenshots, side by side in a table in the PR description, not in a comment.
+
 Use `playwright-cli` against the dev server. Start it with `pnpm start`, which also builds the gitignored stylesheet, and use the URL it prints: another checkout's server may hold the default port.
+
+Take the "before" shots first, ahead of any edit. Take the "after" shots at the same viewport and scroll position, naming them `-after`.
 
 ```bash
 playwright-cli open <url>
 playwright-cli resize <width> <height>   # the viewport the change is about, e.g. desktop and mobile
-playwright-cli screenshot --filename=.playwright-cli/<name>.png   # --full-page for the whole page
+playwright-cli screenshot --filename=.playwright-cli/<page>-<viewport>-before.png   # --full-page for the whole page
 playwright-cli close
 ```
 
 Keep the files in `.playwright-cli/`, which is gitignored, and look at each image before using it.
 
-To put them on a PR, repeat `--attach` for each image, with alt text after `#`:
+Write the PR description to `.playwright-cli/pr-body.md`, with one row per page and viewport:
 
-```bash
-gh pr comment <pr> --body "<what changed>" --attach './.playwright-cli/<name>.png#<alt text>'
+```markdown
+| | Before | After |
+|---|---|---|
+| Careers, desktop | ![Careers before, desktop](./careers-desktop-before.png) | ![Careers after, desktop](./careers-desktop-after.png) |
 ```
+
+For something new, with no "before", leave that column out.
+
+Pass the file with `--body-file` to `gh pr create` or `gh pr edit`, with one `--attach ./.playwright-cli/<name>.png` per image. `gh` swaps each local path in the table for the uploaded URL. `gh pr edit` replaces the whole description, so start from the current one.
 
 The repo is public, so show no private data in an image.
