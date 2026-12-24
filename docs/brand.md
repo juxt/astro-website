@@ -122,7 +122,7 @@ The style guide's form demos are layouts only and send nothing.
 
 `<TextLink href>` is a blue, underlined link; on hover it takes the surrounding text colour. Use it on its own line, with `arrow` if it leads onwards, and with `inline` inside a sentence. Preact components call `linkClasses()` (`src/components/brand/link-classes.ts`). Tell it the background with `surface`: `dark` (default), `light`, or `themed` on the blog and AI Radar, where it follows the reader's theme.
 
-Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does. Blog posts follow this; some other pages still have orange or unstyled links.
+Links inside running text are blue on every page, including articles, job posts and policy pages: `accent` text is too faint on white. A link in rendered Markdown takes the `link` colours from the `prose-a:` classes, as `blogProseClasses` does.
 
 ### New tab or same tab
 
@@ -131,7 +131,7 @@ Links inside running text are blue on every page, including articles, job posts 
 - `mailto:` and `tel:`: same tab.
 - The privacy policy link inside a form: new tab, so that typed text isn't lost.
 
-Markdown pages get `target='_blank'` added to links that leave juxt.pro (`astro.config.ts`); for now that also catches their `mailto:` and `tel:` links. In `.astro` and `.tsx` files, add it yourself.
+Markdown pages get `target='_blank'` added to web links that leave juxt.pro (`astro.config.ts`). In `.astro` and `.tsx` files, add it yourself.
 
 ## Logo lockup
 

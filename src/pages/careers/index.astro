@@ -8,6 +8,7 @@ import Paragraph from '@components/careers/Paragraph.astro'
 import Button from '@components/brand/Button.astro'
 import { buttonClasses } from '@components/brand/button-classes'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import OutlineItem from '@components/careers/OutlineItem.astro'
 import Section from '@components/Section.astro'
 import { CareerPostProps } from '@layouts/CareerPost.astro'
@@ -441,8 +442,8 @@ const workingAtJUXT = await getImage({
         </div>
         <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
         <p class='text-body brand:text-body-lg'>
-          please email: <a href='mailto:info@juxt.pro' class='font-medium'
-            >info@juxt.pro</a
+          please email: <TextLink href='mailto:info@juxt.pro' class='font-medium' inline
+            >info@juxt.pro</TextLink
           >
         </p>
       </div>

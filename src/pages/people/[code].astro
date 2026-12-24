@@ -94,7 +94,12 @@ const shareIconStyle = 'fill-zinc-100 hover:fill-accent transition-colors'
           {
             twitter && (
               <div class='flex justify-around text-sm items-center'>
-                <a class='w-6 h-6' target='_blank' href={twitter}>
+                <a
+                  class='w-6 h-6'
+                  target='_blank'
+                  href={twitter}
+                  aria-label={`${name} ${lastName} on X`}
+                >
                   {<TwitterIcon className={shareIconStyle} />}
                 </a>
               </div>
@@ -103,7 +108,12 @@ const shareIconStyle = 'fill-zinc-100 hover:fill-accent transition-colors'
           {
             github && (
               <div class='flex justify-around text-sm items-center'>
-                <a class='w-6 h-6' target='_blank' href={github}>
+                <a
+                  class='w-6 h-6'
+                  target='_blank'
+                  href={github}
+                  aria-label={`${name} ${lastName} on GitHub`}
+                >
                   {<GithubIcon className={shareIconStyle} />}
                 </a>
               </div>
@@ -112,7 +122,12 @@ const shareIconStyle = 'fill-zinc-100 hover:fill-accent transition-colors'
           {
             linkedin && (
               <div class='flex justify-around text-sm items-center'>
-                <a class='w-6 h-6' target='_blank' href={linkedin}>
+                <a
+                  class='w-6 h-6'
+                  target='_blank'
+                  href={linkedin}
+                  aria-label={`${name} ${lastName} on LinkedIn`}
+                >
                   {<LinkedInIcon className={shareIconStyle} />}
                 </a>
               </div>
@@ -122,7 +137,7 @@ const shareIconStyle = 'fill-zinc-100 hover:fill-accent transition-colors'
       </div>
     </div>
     <article
-      class='px-6 py-[88px] brand:py-[112px] lg:px-0 mx-auto prose text-body brand:text-body-lg prose-a:text-accent hover:prose-a:text-black prose-a:transition-colors'
+      class='px-6 py-[88px] brand:py-[112px] lg:px-0 mx-auto prose text-body brand:text-body-lg prose-a:text-link hover:prose-a:text-black prose-a:transition-colors'
     >
       <Content />
     </article>

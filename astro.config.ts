@@ -59,7 +59,10 @@ function rehypeExternalLinks() {
         if (typeof href === 'string' && !href.startsWith('#')) {
           try {
             const url = new URL(href, PRODUCTION_SITE_URL)
-            if (url.host !== 'juxt.pro') {
+            if (
+              /^https?:$/.test(url.protocol) &&
+              !['juxt.pro', 'www.juxt.pro'].includes(url.host)
+            ) {
               node.properties.target = '_blank'
               node.properties.rel = 'noopener noreferrer'
             }

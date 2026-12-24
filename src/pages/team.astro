@@ -6,6 +6,7 @@ import Section from '@components/Section.astro'
 import { Person } from '@utils/types'
 import Layout from '@layouts/Layout.astro'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import { ContactUsForm } from '@components/ContactUsForm'
 import ValueItem from '@components/team/ValueItem.astro'
 import FeaturedEngineer from '@components/team/FeaturedEngineer.astro'
@@ -176,8 +177,10 @@ var people = (
 
         <div>
           <p class='text-lead brand:text-lead-lg text-center pb-4'>...and many more.</p>
-          <p class='text-lead brand:text-lead-lg text-center hover:text-accent transition-colors'>
-            <a href='#contact'>Get in touch to build your dream team.</a>
+          <p class='text-lead brand:text-lead-lg text-center'>
+            <TextLink href='#contact' inline>
+              Get in touch to build your dream team.
+            </TextLink>
           </p>
         </div>
 
@@ -277,6 +280,7 @@ var people = (
           <ContactUsForm
             client:only='preact'
             subject='New contact submission from about us page.'
+            linkSurface='dark'
           />
         </div>
 
@@ -296,9 +300,9 @@ var people = (
             </div>
             <p class='text-body brand:text-body-lg'>For all general enquiries,</p>
             <p class='text-body brand:text-body-lg'>
-              please email: <a href='mailto:info@juxt.pro' class='font-medium'
-                >info@juxt.pro</a
-              >
+              please email: <TextLink href='mailto:info@juxt.pro' class='font-medium' inline
+              >info@juxt.pro</TextLink
+            >
             </p>
           </div>
 

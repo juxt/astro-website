@@ -6,6 +6,7 @@ import podcastImage from '../assets/site/podcast-clojure-in.jpg'
 import { ClojureInBlogs } from '@components/ClojureInBlogs'
 import SectionHeading from '@components/brand/SectionHeading.astro'
 import Section from '@components/Section.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import { Blog, Person } from '@utils/types'
 import { parseBlogs } from '@utils/common'
 import Layout from '@layouts/Layout.astro'
@@ -183,26 +184,11 @@ const finalResources = await parseBlogs({
             })
           }
         </div>
-        <a
-          href='https://pod.link/juxtcast'
-          target='_blank'
-          class='text-white text-body brand:text-body-lg hover:underline flex justify-end items-center gap-2 pb-10'
-        >
-          To all JUXT Cast episodes
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke-width='1.5'
-            stroke='currentColor'
-            class='w-6 h-6'
-          >
-            <path
-              stroke-linecap='round'
-              stroke-linejoin='round'
-              d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-          </svg>
-        </a>
+        <div class='flex justify-end pb-10 text-white'>
+          <TextLink href='https://pod.link/juxtcast' target='_blank' arrow>
+            To all JUXT Cast episodes
+          </TextLink>
+        </div>
         <h3 class='text-subheading brand:text-subheading-lg text-white'>Blog posts</h3>
         <div
           class='grid md:grid-cols-[repeat(2,_minmax(0,24rem))] xl:grid-cols-[repeat(4,_1fr)] justify-center gap-6 pb-10'
@@ -212,7 +198,6 @@ const finalResources = await parseBlogs({
               return (
                 <a
                   href={`/blog/${blog.href}`}
-                  target='_blank'
                   class='bg-white p-4 flex flex-col gap-4 justify-between text-black'
                 >
                   <div class='text-lead brand:text-lead-lg'>{blog.title}</div>
@@ -238,25 +223,11 @@ const finalResources = await parseBlogs({
           }
         </div>
 
-        <a
-          href='/blog/?category=clojure'
-          class='text-white text-body brand:text-body-lg hover:underline flex justify-end items-center gap-2 pb-10'
-        >
-          To all Clojure blog posts
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke-width='1.5'
-            stroke='currentColor'
-            class='w-6 h-6'
-          >
-            <path
-              stroke-linecap='round'
-              stroke-linejoin='round'
-              d='M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5'></path>
-          </svg>
-        </a>
+        <div class='flex justify-end pb-10 text-white'>
+          <TextLink href='/blog/?category=clojure' arrow>
+            To all Clojure blog posts
+          </TextLink>
+        </div>
       </div>
     </Section>
   </main>

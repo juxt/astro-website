@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { buttonClasses } from './brand/button-classes'
 import { Field } from './brand/Field'
 import { fieldRowClasses, formErrorClasses } from './brand/field-classes'
+import { linkClasses, type LinkSurface } from './brand/link-classes'
 
 type ContactUsFormProps = {
   id?: string
@@ -15,6 +16,7 @@ type ContactUsFormProps = {
   // → Orbit defaults to the generic 'xt26_website_form'.
   orbitSource?: string
   variant?: 'light' | 'dark'
+  linkSurface?: LinkSurface
   transparentInputs?: boolean
   submitLabelColor?: string
   // Overrides the submit button text (default "Submit"). e.g.
@@ -31,6 +33,7 @@ export function ContactUsForm(props: ContactUsFormProps) {
     eventName = 'XT26',
     orbitSource,
     variant = 'light',
+    linkSurface = 'light',
     transparentInputs = false,
     submitLabelColor,
     submitLabel = 'Submit',
@@ -190,7 +193,11 @@ export function ContactUsForm(props: ContactUsFormProps) {
           Please reach us directly at{' '}
           <a
             href='mailto:info@juxt.pro'
-            className={isDark ? 'text-accent hover:underline' : 'underline'}
+            className={
+              isDark
+                ? 'text-accent hover:underline'
+                : linkClasses({ surface: linkSurface, inline: true })
+            }
           >
             info@juxt.pro
           </a>

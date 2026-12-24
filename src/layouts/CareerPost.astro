@@ -6,6 +6,7 @@ import DraftBanner from '@components/DraftBanner'
 import Section from '@components/Section.astro'
 import Layout from './Layout.astro'
 import Button from '@components/brand/Button.astro'
+import TextLink from '@components/brand/TextLink.astro'
 
 export type CareerPostProps = {
   location: string
@@ -126,7 +127,7 @@ const schema = JSON.stringify({
 
           <div class='mt-4 text-body brand:text-body-lg lg:w-60 text-zinc-800'>
             To apply, send your CV and a short covering letter to
-            <a href='mailto:careers@juxt.pro' class='text-zinc-600 underline'> careers@juxt.pro</a>.
+            <TextLink href='mailto:careers@juxt.pro' surface='light' inline>careers@juxt.pro</TextLink>.
           </div>
           <div class='mt-2 text-body brand:text-body-lg font-bold brand:font-bold text-zinc-600 lg:w-60'>
             Applicants must have a permanent right to work in the UK.
@@ -138,7 +139,7 @@ const schema = JSON.stringify({
           </div>
         </div>
         <div
-          class='prose text-body brand:text-body-lg prose-h2:text-subheading brand:prose-h2:text-subheading-lg prose-a:text-accent-dark hover:prose-a:text-black prose-a:transition-colors'
+          class='prose text-body brand:text-body-lg prose-h2:text-subheading brand:prose-h2:text-subheading-lg prose-a:text-link hover:prose-a:text-black prose-a:transition-colors'
         >
           <slot />
         </div>

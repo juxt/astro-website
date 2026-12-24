@@ -5,6 +5,7 @@ import { Image } from 'astro:assets'
 import Banner from '@components/Banner.astro'
 import Section from '@components/Section.astro'
 import SectionHeading from '@components/brand/SectionHeading.astro'
+import TextLink from '@components/brand/TextLink.astro'
 import ContactUsMini from '@components/ContactUsMini'
 import Layout from '@layouts/Layout.astro'
 
@@ -51,12 +52,17 @@ const financialPicture = await getImage({
       <div class='text-black flex flex-col gap-6'>
         {
           financialServicesParsed.map((financial, idx) => (
-            <a href={`#${idx}`} class='flex gap-3 items-center'>
-              <div class='w-5 h-5 rounded-full bg-zinc-400' />
-              <span class='text-lead brand:text-lead-lg'>
+            <div class='flex gap-3 items-center'>
+              <div class='w-5 h-5 shrink-0 rounded-full bg-zinc-400' />
+              <TextLink
+                href={`#${idx}`}
+                surface='light'
+                class='text-lead brand:text-lead-lg'
+                inline
+              >
                 {financial.title}
-              </span>
-            </a>
+              </TextLink>
+            </div>
           ))
         }
       </div>

@@ -1,7 +1,12 @@
 ---
-// TODO: an `href` passed here lands on the div, so the icon can't be clicked.
-// Render a named link when there is one.
+const { href, ...attrs } = Astro.props
+const Tag = href ? 'a' : 'div'
 ---
-<div class="rounded-full bg-amber-500 w-8 h-8 flex place-content-center relative float-left" {...Astro.props}>
-    <slot />
-</div>
+
+<Tag
+  href={href}
+  class='rounded-full bg-amber-500 w-8 h-8 flex place-content-center relative float-left'
+  {...attrs}
+>
+  <slot />
+</Tag>
