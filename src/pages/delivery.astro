@@ -45,7 +45,7 @@ const deliveryPicture = await getImage({
       }}
     />
 
-    <Section brand className='bg-black py-[88px] brand:py-[112px]'>
+    <Section className='bg-black py-[88px] brand:py-[112px]'>
       <div class='flex flex-col gap-10'>
         <SectionHeading class='text-white'>
           JUXT engineers have helped deliver projects across finance, property,
@@ -77,7 +77,6 @@ const deliveryPicture = await getImage({
 
           return (
             <Section
-              brand
               id={`${idx}`}
               className={`${isCasestudy ? 'bg-gray-700 text-white' : ''} py-[88px] brand:py-[112px]`}
             >
@@ -133,7 +132,7 @@ const deliveryPicture = await getImage({
         })
       }
     </div>
-    <Section brand className='py-[88px] brand:py-[112px]'>
+    <Section className='py-[88px] brand:py-[112px]'>
       <ContactUsMini />
     </Section>
   </main>

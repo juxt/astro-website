@@ -15,7 +15,7 @@ Build from the brand components and tokens, never from copies or raw values:
 - The site is mostly dark. On a new page, wrap content in `bg-surface-dark text-white`.
 - Existing pages and sections keep the light or dark look they have. See [Light and dark](#light-and-dark).
 - Layout: content width `mx-auto max-w-page px-6 brand:px-12`; each section `py-[88px] brand:py-[112px]`.
-- `Banner` already uses this width and the main headline size. `Section` takes a `brand` prop for this width: pass it on every page built or restyled this way, and put the padding on `Section` through `className`.
+- `Banner` already uses this width and the main headline size. So does `Section`: put the padding on it through `className`.
 
 ## Colour roles
 
